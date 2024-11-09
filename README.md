@@ -6,8 +6,8 @@ HustleHub application is a digital platform where clients can post their project
 
 # Team Name: DevMates
 # Team Members:
-Divya Prakash: prakash.di@northeastern.edu
-Priyanka  Basavaraj Bhadrappanavar: bhadrappanavar.p@northeastern.edu
-Shivani Sugurushetty: sugurushetty.s@northeastern.edu
-Shriya Pratapwar: pratapwar.s@northeastern.edu
+1) Divya Prakash: prakash.di@northeastern.edu
+2) Priyanka  Basavaraj Bhadrappanavar: bhadrappanavar.p@northeastern.edu
+3) Shivani Sugurushetty: sugurushetty.s@northeastern.edu
+4) Shriya Pratapwar: pratapwar.s@northeastern.edu
  
