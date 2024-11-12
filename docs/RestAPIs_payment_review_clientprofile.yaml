@@ -1,0 +1,564 @@
+openapi: 3.0.0
+info:
+  title: HustleHub
+  version: 1.0.0
+  description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
+
+paths:
+  /payments:
+    post:
+      summary: Create a new payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewPayment'
+            example:
+              contractId: c1234
+              amount: 500.99
+      responses:
+        '201':
+          description: Payment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+    get:
+      summary: Get a list of all payments
+      responses:
+        '200':
+          description: List of all payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Payment'
+              example:
+                [
+                  {
+                    "paymentId": "p001",
+                    "amount": 500.99,
+                    "status": "pending",
+                    "paidAt": "2023-04-15T12:34:56Z"
+                  },
+                  {
+                    "paymentId": "p002",
+                    "amount": 750.00,
+                    "status": "completed",
+                    "paidAt": "2023-03-28T09:45:12Z"
+                  },
+                  {
+                    "paymentId": "p003",
+                    "amount": 300.50,
+                    "status": "pending",
+                    "paidAt": "2023-05-01T16:28:03Z"
+                  }
+                ]
+
+  /payments/{paymentId}:
+    get:
+      summary: Get payment by ID
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique identifier of the payment
+      responses:
+        '200':
+          description: Payment details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+              example:
+                {
+                  "paymentId": "p002",
+                  "amount": 750.00,
+                  "status": "completed",
+                  "paidAt": "2023-03-28T09:45:12Z"
+                }
+    put:
+      summary: Update payment status
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique identifier of the payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePayment'
+            example:
+              status: completed
+      responses:
+        '200':
+          description: Payment status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+              example:
+                {
+                  "paymentId": "p001",
+                  "amount": 500.99,
+                  "status": "completed",
+                  "paidAt": "2023-04-15T12:34:56Z"
+                }
+
+  /reviews:
+    post:
+      summary: Create a new review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewReview'
+            example:
+              rating: 4
+              comments: Great work on the project!
+              freelancerId: f1234
+              clientId: c5678
+      responses:
+        '201':
+          description: Review created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+              example:
+                {
+                  "reviewId": "r001",
+                  "rating": 4,
+                  "comments": "Great work on the project!",
+                  "postedAt": "2023-05-05T14:22:11Z",
+                  "freelancerId": "f1234",
+                  "clientId": "c5678"
+                }
+    get:
+      summary: Get all reviews
+      responses:
+        '200':
+          description: List of reviews
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Review'
+              example:
+                [
+                  {
+                    "reviewId": "r001",
+                    "rating": 4,
+                    "comments": "Great work on the project!",
+                    "postedAt": "2023-05-05T14:22:11Z",
+                    "freelancerId": "f1234",
+                    "clientId": "c5678"
+                  },
+                  {
+                    "reviewId": "r002",
+                    "rating": 5,
+                    "comments": "Excellent service, would hire again.",
+                    "postedAt": "2023-04-20T11:37:42Z",
+                    "freelancerId": "f5678",
+                    "clientId": "c1234"
+                  },
+                  {
+                    "reviewId": "r003",
+                    "rating": 3,
+                    "comments": "Could have been better, but got the job done.",
+                    "postedAt": "2023-03-15T09:18:29Z",
+                    "freelancerId": "f2468",
+                    "clientId": "c8642"
+                  }
+                ]
+
+  /reviews/{reviewId}:
+    get:
+      summary: Get review by ID
+      parameters:
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique identifier of the review
+      responses:
+        '200':
+          description: Review details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+              example:
+                {
+                  "reviewId": "r002",
+                  "rating": 5,
+                  "comments": "Excellent service, would hire again.",
+                  "postedAt": "2023-04-20T11:37:42Z",
+                  "freelancerId": "f5678",
+                  "clientId": "c1234"
+                }
+    put:
+      summary: Update a review
+      parameters:
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique identifier of the review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateReview'
+            example:
+              rating: 5
+              comments: The freelancer did an excellent job.
+      responses:
+        '200':
+          description: Review updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+              example:
+                {
+                  "reviewId": "r002",
+                  "rating": 5,
+                  "comments": "The freelancer did an excellent job.",
+                  "postedAt": "2023-04-20T11:37:42Z",
+                  "freelancerId": "f5678",
+                  "clientId": "c1234"
+                }
+    delete:
+      summary: Delete a review by ID
+      parameters:
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique identifier of the review
+      responses:
+        '204':
+          description: Review deleted successfully
+
+  /clientProfiles:
+    post:
+      summary: Create a new client profile
+      description: Allows a new client profile to be created.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewClientProfile'
+            example:
+              clientId: c1234
+              about: We are a small web design agency looking for talented freelancers.
+              location: San Francisco, CA
+              company: Web Design Co.
+              preferredCategories:
+                - Web Development
+                - Graphic Design
+              averageProjectBudget: 2500.0
+      responses:
+        '201':
+          description: Client profile created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientProfile'
+              example:
+                {
+                  "profileId": "p001",
+                  "clientId": "c1234",
+                  "about": "We are a small web design agency looking for talented freelancers.",
+                  "location": "San Francisco, CA",
+                  "company": "Web Design Co.",
+                  "projectsPosted": 0,
+                  "projectsCompleted": 0,
+                  "averageRating": 0.0,
+                  "paymentVerified": false,
+                  "preferredCategories": [
+                    "Web Development",
+                    "Graphic Design"
+                  ],
+                  "averageProjectBudget": 2500.0
+                }
+        '400':
+          description: Invalid request parameters
+
+  /clientProfiles/{clientId}:
+    get:
+      summary: Get client profile by client ID
+      parameters:
+        - name: clientId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique identifier of the client
+      responses:
+        '200':
+          description: Client profile details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientProfile'
+              example:
+                {
+                  "profileId": "p001",
+                  "clientId": "c1234",
+                  "about": "We are a small web design agency looking for talented freelancers.",
+                  "location": "San Francisco, CA",
+                  "company": "Web Design Co.",
+                  "projectsPosted": 5,
+                  "projectsCompleted": 3,
+                  "averageRating": 4.2,
+                  "paymentVerified": true,
+                  "preferredCategories": [
+                    "Web Development",
+                    "Graphic Design"
+                  ],
+                  "averageProjectBudget": 2500.0
+                }
+    put:
+      summary: Update client profile
+      parameters:
+        - name: clientId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique identifier of the client
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateClientProfile'
+            example:
+              about: We have expanded our team and are looking for more freelancers.
+              location: San Francisco, CA
+              company: Web Design Co.
+              preferredCategories:
+                - Web Development
+                - Graphic Design
+                - Video Editing
+              averageProjectBudget: 3000.0
+      responses:
+        '200':
+          description: Client profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientProfile'
+              example:
+                {
+                  "profileId": "p001",
+                  "clientId": "c1234",
+                  "about": "We have expanded our team and are looking for more freelancers.",
+                  "location": "San Francisco, CA",
+                  "company": "Web Design Co.",
+                  "projectsPosted": 5,
+                  "projectsCompleted": 3,
+                  "averageRating": 4.2,
+                  "paymentVerified": true,
+                  "preferredCategories": [
+                    "Web Development",
+                    "Graphic Design",
+                    "Video Editing"
+                  ],
+                  "averageProjectBudget": 3000.0
+                }
+
+components:
+  schemas:
+    NewPayment:
+      type: object
+      properties:
+        contractId:
+          type: string
+          description: The unique identifier of the contract associated with the payment
+        amount:
+          type: number
+          format: float
+          description: The amount of the payment
+      required:
+        - contractId
+        - amount
+    Payment:
+      type: object
+      properties:
+        paymentId:
+          type: string
+          description: The unique identifier of the payment
+        amount:
+          type: number
+          format: float
+          description: The amount of the payment
+        status:
+          type: string
+          enum: [pending, completed]
+          description: The status of the payment
+        paidAt:
+          type: string
+          format: date-time
+          description: The date and time the payment was made
+    UpdatePayment:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, completed]
+          description: The updated status of the payment
+    NewReview:
+      type: object
+      properties:
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: The rating given by the client (1-5)
+        comments:
+          type: string
+          description: The comments provided by the client
+        freelancerId:
+          type: string
+          description: The unique identifier of the freelancer being reviewed
+        clientId:
+          type: string
+          description: The unique identifier of the client providing the review
+      required:
+        - rating
+        - freelancerId
+        - clientId
+    Review:
+      type: object
+      properties:
+        reviewId:
+          type: string
+          description: The unique identifier of the review
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: The rating given by the client (1-5)
+        comments:
+          type: string
+          description: The comments provided by the client
+        postedAt:
+          type: string
+          format: date-time
+          description: The date and time the review was posted
+        freelancerId:
+          type: string
+          description: The unique identifier of the freelancer being reviewed
+        clientId:
+          type: string
+          description: The unique identifier of the client providing the review
+    UpdateReview:
+      type: object
+      properties:
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: The updated rating given by the client (1-5)
+        comments:
+          type: string
+          description: The updated comments provided by the client
+    NewClientProfile:
+      type: object
+      properties:
+        clientId:
+          type: string
+          description: The unique identifier of the client
+        about:
+          type: string
+          description: Brief description about the client
+        location:
+          type: string
+          description: Location of the client
+        company:
+          type: string
+          description: Company name of the client
+        preferredCategories:
+          type: array
+          items:
+            type: string
+          description: Categories the client prefers (e.g., Web Development)
+        averageProjectBudget:
+          type: number
+          format: float
+          description: Average project budget set by the client
+      required:
+        - clientId
+        - about
+        - location
+    ClientProfile:
+      type: object
+      properties:
+        profileId:
+          type: string
+          description: The unique identifier of the client profile
+        clientId:
+          type: string
+          description: The unique identifier of the client
+        about:
+          type: string
+          description: Brief description about the client
+        location:
+          type: string
+          description: Location of the client
+        company:
+          type: string
+          description: Company name of the client
+        projectsPosted:
+          type: integer
+          description: The number of projects the client has posted
+        projectsCompleted:
+          type: integer
+          description: The number of projects the client has completed
+        averageRating:
+          type: number
+          format: float
+          description: The average rating the client has received from freelancers
+        paymentVerified:
+          type: boolean
+          description: Whether the client's payment method has been verified
+        preferredCategories:
+          type: array
+          items:
+            type: string
+          description: Categories the client prefers (e.g., Web Development)
+    UpdateClientProfile:
+      type: object
+      properties:
+        about:
+          type: string
+        location:
+          type: string
+        company:
+          type: string
+        preferredCategories:
+          type: array
+          items:
+            type: string
+        averageProjectBudget:
+          type: number
+          format: double      
+        
