@@ -1,0 +1,17 @@
+meta {
+  name: Update project budget
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:5000/api/projects/6736df0557d2341b39ade2ad/budget
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "budget": "500000"
+  }
+}

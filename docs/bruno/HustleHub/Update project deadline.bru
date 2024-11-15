@@ -1,0 +1,17 @@
+meta {
+  name: Update project deadline
+  type: http
+  seq: 7
+}
+
+put {
+  url: http://localhost:5000/api/projects/6736df0557d2341b39ade2ad/deadline
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "deadline": "2025-02-30T23:59:59.000Z"
+  }
+}

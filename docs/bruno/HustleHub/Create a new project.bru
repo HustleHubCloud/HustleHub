@@ -1,0 +1,35 @@
+meta {
+  name: Create a new project
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:5000/api/projects
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "title": "Microsoft",
+      "description": "Excel",
+      "budget": 100000,
+      "daysToComplete": 30,
+      "status": "open",
+      "postedAt": "2024-12-31T23:59:59.000Z",
+      "deadline": "2025-01-30T23:59:59.000Z",
+      "clientId": "60d5f819f84e4d1e8f5f8c7e",
+      "tags": [
+        "Web development"
+      ],
+      "category": "Software",
+      "currentBidCount": 0,
+      "minimumBid": 0,
+      "averageBid": 0
+  }
+}
