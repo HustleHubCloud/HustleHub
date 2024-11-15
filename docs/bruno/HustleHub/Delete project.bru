@@ -5,11 +5,11 @@ meta {
 }
 
 delete {
-  url: {{baseUrl}}/projects/:projectId
+  url: http://localhost:5000/api/projects/6736d7707804608686575ecb
   body: none
   auth: none
 }
 
-params:path {
-  projectId: 
+headers {
+  content-type: application/json
 }

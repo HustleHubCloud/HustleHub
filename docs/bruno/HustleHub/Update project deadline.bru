@@ -5,13 +5,17 @@ meta {
 }
 
 put {
-  url: http://localhost:5000/api/projects/6736df0557d2341b39ade2ad/deadline
+  url: {{baseUrl}}/projects/:projectId/deadline
   body: json
   auth: none
 }
 
+params:path {
+  projectId: 
+}
+
 body:json {
   {
-    "deadline": "2025-02-30T23:59:59.000Z"
+    "deadline": ""
   }
 }

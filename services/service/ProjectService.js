@@ -18,8 +18,24 @@ const getProjectById = async (projectId) => {
 
 // Service to update project budget
 const updateProjectBasicDetail = async (projectId, project) => {
-  return await Project.findByIdAndUpdate(projectId, { project }, { new: true, runValidators: true });
+  // Validate and sanitize data
+  if (typeof project.budget !== 'Number') {
+    project.budget = Number(project.budget);
+  }
+
+  // Ensure project.budget is valid
+  if (isNaN(project.budget)) {
+    throw new Error('Invalid budget value');
+  }
+
+  // Update the project
+  return await Project.findByIdAndUpdate(
+    projectId,
+    project,
+    { new: true, runValidators: true }
+  );
 };
+
 
 // Service to update project budget
 const updateProjectBudget = async (projectId, budget) => {

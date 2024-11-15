@@ -36,7 +36,7 @@ const getProjectById = async (req, res) => {
 // Update project budget
 const updateProjectBasicDetail = async (req, res) => {
   try {
-    const project = await projectService.updateProjectBudget(req.params.projectId, req.body);
+    const project = await projectService.updateProjectBasicDetail(req.params.projectId, req.body);
     if (!project) {
       return res.status(404).json({ message: 'Project not found' });
     }

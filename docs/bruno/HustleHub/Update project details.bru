@@ -1,0 +1,34 @@
+meta {
+  name: Update project details
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:5000/api/projects/6736df0557d2341b39ade2ad
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "title": "Microsoft",
+    "description": "Outlook",
+    "budget": 500000,
+    "daysToComplete": 30,
+    "status": "open",
+    "postedAt": "2024-12-31T23:59:59.000Z",
+    "deadline": "2025-03-02T23:59:59.000Z",
+    "clientId": "60d5f819f84e4d1e8f5f8c7e",
+    "tags": ["Web development"],
+    "category": "Software",
+    "currentBidCount": 1,
+    "minimumBid": 0,
+    "averageBid": 0
+  }
+  
+}

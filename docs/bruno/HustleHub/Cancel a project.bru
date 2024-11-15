@@ -5,17 +5,17 @@ meta {
 }
 
 put {
-  url: {{baseUrl}}/projects/:projectId/cancel
+  url: http://localhost:5000/api/projects/6736df0557d2341b39ade2ad/cancel
   body: json
   auth: none
 }
 
-params:path {
-  projectId: 
+headers {
+  content-type: application/json
 }
 
 body:json {
   {
-    "reason": ""
+    "reason": "Out of scope"
   }
 }

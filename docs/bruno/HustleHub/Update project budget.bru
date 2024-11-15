@@ -5,13 +5,17 @@ meta {
 }
 
 put {
-  url: http://localhost:5000/api/projects/6736df0557d2341b39ade2ad/budget
+  url: {{baseUrl}}/projects/:projectId/budget
   body: json
   auth: none
 }
 
+params:path {
+  projectId: 
+}
+
 body:json {
   {
-    "budget": "500000"
+    "budget": ""
   }
 }

@@ -5,11 +5,11 @@ meta {
 }
 
 get {
-  url: http://localhost:5000/api/projects/6736df0557d2341b39ade2ad
+  url: {{baseUrl}}/projects/:projectId
   body: none
   auth: none
 }
 
-headers {
-  content-type: application/json
+params:path {
+  projectId: 
 }
