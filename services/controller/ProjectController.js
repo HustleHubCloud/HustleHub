@@ -34,6 +34,19 @@ const getProjectById = async (req, res) => {
 };
 
 // Update project budget
+const updateProjectBasicDetail = async (req, res) => {
+  try {
+    const project = await projectService.updateProjectBudget(req.params.projectId, req.body);
+    if (!project) {
+      return res.status(404).json({ message: 'Project not found' });
+    }
+    res.status(200).json(project);
+  } catch (err) {
+    res.status(500).json({ message: 'Error updating project budget', error: err });
+  }
+};
+
+// Update project budget
 const updateProjectBudget = async (req, res) => {
   try {
     const project = await projectService.updateProjectBudget(req.params.projectId, req.body.budget);
@@ -102,6 +115,7 @@ module.exports = {
   getAllProjects,
   createProject,
   getProjectById,
+  updateProjectBasicDetail,
   updateProjectBudget,
   updateProjectDeadline,
   updateProjectStatus,

@@ -17,6 +17,11 @@ const getProjectById = async (projectId) => {
 };
 
 // Service to update project budget
+const updateProjectBasicDetail = async (projectId, project) => {
+  return await Project.findByIdAndUpdate(projectId, { project }, { new: true, runValidators: true });
+};
+
+// Service to update project budget
 const updateProjectBudget = async (projectId, budget) => {
   return await Project.findByIdAndUpdate(projectId, { budget }, { new: true });
 };
@@ -45,6 +50,7 @@ module.exports = {
   getAllProjects,
   createProject,
   getProjectById,
+  updateProjectBasicDetail,
   updateProjectBudget,
   updateProjectDeadline,
   updateProjectStatus,
