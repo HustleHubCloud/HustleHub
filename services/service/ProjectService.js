@@ -39,7 +39,7 @@ const updateProjectDetail = async (projectId, project) => {
 
 // Service to delete a project
 const deleteProject = async (projectId, reason) => {
-  return await Project.findByIdAndDelete(projectId, reason);
+  return await Project.findByIdAndDelete(projectId, {deletedAt: Date.now(), reason }, {new: true});
 };
 
 module.exports = {
@@ -47,9 +47,5 @@ module.exports = {
   createProject,
   getProjectById,
   updateProjectDetail,
-  updateProjectBudget,
-  updateProjectDeadline,
-  updateProjectStatus,
-  cancelProject,
   deleteProject
 };

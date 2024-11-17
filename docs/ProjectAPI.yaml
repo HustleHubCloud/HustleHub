@@ -138,9 +138,6 @@ components:
     Project:
       type: object
       properties:
-        projectId:
-          type: string
-          example: "12345"
         title:
           type: string
           example: "Web Development Project"

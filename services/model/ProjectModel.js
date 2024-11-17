@@ -1,10 +1,6 @@
 const mongoose = require("mongoose");
 
 const projectSchema = new mongoose.Schema({
-  projectId: {
-    type: mongoose.Schema.Types.ObjectId,
-    default: () => new mongoose.Types.ObjectId(),  // Automatically generate ObjectId for projectId
-  },
   title: { type: String, required: true },
   description: { type: String, required: true },
   budget: { type: Number, required: true },
