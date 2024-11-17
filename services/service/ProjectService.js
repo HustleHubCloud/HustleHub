@@ -17,7 +17,7 @@ const getProjectById = async (projectId) => {
 };
 
 // Service to update project budget
-const updateProjectBasicDetail = async (projectId, project) => {
+const updateProjectDetail = async (projectId, project) => {
   // Validate and sanitize data
   if (typeof project.budget !== 'Number') {
     project.budget = Number(project.budget);
@@ -37,36 +37,16 @@ const updateProjectBasicDetail = async (projectId, project) => {
 };
 
 
-// Service to update project budget
-const updateProjectBudget = async (projectId, budget) => {
-  return await Project.findByIdAndUpdate(projectId, { budget }, { new: true });
-};
-
-// Service to update project deadline
-const updateProjectDeadline = async (projectId, deadline) => {
-  return await Project.findByIdAndUpdate(projectId, { deadline }, { new: true });
-};
-
-// Service to update project status
-const updateProjectStatus = async (projectId, status) => {
-  return await Project.findByIdAndUpdate(projectId, { status }, { new: true });
-};
-
-// Service to cancel a project
-const cancelProject = async (projectId, reason) => {
-  return await Project.findByIdAndUpdate(projectId, { status: 'cancelled', reason }, { new: true });
-};
-
 // Service to delete a project
-const deleteProject = async (projectId) => {
-  return await Project.findByIdAndDelete(projectId);
+const deleteProject = async (projectId, reason) => {
+  return await Project.findByIdAndDelete(projectId, reason);
 };
 
 module.exports = {
   getAllProjects,
   createProject,
   getProjectById,
-  updateProjectBasicDetail,
+  updateProjectDetail,
   updateProjectBudget,
   updateProjectDeadline,
   updateProjectStatus,
