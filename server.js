@@ -1,26 +1,34 @@
 
 const express = require("express");
 const mongoose = require('mongoose');
-const dotenv = require('dotenv');
+// const dotenv = require('dotenv');
+const userRoutes = require('./service/routers/UserRoutes.js')
+const bodyParser = require('body-parser');
+const freelancerRoutes = require('./service/routers/freelancerRoutes.js');
 const projectRouter = require('./services/routes/ProjectRoutes.js');
+require('dotenv').config();
 
-dotenv.config();
-
+// dotenv.config();
 const app = express();
-app.use(express.json()); // for parsing application/json
+app.use(bodyParser.json());
+app.use(express.json());
 
-// MongoDB connection
-mongoose.connect(process.env.MONGO_CONNECTION, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-  .then(() => console.log('MongoDB connected'))
-  .catch((error) => console.log(error));
+mongoose.connect(process.env.MONGODB_CONNECTION, {
+        useNewUrlParser: true,
+        useUnifiedTopology: true,
+    })
+    .then(() => {
+        console.log('MongoDB connected')
+    }).catch(err => {
+        console.log(err)
+    })
 
-// Use the project routes
+app.use('/api', userRoutes);
+app.use('/api', freelancerRoutes);
 app.use('/api', projectRouter);
-
 const port = process.env.PORT;
+
 app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
+    console.log(`Server running on port ${port}`);
 });
+
