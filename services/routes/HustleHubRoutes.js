@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 // Importing controllers
-const Controller = require('../controller/ProjectControllers.js');
+const Controller = require('../controller/HustleHubControllers.js');
 // const reviewController = require('../controller/ProjectController.js');
 // const clientProfileController = require('../controller/ProjectController.js');
 

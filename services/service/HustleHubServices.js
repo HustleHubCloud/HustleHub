@@ -1,5 +1,5 @@
-const Payment = require('../model/ProjectModels.js');
-const Review = require('../model/ProjectModels.js')
+const Payment = require('../model/HustleHubModels.js');
+const Review = require('../model/HustleHubModels.js')
 // const ClientProfile = require('../model/Models.js')
 
 console.log('Payment Model:', Payment);

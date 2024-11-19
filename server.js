@@ -1,7 +1,7 @@
 const express = require("express");
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
-const projectRouter = require('./services/routes/ProjectRoutes.js');
+const projectRouter = require('./services/routes/HustleHubRoutes.js');
  
 dotenv.config();
  
