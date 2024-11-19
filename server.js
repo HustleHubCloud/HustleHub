@@ -1,9 +1,11 @@
+
 const express = require("express");
 const mongoose = require('mongoose');
 // const dotenv = require('dotenv');
 const userRoutes = require('./service/routers/UserRoutes.js')
 const bodyParser = require('body-parser');
 const freelancerRoutes = require('./service/routers/freelancerRoutes.js');
+const projectRouter = require('./services/routes/ProjectRoutes.js');
 require('dotenv').config();
 
 // dotenv.config();
@@ -23,9 +25,10 @@ mongoose.connect(process.env.MONGODB_CONNECTION, {
 
 app.use('/api', userRoutes);
 app.use('/api', freelancerRoutes);
-
+app.use('/api', projectRouter);
 const port = process.env.PORT;
 
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
+

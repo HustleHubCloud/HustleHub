@@ -28,7 +28,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateProjectRequest'
+              $ref: '#/components/schemas/Project'
             example:
               title: "Web Development Project"
               description: "Looking for a developer to build a responsive website."
@@ -85,7 +85,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdateProjectRequest'
+              $ref: '#/components/schemas/Project'
             example:
               title: "Updated Project Title"
               description: "Updated project description."
@@ -114,124 +114,6 @@ paths:
           schema:
             type: string
           description: The ID of the project to delete
-      responses:
-        '204':
-          description: Project deleted successfully
-        '404':
-          description: Project not found
-        '500':
-          description: Server error
-
-  /projects/{projectId}/budget:
-    put:
-      summary: Update project budget
-      description: Allows updating the budget for a specific project.
-      parameters:
-        - in: path
-          name: projectId
-          required: true
-          schema:
-            type: string
-          description: The ID of the project to update
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                budget:
-                  type: number
-                  format: float
-                  example: 3000.00
-                  description: New budget for the project
-      responses:
-        '200':
-          description: Budget updated successfully
-        '400':
-          description: Invalid input
-        '404':
-          description: Project not found
-        '500':
-          description: Server error
-
-  /projects/{projectId}/deadline:
-    put:
-      summary: Update project deadline
-      description: Allows updating the deadline for a specific project.
-      parameters:
-        - in: path
-          name: projectId
-          required: true
-          schema:
-            type: string
-          description: The ID of the project to update
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                deadline:
-                  type: string
-                  format: date
-                  example: "2024-12-31"
-                  description: New deadline for the project
-      responses:
-        '200':
-          description: Deadline updated successfully
-        '400':
-          description: Invalid input
-        '404':
-          description: Project not found
-        '500':
-          description: Server error
-
-  /projects/{projectId}/status:
-    put:
-      summary: Update project status
-      description: Allows updating the status of a specific project.
-      parameters:
-        - in: path
-          name: projectId
-          required: true
-          schema:
-            type: string
-          description: The ID of the project to update
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                status:
-                  type: string
-                  enum: ["open", "hiring", "in-progress", "completed", "cancelled"]
-                  example: "in-progress"
-                  description: New status of the project
-      responses:
-        '200':
-          description: Status updated successfully
-        '400':
-          description: Invalid status
-        '404':
-          description: Project not found
-        '500':
-          description: Server error
-
-  /projects/{projectId}/cancel:
-    put:
-      summary: Cancel a project
-      description: Allows a client to cancel a specific project.
-      parameters:
-        - in: path
-          name: projectId
-          required: true
-          schema:
-            type: string
-          description: The ID of the project to cancel
       requestBody:
         required: true
         content:
@@ -242,25 +124,20 @@ paths:
                 reason:
                   type: string
                   example: "Client no longer requires the project."
-                  description: Reason for cancelling the project
+                  description: Reason for deleting the project
       responses:
-        '200':
-          description: Project cancelled successfully
-        '400':
-          description: Invalid input
+        '204':
+          description: Project deleted successfully
         '404':
           description: Project not found
         '500':
           description: Server error
-
+ 
 components:
   schemas:
     Project:
       type: object
       properties:
-        projectId:
-          type: string
-          example: "12345"
         title:
           type: string
           example: "Web Development Project"
@@ -308,49 +185,3 @@ components:
           type: number
           format: float
           example: 1800.00
-    CreateProjectRequest:
-      type: object
-      required:
-        - title
-        - description
-        - budget
-        - daysToComplete
-        - category
-      properties:
-        title:
-          type: string
-          example: "Web Development Project"
-        description:
-          type: string
-          example: "Looking for a developer to build a responsive website."
-        budget:
-          type: number
-          format: float
-          example: 2000.00
-        daysToComplete:
-          type: integer
-          example: 30
-        tags:
-          type: array
-          items:
-            type: string
-          example: ["Web Development", "HTML", "CSS", "JavaScript"]
-        category:
-          type: string
-          example: "Web Development"
-    UpdateProjectRequest:
-      type: object
-      properties:
-        title:
-          type: string
-          example: "Updated Project Title"
-        description:
-          type: string
-          example: "Updated project description."
-        budget:
-          type: number
-          format: float
-          example: 2500.00
-        daysToComplete:
-          type: integer
-          example: 45
