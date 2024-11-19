@@ -1,5 +1,6 @@
 const express = require("express");
 const mongoose = require('mongoose');
+
 // const dotenv = require('dotenv');
 const userRoutes = require('./service/routers/UserRoutes.js')
 const bodyParser = require('body-parser');
@@ -7,6 +8,8 @@ const freelancerRoutes = require('./service/routers/freelancerRoutes.js');
 const projectRouter = require('./services/routes/ProjectRoutes.js');
 const ContractRoutes = require('./services/routes/ContractRoutes');
 const BidRoutes = require('./services/routes/BidRoutes');
+const projectRouters = require('./services/routes/HustleHubRoutes.js');
+
 
 
 require('dotenv').config();
@@ -31,6 +34,7 @@ app.use('/api', freelancerRoutes);
 app.use('/api', projectRouter);
 app.use('/api', ContractRoutes);
 app.use('/api', BidRoutes);
+app.use('/api', projectRouters);
 const port = process.env.PORT || 5000;
 
 app.listen(port, () => {
