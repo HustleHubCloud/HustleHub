@@ -19,15 +19,15 @@ const app = express();
 app.use(bodyParser.json());
 app.use(express.json());
 
-mongoose.connect(process.env.MONGODB_CONNECTION, {
+mongoose.connect(process.env.MONGO_CONNECTION, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
 })
     .then(() => {
         console.log('MongoDB connected')
     }).catch(err => {
-    console.log(err)
-})
+        console.log(err)
+    })
 
 app.use('/api', userRoutes);
 app.use('/api', freelancerRoutes);

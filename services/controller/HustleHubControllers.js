@@ -1,5 +1,5 @@
 // PaymentController.js
-const Service = require('../service/ProjectServices.js');
+const Service = require('../service/HustleHubServices.js');
 
 // Create Payment
 const createPayment = async (req, res) => {
