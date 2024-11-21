@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  title: HustleHub
+  title: HustleHub Project
   version: 1.0.0
   description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
 
@@ -10,15 +10,15 @@ paths:
       summary: Retrieve all projects
       description: Retrieve a list of all available projects on the platform.
       responses:
-        '200':
+        "200":
           description: A list of projects
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Project'
-        '500':
+                  $ref: "#/components/schemas/Project"
+        "500":
           description: Server error
     post:
       summary: Create a new project
@@ -28,7 +28,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Project'
+              $ref: "#/components/schemas/Project"
             example:
               title: "Web Development Project"
               description: "Looking for a developer to build a responsive website."
@@ -37,15 +37,15 @@ paths:
               tags: ["Web Development", "HTML", "CSS", "JavaScript"]
               category: "Web Development"
       responses:
-        '201':
+        "201":
           description: Project created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Project'
-        '400':
+                $ref: "#/components/schemas/Project"
+        "400":
           description: Bad request
-        '500':
+        "500":
           description: Server error
 
   /projects/{projectId}:
@@ -60,15 +60,15 @@ paths:
             type: string
           description: The ID of the project to retrieve
       responses:
-        '200':
+        "200":
           description: Project details
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Project'
-        '404':
+                $ref: "#/components/schemas/Project"
+        "404":
           description: Project not found
-        '500':
+        "500":
           description: Server error
     put:
       summary: Update project details
@@ -85,24 +85,24 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Project'
+              $ref: "#/components/schemas/Project"
             example:
               title: "Updated Project Title"
               description: "Updated project description."
               budget: 2500.00
               daysToComplete: 45
       responses:
-        '200':
+        "200":
           description: Project updated successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Project'
-        '400':
+                $ref: "#/components/schemas/Project"
+        "400":
           description: Invalid input
-        '404':
+        "404":
           description: Project not found
-        '500':
+        "500":
           description: Server error
     delete:
       summary: Delete project
@@ -126,13 +126,13 @@ paths:
                   example: "Client no longer requires the project."
                   description: Reason for deleting the project
       responses:
-        '204':
+        "204":
           description: Project deleted successfully
-        '404':
+        "404":
           description: Project not found
-        '500':
+        "500":
           description: Server error
- 
+
 components:
   schemas:
     Project:

@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  title: HustleHub
+  title: HustleHub Freelancer
   version: 1.0.0
   description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
 
@@ -36,31 +36,31 @@ paths:
             schema:
               $ref: "#/components/schemas/FreelancerProfileRequestCreate"
       responses:
-        '201':
+        "201":
           description: Freelancer profile successfully created
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/FreelancerProfileResponse"
-        '400':
+        "400":
           description: Bad Request - Invalid input provided
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-        '401':
+        "401":
           description: Unauthorized
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ProfileError'
-        '409':
+                $ref: "#/components/schemas/ProfileError"
+        "409":
           description: Conflict - Profile with this information already exists
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
@@ -89,32 +89,31 @@ paths:
             schema:
               $ref: "#/components/schemas/FreelancerProfileRequest"
       responses:
-
-        '200':
+        "200":
           description: Freelancer profile successfully updated
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/FreelancerProfileResponse"
-        '400':
+        "400":
           description: Bad Request - Invalid input provided
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-        '404':
+        "404":
           description: Not Found - Freelancer profile does not exist
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ProfileError"   
-                
+                $ref: "#/components/schemas/ProfileError"
+
     get:
       operationId: get-freelancer-profile
       description: API for retrieving a freelancer's profile information.
@@ -129,25 +128,25 @@ paths:
             description: "The unique identifier of the freelancer."
           example: "abc123"
       responses:
-        '200':
+        "200":
           description: Freelancer profile successfully retrieved
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/FreelancerProfileResponse"
-        '404':
+        "404":
           description: Not Found - Freelancer profile does not exist
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-                
+
   /freelancers/{freelancerId}/profile/{profileId}:
     put:
       operationId: update-freelancer-profile-by-profileid
@@ -178,25 +177,25 @@ paths:
             schema:
               $ref: "#/components/schemas/FreelancerProfileRequest"
       responses:
-        '200':
+        "200":
           description: Freelancer profile successfully updated
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/FreelancerProfileResponse"
-        '400':
+        "400":
           description: Bad Request - Invalid input provided
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-        '404':
+        "404":
           description: Not Found - Freelancer profile does not exist
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
@@ -224,26 +223,25 @@ paths:
             description: "The unique identifier of the freelancer's profile."
           example: "profile12345"
       responses:
-        '200':
+        "200":
           description: Freelancer profile successfully retrieved
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/FreelancerProfileResponse"
-        '404':
+        "404":
           description: Not Found - Freelancer profile does not exist
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProfileError"
-      
-    
+
   /freelancers:
     get:
       operationId: list-freelancers
@@ -251,7 +249,7 @@ paths:
       tags:
         - freelancer
       responses:
-        '200':
+        "200":
           description: "Successfully retrieved the list of freelancer profiles"
           content:
             application/json:
@@ -293,8 +291,8 @@ paths:
                           comments: "Amazing designs! Very creative and professional."
                           postedAt: "2023-10-20T12:00:00Z"
                           clientId: "client789"
-                      createdAt: "2023-02-01T11:00:00Z"    
-        '500':
+                      createdAt: "2023-02-01T11:00:00Z"
+        "500":
           description: "Internal Server Error"
           content:
             application/json:
@@ -302,11 +300,8 @@ paths:
                 items:
                   $ref: "#/components/schemas/FreelancersListError"
 
-
-
-
 components:
-  securitySchemes:  
+  securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
@@ -364,7 +359,6 @@ components:
         - previousCompanies
         - portfolio
 
-  
     FreelancerProfileRequest:
       type: object
       properties:
