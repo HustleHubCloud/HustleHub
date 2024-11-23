@@ -24,13 +24,6 @@ const userSchema = mongoose.Schema({
         enum: ["client", "freelancer", "admin"],
         required: true,
         description: "User's role in the application",
-    },
-    freelancerId: {
-        type: String,
-        unique: true,
-        required: function() {
-            return this.role === 'freelancer'; // Only freelancers will have a freelancerId
-        }
     }
 }, {
     timestamps: true,
