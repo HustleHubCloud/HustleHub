@@ -1,4 +1,4 @@
-const Service = require('../service/clientService.js');
+const Service = require('../service/reviewService.js');
 
 //Create ClientProfile
 const createClientProfile = async (req, res) => {
