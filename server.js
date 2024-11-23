@@ -1,7 +1,10 @@
 const express = require("express");
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
-const projectRouter = require('./services/routes/HustleHubRoutes.js');
+const clientRoutes = require('./services/routes/clientRoutes.js');
+const paymentRoutes = require('./services/routes/paymentRoutes.js');
+const reviewRoutes = require('./services/routes/reviewRoutes.js');
+
  
 dotenv.config();
  
@@ -16,7 +19,9 @@ mongoose.connect(process.env.MONGO_CONNECTION, {
   .catch((error) => console.log(error));
  
 // Use the project routes
-app.use('/api', projectRouter);
+app.use('/api', clientRoutes);
+app.use('/api', paymentRoutes);
+app.use('/api', reviewRoutes);
  
 const port = process.env.PORT;
 app.listen(port, () => {
