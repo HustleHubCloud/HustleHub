@@ -7,14 +7,9 @@ const FreelancerProfile = require('../models/freelancer-model.js');
 const createUser = async(newUser) => {
     try {
 
-        if (newUser.role === 'freelancer') {
-            newUser.freelancerId = crypto.randomBytes(8).toString('hex'); // Generate a unique freelancer ID
-        }
-
         const user = new User(newUser);
         // Save the new user
         const savedUser = await user.save();
-
         return savedUser;
 
     } catch (error) {
@@ -22,28 +17,25 @@ const createUser = async(newUser) => {
     }
 }
 
-
-
 const loginUser = async(email, password) => {
     // Find the user by email
     const user = await User.findOne({ email });
-    // .select('+password');
+
     if (!user) {
         throw new Error('User not found'); // Custom error message
     }
 
-    // // Compare passwords
-    // const isMatch = await bcrypt.compare(password, user.password);
-    // if (!isMatch) {
-    //     throw new Error('Invalid credentials');
-    // }
     // Compare plain-text passwords (not recommended for production)
     if (password !== user.password) {
         throw new Error("Invalid credentials");
     }
 
     // Generate JWT token
-    const token = jwt.sign({ userId: user._id, role: user.role },
+    const token = jwt.sign({
+            userId: user._id,
+            role: user.role,
+            fullname: user.fullname,
+        },
         process.env.JWT_SECRET, { expiresIn: '1d' }
     );
 
@@ -68,18 +60,23 @@ const isTokenBlacklisted = (token) => {
     return blacklistedTokens.has(token);
 };
 
-
-// Service to delete freelancer by freelancerId
-const deleteFreelancerByFreelancerId = async(freelancerId) => {
+// Service to delete user by userId
+const deleteUserByUserId = async(userId) => {
     try {
-        // Find and delete the user by freelancerId
-        const result = await User.findOneAndDelete({ freelancerId });
+        // Find and delete the user by userId
+        const result = await User.findByIdAndDelete(userId);
         return result;
     } catch (error) {
-        console.error('Error in service while deleting freelancer:', error);
+        console.error('Error in service while deleting user:', error);
         throw error; // Propagate error to the controller
     }
 };
+
+// Get all users with a specific role
+const getUsersByRole = async(role) => {
+    return await User.find({ role });
+};
+
 
 
 module.exports = {
@@ -88,5 +85,6 @@ module.exports = {
     loginUser,
     blacklistToken,
     isTokenBlacklisted,
-    deleteFreelancerByFreelancerId
+    deleteUserByUserId,
+    getUsersByRole
 };

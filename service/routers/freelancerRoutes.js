@@ -3,25 +3,22 @@ const router = express.Router();
 const freelancerController = require('../controllers/freelancerController.js');
 const { sanitizeInput } = require('../middlewares/sanitizeInputMiddleware.js');
 const authenticateToken = require("../middlewares/authMiddleware.js");
-const freelancerCheck = require("../middlewares/freelancerMIddleware.js");
 const adminCheck = require("../middlewares/adminMiddleware.js");
+const userCheck = require('../middlewares/userMiddleware.js');
 
 //Route for creating new profile for frelancer
-router.post('/freelancers/:freelancerId/profile', authenticateToken, freelancerCheck, freelancerController.createProfile);
+router.post('/user/:userId/profile', authenticateToken, userCheck, freelancerController.createProfile);
 
 // Route for updating freelancer profile by id
-router.put('/freelancers/:freelancerId/profile/:profileId', sanitizeInput, freelancerController.updateProfile);
+router.put('/user/:userId/profile/:profileId', authenticateToken, userCheck, sanitizeInput, freelancerController.updateProfile);
 
-// Route for getting all freelancer profile
-router.get('/freelancers/:freelancerId/profile', freelancerController.getProfiles);
+// Route for getting all freelancers profile
+router.get('/user/:userId/profile/', authenticateToken, userCheck, freelancerController.getProfiles);
 
 // Route for getting single freelancer profile by profile id
-router.get('/freelancers/:freelancerId/profile/:profileId', freelancerController.getProfile);
+router.get('/user/:userId/profile/:profileId', authenticateToken, userCheck, freelancerController.getProfile);
 
 // Route for deleting freelancer profile by profile id
-router.delete('/freelancers/:freelancerId/profile/:profileId', freelancerController.deleteProfile);
-
-// Route for listing all freelancer profiles***** pending
-// router.get('/freelancers', freelancerController.getFreelancers);
+router.delete('/user/:userId/profile/:profileId', authenticateToken, userCheck, freelancerController.deleteProfile);
 
 module.exports = router;
