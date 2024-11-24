@@ -2,27 +2,41 @@ import React, { useState } from 'react';
 import { TextField, Button, MenuItem, Box, Typography, Stack, Snackbar, Alert, AlertColor } from '@mui/material';
 import axios from 'axios';
 
-const categories = ['Web Development', 'Design', 'Writing', 'Marketing', 'Other'];
+// Define Props Type
+type PropsType = {
+    categories: string[];
+    initialData?: {
+        title: string;
+        description: string;
+        budget: string | number;
+        daysToComplete: string | number;
+        deadline: string;
+        tags: string[];
+        category: string;
+    };
+};
 
-const PostProjectForm = () => {
-    const [formData, setFormData] = useState({
-        title: '',
-        description: '',
-        budget: '',
-        daysToComplete: '',
-        deadline: '',
-        tags: [] as string[],
-        category: '',
-    });
+const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
+    const [formData, setFormData] = useState(
+        initialData || {
+            title: '',
+            description: '',
+            budget: '',
+            daysToComplete: '',
+            deadline: '',
+            tags: [] as string[],
+            category: '',
+        }
+    );
 
     const [snackbar, setSnackbar] = useState<{
         open: boolean;
         message: string;
-        severity: AlertColor; // Explicitly type severity
+        severity: AlertColor;
     }>({
         open: false,
         message: '',
-        severity: 'success', // Default value
+        severity: 'success',
     });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -42,33 +56,30 @@ const PostProjectForm = () => {
             budget: Number(formData.budget),
             daysToComplete: Number(formData.daysToComplete),
             postedAt: new Date(),
-            status: 'open', // default status
+            status: 'open', // Default status
         };
 
         try {
             await axios.post('http://localhost:5000/api/projects', payload);
 
-            // Show success snackbar
             setSnackbar({
                 open: true,
                 message: 'Project posted successfully!',
                 severity: 'success',
             });
 
-            // Reset form fields
             setFormData({
                 title: '',
                 description: '',
                 budget: '',
                 daysToComplete: '',
                 deadline: '',
-                tags: [] as string[],
+                tags: [],
                 category: '',
             });
         } catch (error) {
             console.error('Error posting project:', error);
 
-            // Show error snackbar
             setSnackbar({
                 open: true,
                 message: 'Failed to post project. Please try again.',
@@ -143,11 +154,15 @@ const PostProjectForm = () => {
                         fullWidth
                         required
                     >
-                        {categories.map((category) => (
-                            <MenuItem key={category} value={category}>
-                                {category}
-                            </MenuItem>
-                        ))}
+                        {categories && categories.length > 0 ? (
+                            categories.map((category) => (
+                                <MenuItem key={category} value={category}>
+                                    {category}
+                                </MenuItem>
+                            ))
+                        ) : (
+                            <MenuItem disabled>No categories available</MenuItem>
+                        )}
                     </TextField>
                     <TextField
                         label="Tags (Comma separated)"
@@ -163,7 +178,7 @@ const PostProjectForm = () => {
                         size="large"
                         fullWidth
                         sx={{
-                            backgroundColor: "primary.main", // Custom color
+                            backgroundColor: 'primary.main',
                             color: '#FFF',
                             fontWeight: 'bold',
                             borderRadius: '8px',
@@ -173,11 +188,8 @@ const PostProjectForm = () => {
                     >
                         Post Project
                     </Button>
-
                 </Stack>
             </form>
-
-            {/* Snackbar for success/error messages */}
             <Snackbar
                 open={snackbar.open}
                 autoHideDuration={6000}
