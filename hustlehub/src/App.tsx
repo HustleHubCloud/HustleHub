@@ -1,35 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import PostProjectForm from './components/PostProjectForm';
+import { Container } from '@mui/material';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Example: categories and initial data for the form
+  const categories = ['Web Development', 'Design', 'AI/ML', 'Content Writing', 'Other'];
+  const initialData = {
+    title: 'Build a Personal Portfolio Website',
+    description: 'Looking for a freelance developer to build a personal portfolio.',
+    budget: '500',
+    daysToComplete: '30',
+    deadline: '2024-12-15',
+    tags: ['React', 'Portfolio', 'Developer'],
+    category: 'Web Development',
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Router>
+      <Navbar />
+      <Container maxWidth="lg" sx={{ minHeight: '80vh', marginTop: 2 }}>
+        <Routes>
+          <Route
+            path="/post-project"
+            element={
+              <PostProjectForm
+                initialData={initialData} // Pre-fill the form with sample data
+                categories={categories} // Provide custom categories
+              />
+            }
+          />
+        </Routes>
+      </Container>
+      <Footer />
+    </Router>
+  );
 }
 
-export default App
+export default App;
