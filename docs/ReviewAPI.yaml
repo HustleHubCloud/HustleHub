@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  title: HustleHub
+  title: HustleHubProject
   version: 1.0.0
   description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
 
