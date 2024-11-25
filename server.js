@@ -17,11 +17,9 @@ const reviewRoutes = require('./services/routes/reviewRoutes.js');
 
 // Route imports
 const contractRoutes = require("./services/routes/ContractRoutes");
-
+require('dotenv').config();
 const app = express();
 
-// Middleware
-app.use(cors());
 app.use(bodyParser.json());
 app.use(cors());
 app.use(express.json());
@@ -45,7 +43,7 @@ app.use('/api', BidRoutes);
 app.use('/api', clientRoutes);
 app.use('/api', paymentRoutes);
 app.use('/api', reviewRoutes);
-const port = process.env.PORT || 5000;
+
 
 
 // Error handling middleware
