@@ -1,12 +1,12 @@
-const express = require('express');
-const router = express.Router();
-const contractController = require('../controller/contractController');
+const express = require("express");
+const contractController = require("../controller/ContractController");
 
-// Routes for contracts
-router.post('/contracts', contractController.createContract);
-router.get('/contracts', contractController.getAllContracts);
-router.get('/contracts/:contractId', contractController.getContractById);
-router.put('/contracts/:contractId', contractController.updateContractStatus);
-router.delete('/contracts/:contractId', contractController.deleteContract);
+const router = express.Router();
+
+router.post("/", contractController.createContract); // Create a new contract
+router.get("/", contractController.getAllContracts); // Get all contracts
+router.get("/:contractId", contractController.getContractById); // Get contract by ID
+router.put("/:contractId", contractController.updateContractStatus); // Update contract status
+router.delete("/:contractId", contractController.deleteContract); // Delete contract
 
 module.exports = router;

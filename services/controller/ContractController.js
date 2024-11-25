@@ -1,71 +1,77 @@
-const Contract = require('../model/Contract');
+const contractService = require("../service/ContractService");
 
-// Create a new contract
-exports.createContract = async (req, res) => {
+const createContract = async (req, res) => {
     try {
-        const contract = new Contract(req.body);
-        const savedContract = await contract.save();
-        res.status(201).json(savedContract);
-    } catch (error) {
-        console.error(error);
-        res.status(400).json({ error: "Invalid data", message: error.message });
+        const contractData = req.body;
+        const newContract = await contractService.createContract(contractData);
+        res.status(201).json(newContract);
+    } catch (err) {
+        res.status(400).json({ error: "Invalid data", message: err.message });
     }
 };
 
-// Retrieve all contracts
-exports.getAllContracts = async (req, res) => {
+const getAllContracts = async (req, res) => {
     try {
-        const contracts = await Contract.find();
+        const contracts = await contractService.getAllContracts();
         res.status(200).json(contracts);
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Server error", message: error.message });
+    } catch (err) {
+        res.status(500).json({ error: "Server error", message: err.message });
     }
 };
 
-// Retrieve specific contract
-exports.getContractById = async (req, res) => {
+const getContractById = async (req, res) => {
     try {
-        const contract = await Contract.findById(req.params.contractId);
+        const { contractId } = req.params;
+        const contract = await contractService.getContractById(contractId);
         if (!contract) {
-            return res.status(404).json({ error: "Contract not found", message: "The specified contract ID does not exist." });
+            return res
+                .status(404)
+                .json({ error: "Contract not found", message: "The specified contract ID does not exist." });
         }
         res.status(200).json(contract);
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Server error", message: error.message });
+    } catch (err) {
+        res.status(500).json({ error: "Server error", message: err.message });
     }
 };
 
-// Update contract status
-exports.updateContractStatus = async (req, res) => {
+const updateContractStatus = async (req, res) => {
     try {
+        const { contractId } = req.params;
         const { status } = req.body;
-        const contract = await Contract.findByIdAndUpdate(
-            req.params.contractId,
-            { status },
-            { new: true }
-        );
-        if (!contract) {
-            return res.status(404).json({ error: "Contract not found", message: "The specified contract ID does not exist." });
+        if (!["completed", "canceled"].includes(status)) {
+            return res.status(400).json({ error: "Invalid status", message: "Status must be 'completed' or 'canceled'." });
         }
-        res.status(200).json(contract);
-    } catch (error) {
-        console.error(error);
-        res.status(400).json({ error: "Invalid data", message: error.message });
+        const updatedContract = await contractService.updateContractStatus(contractId, status);
+        if (!updatedContract) {
+            return res
+                .status(404)
+                .json({ error: "Contract not found", message: "The specified contract ID does not exist." });
+        }
+        res.status(200).json(updatedContract);
+    } catch (err) {
+        res.status(500).json({ error: "Server error", message: err.message });
     }
 };
 
-// Delete a contract
-exports.deleteContract = async (req, res) => {
+const deleteContract = async (req, res) => {
     try {
-        const contract = await Contract.findByIdAndDelete(req.params.contractId);
-        if (!contract) {
-            return res.status(404).json({ error: "Contract not found", message: "The specified contract ID does not exist." });
+        const { contractId } = req.params;
+        const deletedContract = await contractService.deleteContract(contractId);
+        if (!deletedContract) {
+            return res
+                .status(404)
+                .json({ error: "Contract not found", message: "The specified contract ID does not exist." });
         }
-        res.status(204).send();
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Server error", message: error.message });
+        res.status(200).json({ message: `Contract with ID ${contractId} has been successfully deleted.` });
+    } catch (err) {
+        res.status(500).json({ error: "Server error", message: err.message });
     }
+};
+
+module.exports = {
+    createContract,
+    getAllContracts,
+    getContractById,
+    updateContractStatus,
+    deleteContract,
 };

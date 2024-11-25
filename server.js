@@ -15,13 +15,17 @@ const reviewRoutes = require('./services/routes/reviewRoutes.js');
 
 
 
-require('dotenv').config();
+// Route imports
+const contractRoutes = require("./services/routes/ContractRoutes");
 
-// dotenv.config();
 const app = express();
+
+// Middleware
+app.use(cors());
 app.use(bodyParser.json());
 app.use(cors());
 app.use(express.json());
+
 
 mongoose.connect(process.env.MONGO_CONNECTION, {
     useNewUrlParser: true,
@@ -43,6 +47,15 @@ app.use('/api', paymentRoutes);
 app.use('/api', reviewRoutes);
 const port = process.env.PORT || 5000;
 
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+    console.error("Error:", err.message);
+    res.status(500).json({ error: "Internal Server Error", message: err.message });
+});
+
+// Start server
+const port = process.env.PORT || 5000;
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
