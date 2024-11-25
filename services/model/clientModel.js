@@ -19,40 +19,43 @@ const mongoose = require('mongoose');
     },
     company: {
       type: String,
+      required: true,
       trim: true
     },
     projectsPosted: {
       type: Number,
+      required: false,
       default: 0,
       min: 0
     },
     projectsCompleted: {
       type: Number,
+      required: false,
       default: 0,
       min: 0
     },
     averageRating: {
       type: Number,
+      required: false,
       default: 0,
       min: 0,
       max: 5
     },
     paymentVerified: {
       type: Boolean,
-      default: false
+      required: false,
     },
     preferredCategories: [{
       type: String,
+      required: true,
       trim: true
     }],
     averageProjectBudget: {
       type: Number,
+      required: true,
       min: 0,
       default: 0
     }
   }); 
-  {
-    timestamps: true
-  }
 
 module.exports = mongoose.model('ClientProfile', ClientProfileSchema);

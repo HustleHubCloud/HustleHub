@@ -5,15 +5,17 @@ info:
   description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
 
 paths:
-  /reviews:
-    post:
+  /reviews: # Endpoint to manage reviews
+    post:  # Create a new review
       summary: Create a new review
       requestBody:
         required: true
         content:
           application/json:
             schema:
+            # Reference to Review schema
               $ref: '#/components/schemas/Review'
+            # Example of a new review being created
             example:
                 [
               {
@@ -23,6 +25,7 @@ paths:
                 "clientId": "c5678"
               },
             ]
+      # Possible responses for the POST request    
       responses:
         '201':
           description: Review created successfully
@@ -36,8 +39,9 @@ paths:
             description: Unauthorized - Authentication required
         '500':
           description: "Internal Server Error"    
-    get:
+    get: # Retrieve all reviews
       summary: Get all reviews
+      # Possible responses for the POST request    
       responses:
         '200':
           description: List of reviews
@@ -46,7 +50,9 @@ paths:
               schema:
                 type: array
                 items:
+                # Reference to Review schema
                   $ref: '#/components/schemas/Review'
+               # Example of the list of reviews returned
               example:
                 [
                   {
@@ -83,8 +89,8 @@ paths:
         '500':
           description: "Internal Server Error"      
  
-  /reviews/{reviewId}:
-    get:
+  /reviews/{reviewId}: # Endpoint to manage a specific review by ID
+    get: # Retrieve a review by its ID
       summary: Get review by ID
       parameters:
         - name: reviewId
@@ -93,6 +99,7 @@ paths:
           schema:
             type: string
           description: The unique identifier of the review
+      # Possible responses for the GET request by ID   
       responses:
         '200':
           description: Review details
@@ -100,6 +107,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Review'
+              # Example of a review returned by ID
               example:
                 {
                   "reviewId": "r002",
@@ -115,7 +123,7 @@ paths:
           description: Unauthorized - Authentication required
         '500':
           description: "Internal Server Error"        
-    put:
+    put: # Update a review by its ID
       summary: Update a review
       parameters:
         - name: reviewId
@@ -133,6 +141,7 @@ paths:
             example:
               rating: 5
               comments: The freelancer did an excellent job.
+       # Possible responses for the PUT request  
       responses:
         '200':
           description: Review updated successfully
@@ -140,6 +149,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Review'
+              # Example of the updated review returned
               example:
                 {
                   "reviewId": "r002",
@@ -155,7 +165,7 @@ paths:
           description: Unauthorized - Authentication required
         '500':
           description: "Internal Server Error"          
-    delete:
+    delete: # Delete a review by its ID
       summary: Delete a review by ID
       parameters:
         - name: reviewId
@@ -164,6 +174,7 @@ paths:
           schema:
             type: string
           description: The unique identifier of the review
+       # Possible responses for the DELETE request     
       responses:
         '204':
           description: Review deleted successfully
@@ -175,9 +186,10 @@ paths:
           description: Not Found - Review does not exist
         '500':
           description: Internal Server Error  
- 
+
+# Components section to define reusable schemas   
 components:
-  schemas:
+  schemas: # Schema definition for a review
     Review:
       type: object
       properties:

@@ -9,28 +9,29 @@ info:
 #paths to specify API resources, & within resources the operations like post,get etc are specified
 paths:
   /payments:
-    post:
+    post: # Endpoint to create a new payment
       summary: Create a new payment
       requestBody:
         required: true
         content:
           application/json:
             schema:
+              # Reference to the Payment schema
               $ref: '#/components/schemas/Payment'
-            example:
-                
+               # Example of a payment request
+              example:               
                   {
                     "amount": 500.99,
                     "status": "pending",
-                    "paidAt": "2023-04-15T12:34:56Z"
-                  }
-                
+                  }  
+      # Possible responses for the POST request                       
       responses:
         '201':
           description: Payment created successfully
           content:
             application/json:
               schema:
+                # Reference to the Payment schema
                 $ref: '#/components/schemas/Payment'
         '400':
             description: Bad Request - Invalid payment details provided
@@ -41,17 +42,21 @@ paths:
         '500':
           description: "Internal Server Error"     
         
-    get:
+    get: # Endpoint to get a list of all payments
       summary: Get a list of all payments
       responses:
+       # Possible responses for the GET request  
         '200':
           description: List of all payments
           content:
             application/json:
               schema:
+                # Indicates that the response is an array
                 type: array
                 items:
+                  # Reference to the Payment schema
                   $ref: '#/components/schemas/Payment'
+                  # Example of the response
               example:
                 [
                   {
@@ -80,24 +85,29 @@ paths:
         '500':
             description: "Internal Server Error"      
 
-  # /payments/{paymentId}:
+  # Endpoint to get payment by ID
   /payments/_id:
     get:
       summary: Get payment by ID
       parameters:
+      # Parameter for the payment ID
         - name: _id
           in: path
           required: true
           schema:
+          # Type of the parameter
             type: string
           description: The unique identifier of the payment
+       # Possible responses for the GET request      
       responses:
         '200':
           description: Payment details
           content:
             application/json:
               schema:
+                # Reference to the Payment schema
                 $ref: '#/components/schemas/Payment'
+                 # Example of the response
               example:
                 {
                   "paymentId": "p002",
@@ -113,30 +123,38 @@ paths:
           description: Not Found - Payment not found
         '500':
           description: "Internal Server Error"         
-    put:
+    put:  # Endpoint to update payment status
       summary: Update payment status
       parameters:
+      # Parameter for the payment ID
         - name: _id
           in: path
           required: true
           schema:
+           # Type of the parameter
             type: string
           description: The unique identifier of the payment
       requestBody:
+       # Indicates that the request body is required
         required: true
         content:
           application/json:
             schema:
+              # Reference to the Payment schema
               $ref: '#/components/schemas/Payment'
+               # Example of a payment update request
             example:
               status: completed
+       # Possible responses for the PUT request          
       responses:
         '200':
           description: Payment status updated
           content:
             application/json:
               schema:
+                # Reference to the Payment schema
                 $ref: '#/components/schemas/Payment'
+                 # Example of the response
               example:
                 {
                   "paymentId": "p001",
@@ -151,26 +169,21 @@ paths:
         '500':
           description: "Internal Server Error"         
 
-               
+# Components section to define reusable schemas               
 components:
   schemas:
-    Payment:
+    Payment:  # Schema for Payment object
       type: object
       properties:
-        # paymentId:
-        #  type: object
         amount:
-          type: number
-          format: float
+          type: number   # Type of the amount property
+          format: float  # Format of the amount
           description: The amount of the payment
         status:
-          type: string
-          enum: [pending, completed]
+          type: string # Type of the status property
+          enum: [pending, completed] # Possible values for the status
           description: The status of the payment
-        paidAt:
-          type: string
-          format: date-time
-          description: The date and time the payment was made
+        
 
    
        

@@ -2,13 +2,13 @@
 openapi: 3.0.0
 #swagger metadata is contained in the info object and info has 3 properties version, title and description
 info:
-  title: HustleHub
+  title: HustleHubWebD
   version: 1.0.0
   description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
 
 #paths to specify API resources, & within resources the operations like post,get etc are specified
 paths:
-  /clients/{clientId}/profile:
+  /clients/{clientId}/profile:  # Endpoint to create a new client profile
     post:
       summary: Create a new client profile
       description: Allows a new client profile to be created.
@@ -36,7 +36,6 @@ paths:
                 $ref: '#/components/schemas/ClientProfile'
               example:
                 {
-                  "profileId": "p001",
                   "clientId": "c1234",
                   "about": "We are a small web design agency looking for talented freelancers.",
                   "location": "San Francisco, CA",
@@ -60,8 +59,9 @@ paths:
         '500':
           description: Internal Server Error
 
+   # Endpoint to get all client profiles
   /clients:
-    get:
+    get:  
       summary: Get all client profiles
       description: Retrieve a list of all client profiles
       responses:
@@ -111,6 +111,7 @@ paths:
         '500':
           description: "Internal Server Error"
 
+  # Endpoint to get client profile by profile ID
   /clients/{clientId}//profile/{profileId}:
     get:
       summary: Get client profile by profile ID
@@ -150,7 +151,7 @@ paths:
         '500':
           description: Internal Server Error
         
-    
+  # Endpoint to update client profile  
   /clients/{clientId}/profile/{profileId}:           
     put:
       summary: Update client profile
@@ -206,7 +207,9 @@ paths:
         '404':
           description: Not Found - Client profile does not exist
         '500':
-          description: Internal Server Error  
+          description: Internal Server Error 
+
+    # Endpoint to delete a client profile   
     delete:
       summary: Delete a client profile
       description: Permanently removes a client profile from the system

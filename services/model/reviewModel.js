@@ -1,5 +1,6 @@
 // Review Schema
 //Defining a Schema
+const moment = require('moment');
 const mongoose = require('mongoose');
 
 const ReviewSchema = new mongoose.Schema({
@@ -11,21 +12,19 @@ const ReviewSchema = new mongoose.Schema({
     },
     comments: {
       type: String,
-      trim: true //Whitespace will be trimmed from the beginning and end
+      trim: true 
     },
     freelancerId: {
       type: String,
       required: true,
-//      ref: 'Freelancer' // Reference to Freelancer model
     },
     clientId: {
       type: String,
       required: true,
-//      ref: 'Client' // Reference to Client model
     },
     postedAt: {
-      type: Date,
-      default: Date.now
+      type: String, 
+      default:moment(new Date()).format("MM-DD-YYYY,hh:mm A")
     }
    } ); 
 
