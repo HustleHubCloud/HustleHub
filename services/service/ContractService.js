@@ -1,21 +1,30 @@
-const Contract = require('../model/Contract');
+const Contract = require("../model/Contract");
 
-exports.createContract = async (data) => {
-    return await Contract.create(data);
+const createContract = async (contractData) => {
+    const contract = new Contract(contractData);
+    return await contract.save();
 };
 
-exports.getAllContracts = async () => {
+const getAllContracts = async () => {
     return await Contract.find();
 };
 
-exports.getContractById = async (contractId) => {
-    return await Contract.findById(contractId);
+const getContractById = async (contractId) => {
+    return await Contract.findOne({ contractId });
 };
 
-exports.updateContractStatus = async (contractId, status) => {
-    return await Contract.findByIdAndUpdate(contractId, { status }, { new: true });
+const updateContractStatus = async (contractId, status) => {
+    return await Contract.findOneAndUpdate({ contractId }, { status }, { new: true });
 };
 
-exports.deleteContract = async (contractId) => {
-    return await Contract.findByIdAndDelete(contractId);
+const deleteContract = async (contractId) => {
+    return await Contract.findOneAndDelete({ contractId });
+};
+
+module.exports = {
+    createContract,
+    getAllContracts,
+    getContractById,
+    updateContractStatus,
+    deleteContract,
 };

@@ -1,7 +1,7 @@
 openapi: 3.0.0
 info:
   title: HustleHub
-  description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
+  description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
   version: 1.0.0
 paths:
   /contracts:
@@ -117,8 +117,8 @@ paths:
           required: true
           schema:
             type: string
-          example: "contract_67890"
-          description: The unique identifier of the contract.
+            example: "contract_67890"
+            description: The unique identifier of the contract.
       requestBody:
         required: true
         content:
@@ -149,6 +149,30 @@ paths:
                 status: "completed"
                 startDate: "2023-01-15"
                 endDate: "2023-02-15"
+        '404':
+          description: Contract not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: "Contract not found"
+                message: "The specified contract ID does not exist."
+
+    delete:
+      summary: Delete a contract
+      description: Delete a specific contract by its ID.
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "contract_67890"
+          description: The unique identifier of the contract.
+      responses:
+        '204':
+          description: Contract deleted successfully.
         '404':
           description: Contract not found.
           content:

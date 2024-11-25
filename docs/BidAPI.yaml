@@ -1,7 +1,7 @@
 openapi: 3.0.0
 info:
   title: HustleHub
-  description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
+  description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
   version: 1.0.0
 paths:
   /projects/{projectId}/bids:
@@ -136,6 +136,31 @@ paths:
                 error: "Bid not found"
                 message: "The specified bid ID does not exist."
 
+  /bids/{bidId}:
+    delete:
+      summary: Delete a bid
+      description: Delete a specific bid by its ID.
+      parameters:
+        - name: bidId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "bid_56789"
+          description: The unique identifier of the bid.
+      responses:
+        '204':
+          description: Bid deleted successfully.
+        '404':
+          description: Bid not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: "Bid not found"
+                message: "The specified bid ID does not exist."
+
 components:
   schemas:
     Bid:
@@ -193,8 +218,8 @@ components:
         error:
           type: string
           description: The error type.
-          example: "Project not found"
+          example: "Bid not found"
         message:
           type: string
           description: Detailed error message.
-          example: "The specified project ID does not exist."
+          example: "The specified bid ID does not exist."
