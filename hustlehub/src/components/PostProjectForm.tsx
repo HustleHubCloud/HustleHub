@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TextField, Button, MenuItem, Box, Typography, Stack, Snackbar, Alert, AlertColor } from '@mui/material';
 import axios from 'axios';
+import moment from 'moment-timezone';
 
 // Define Props Type
 type PropsType = {
@@ -55,8 +56,11 @@ const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
             ...formData,
             budget: Number(formData.budget),
             daysToComplete: Number(formData.daysToComplete),
-            postedAt: new Date(),
+            postedAt: moment(new Date()).format('MMM-DD-YYYY hh:mm A'),
             status: 'open', // Default status
+            currentBidCount: 0,
+            minimumBid: 0,
+            averageBid: 0
         };
 
         try {
