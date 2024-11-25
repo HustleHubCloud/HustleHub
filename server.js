@@ -4,7 +4,6 @@ const bodyParser = require("body-parser");
 const cors = require("cors");
 require("dotenv").config();
 
-// Route imports
 const userRoutes = require("./service/routers/UserRoutes.js");
 const freelancerRoutes = require("./service/routers/FreelancerRoutes.js");
 const projectRouter = require("./services/routes/ProjectRoutes.js");
@@ -16,8 +15,6 @@ const reviewRoutes = require("./services/routes/ReviewRoutes.js");
 
 const app = express();
 
-// Middleware
-app.use(cors());
 app.use(bodyParser.json());
 app.use(express.json());
 
@@ -43,6 +40,7 @@ app.use("/api/bids", bidRoutes);
 app.use("/api/clients", clientRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/reviews", reviewRoutes);
+
 
 // Error handling middleware
 app.use((err, req, res, next) => {
