@@ -1,20 +1,19 @@
 openapi: 3.0.0
 info:
-  title: HustleHub
+  title: UserManagement
   version: 1.0.0
   description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
 
 servers:
-  - url: "https://localhost:3001"
+  - url: "https://localhost:5000"
     description: Local development environment
 
 tags:
   - name: user
     description: About user signup, login, logout and retriving list of users
 
-
 paths:
-  /users/signup:
+  /user/signup:
     post:
       operationId: user-signup
       description: API for user signup, allowing new users to create an account
@@ -52,32 +51,32 @@ paths:
                 - password
                 - role
       responses:
-        '201':
+        "201":
           description: User successfully created
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SignupResponse"
-        '400':
+        "400":
           description: Bad Request - Invalid input provided
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SignUpError"
-        '409':
+        "409":
           description: Conflict - Email already exists
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SignUpError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SignUpError"
 
-  /users/login:
+  /user/login:
     post:
       operationId: user-login
       description: API for logging in a user
@@ -104,41 +103,41 @@ paths:
                 - email
                 - password
       responses:
-        '200':
+        "200":
           description: Successfully logged in
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/LoginResponse"
-        '400':
+        "400":
           description: Bad Request - Invalid credentials provided
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/LoginError"
-        '401':
+        "401":
           description: Unauthorized - Authentication failed
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/LoginError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/LoginError"
 
-  /users/logout:
+  /user/logout:
     post:
       operationId: user-logout
       description: API endpoint for user logout, invalidating the current session token.
       tags:
         - user
       security:
-        - bearerAuth: []  # Ensures the request is authenticated with a token
+        - bearerAuth: [] # Ensures the request is authenticated with a token
       responses:
-        '200':
+        "200":
           description: User successfully logged out.
           content:
             application/json:
@@ -149,13 +148,13 @@ paths:
                     type: string
                     description: "Confirmation message for successful logout."
                     example: "Logout successful. Token has been invalidated."
-        '401':
+        "401":
           description: Unauthorized - Invalid or missing token
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AuthError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
@@ -171,7 +170,7 @@ paths:
       security:
         - bearerAuth: []
       responses:
-        '200':
+        "200":
           description: Successfully retrieved list of all users
           content:
             application/json:
@@ -198,24 +197,90 @@ paths:
                       role: "freelancer"
                       createdAt: "2023-02-10T14:00:00Z"
                       lastLogin: "2023-03-01T16:45:00Z"
-        '401':
+        "401":
           description: Unauthorized - Bearer token missing or invalid
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserListError"
-        '403':
+        "403":
           description: Forbidden - User does not have the necessary permissions
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserListError"
-        '500':
+        "500":
           description: Internal Server Error
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserListError"
+
+  /user/{userId}:
+    delete:
+      operationId: delete-user
+      description: "API to delete a user by their unique ID. Only the user who created the account is authorized to delete it."
+      tags:
+        - user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: "The unique identifier of the user to delete."
+          schema:
+            type: string
+            example: "abc123"
+      security:
+        - bearerAuth: [] # Requires JWT token for authentication
+      responses:
+        "200":
+          description: "User successfully deleted"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "User deleted successfully."
+        "401":
+          description: "Unauthorized - The user is not authenticated."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthError"
+        "403":
+          description: "Forbidden - The user is not authorized to delete this account."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListError"
+        "404":
+          description: "Not Found - The user with the provided ID does not exist."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: "User not found."
+        "500":
+          description: "Internal Server Error"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Internal server error. Please try again later."
 
 components:
   schemas:
@@ -346,8 +411,6 @@ components:
 
   securitySchemes:
     bearerAuth:
-          type: http
-          scheme: bearer
-          bearerFormat: JWT
-
-    
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

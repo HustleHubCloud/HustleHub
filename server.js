@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 // const dotenv = require('dotenv');
 const userRoutes = require('./service/routers/UserRoutes.js')
 const bodyParser = require('body-parser');
+const cors = require('cors');
 const freelancerRoutes = require('./service/routers/freelancerRoutes.js');
 const projectRouter = require('./services/routes/ProjectRoutes.js');
 const ContractRoutes = require('./services/routes/ContractRoutes');
@@ -19,6 +20,7 @@ require('dotenv').config();
 // dotenv.config();
 const app = express();
 app.use(bodyParser.json());
+app.use(cors());
 app.use(express.json());
 
 mongoose.connect(process.env.MONGO_CONNECTION, {
@@ -28,8 +30,8 @@ mongoose.connect(process.env.MONGO_CONNECTION, {
     .then(() => {
         console.log('MongoDB connected')
     }).catch(err => {
-    console.log(err)
-})
+        console.log(err)
+    })
 
 app.use('/api', userRoutes);
 app.use('/api', freelancerRoutes);

@@ -3,10 +3,14 @@ const mongoose = require('mongoose');
 const FreelancerProfileSchema = new mongoose.Schema({
     profileId: {
         type: String,
-        unique: true,
-        required: true,
+        // unique: true,
+        // required: true,
     },
-    freelancerId: {
+    // freelancerId: {
+    //     type: String,
+    //     required: true,
+    // },
+    userId: {
         type: String,
         required: true,
     },
@@ -51,6 +55,6 @@ const FreelancerProfileSchema = new mongoose.Schema({
 });
 
 // Ensure unique profiles for each freelancerId/profileId combination
-FreelancerProfileSchema.index({ freelancerId: 1, profileId: 1 }, { unique: true });
+FreelancerProfileSchema.index({ userId: 1, profileId: 1 }, { unique: true });
 
 module.exports = mongoose.model('FreelancerProfile', FreelancerProfileSchema);
