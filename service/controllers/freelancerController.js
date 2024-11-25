@@ -1,37 +1,28 @@
 const profileService = require('../services/freelancerService.js');
 
+const { Types } = require('mongoose');
+const mongoose = require('mongoose');
 const { v4: uuidv4 } = require('uuid');
 // Create a new profile
 const createProfile = async(req, res) => {
     try {
-        const { freelancerId } = req.params;
+        const { userId } = req.params;
         const data = req.body;
-
-        // 1. Validate the freelancer ID format (optional, depending on ID type)
-        // if (!freelancerId || !freelancerId.match(/^[a-fA-F0-9]{24}$/)) { // Example for MongoDB ObjectId
-        //     return res.status(400).json({ success: false, message: 'Invalid freelancer ID format.' });
-        // }
-        console.log("Freelancer ID from request:", freelancerId); // Debug log
-
-        // Check if the freelancer exists ->Include
-        // const freelancer = await profileService.findFreelancerById(freelancerId);
-        // console.log("Freelancer found:", freelancer); // Debug log
-        // if (!freelancer) {
-        //     return res.status(404).json({ success: false, message: 'Freelancer not found.' });
-        // }
-
-
-        // Dynamically generate a profileId
-        const profileId = uuidv4();
-        console.log('Generated Profile ID:', profileId);
 
         // Create the profile with the generated profileId
         const profile = await profileService.createProfile({
-            freelancerId,
-            profileId, // Ensure profileId is explicitly passed
+            userId,
             ...data
         });
-        res.status(201).json(profile);
+        res.status(201).json({
+            success: true,
+            message: "User created successfully!",
+            profile: {
+                profile_id: profile._id,
+                user_id: userId,
+                ...data
+            }
+        });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Error creating profile', error });
@@ -42,14 +33,25 @@ const createProfile = async(req, res) => {
 // Get all profiles for a freelancer
 const getProfiles = async(req, res) => {
     try {
-        const { freelancerId } = req.params;
+        const { userId } = req.params;
+        console.log(userId + "****");
         // const freelancer = await profileService.findFreelancerById(freelancerId); -> Include
         // console.log("Freelancer found:", freelancer); // Debug log
         // if (!freelancer) {
         //     return res.status(404).json({ success: false, message: 'Freelancer not found.' });
         // }
-        const profiles = await profileService.getProfilesByFreelancerId(freelancerId);
-        res.status(200).json(profiles);
+        const profiles = await profileService.getProfilesByUserId(userId);
+        if (!profiles) {
+            return res.status(404).json({ message: 'Profile or user not found' });
+        }
+        res.status(200).json({
+            success: true,
+            message: "Profiles fetched successfully!",
+            profiles: {
+                profile_id: profiles._id,
+                ...profiles
+            }
+        });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -58,17 +60,42 @@ const getProfiles = async(req, res) => {
 // Get a profile by profileId
 const getProfile = async(req, res) => {
     try {
-        const { profileId } = req.params;
-        // const freelancer = await profileService.findFreelancerById(freelancerId);->Include
-        // console.log("Freelancer found:", freelancer); // Debug log
-        // if (!freelancer) {
-        //     return res.status(404).json({ message: 'freelancer not found' });
-        // }
-        const profile = await profileService.getProfileByProfileId(profileId);
+        const { userId, profileId } = req.params;
+        const freelancer = await profileService.findFreelancerById(userId); //- > Include
+        // Validate userId and profileId format
+        if (!mongoose.Types.ObjectId.isValid(userId)) {
+            return res.status(400).json({ message: 'Invalid userId format' });
+        }
+
+        if (!mongoose.Types.ObjectId.isValid(profileId)) {
+            return res.status(400).json({ message: 'Invalid profileId format' });
+        }
+
+        if (!freelancer) {
+            return res.status(404).json({ message: 'freelancer not found' });
+        }
+        const profile = await profileService.getProfileByProfileId(
+            profileId
+        );
         if (!profile) {
             return res.status(404).json({ message: 'Profile not found' });
         }
-        res.status(200).json(profile);
+
+        if (profile.userId.toString() !== userId) {
+            return res.status(403).json({
+                success: false,
+                message: 'Access denied. This profile does not belong to you.',
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Profile fetched successfully!",
+            profiles: {
+                ...profile._doc
+                // freelancerId: user.freelancerId // Only present for freelancers
+            }
+        });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -76,7 +103,7 @@ const getProfile = async(req, res) => {
 
 const updateProfile = async(req, res) => {
     try {
-        const { freelancerId, profileId } = req.params;
+        const { userId, profileId } = req.params;
         const updates = req.body;
 
         // Define allowed fields for update
@@ -90,6 +117,11 @@ const updateProfile = async(req, res) => {
             'portfolio',
         ];
 
+
+        if (!Types.ObjectId.isValid(profileId)) {
+            return res.status(400).json({ message: 'Invalid profileId format' });
+        }
+
         // Filter updates to include only allowed fields
         const filteredUpdates = {};
         Object.keys(updates).forEach((key) => {
@@ -98,17 +130,18 @@ const updateProfile = async(req, res) => {
             }
         });
 
-
+        console.log(userId + "*****1" + profileId);
         if (Object.keys(filteredUpdates).length === 0) {
             return res.status(400).json({ message: 'No valid fields provided for update' });
         }
 
         // Perform the update
-        const profile = await profileService.findOneAndUpdate({ freelancerId, profileId }, // Match specific profile
+        const profile = await profileService.findOneAndUpdate({ userId, _id: profileId }, // Match specific profile
             filteredUpdates, // Only update allowed fields
             { new: true, runValidators: true } // Return updated doc & validate changes
         );
-
+        // const profile = await profileService.updateProfileByProfileId(profileId);
+        console.log("profile " + profile);
         if (!profile) {
             return res.status(404).json({ message: 'Profile not found' });
         }
@@ -124,11 +157,17 @@ const updateProfile = async(req, res) => {
 // Delete a profile by profileId
 const deleteProfile = async(req, res) => {
     try {
-        const { freelancerId, profileId } = req.params;
-        const profile = await profileService.deleteProfileByProfileId(freelancerId, profileId);
+        const { userId, profileId } = req.params;
+        if (!Types.ObjectId.isValid(profileId)) {
+            return res.status(400).json({ message: 'Invalid profileId format' });
+        }
+        const profile = await profileService.deleteProfileByProfileId(userId, profileId);
+        console.log("profile " + profile);
         if (!profile) {
             return res.status(404).json({ message: 'Profile not found' });
         }
+
+
         res.status(200).json({ message: 'Profile deleted successfully', profile });
     } catch (error) {
         console.error('Error deleting profile:', error);
@@ -136,27 +175,11 @@ const deleteProfile = async(req, res) => {
     }
 };
 
-const getAllFreelancers = async(req, res) => {
-    try {
-        const freelancers = await profileService.find().select('-_id freelancerId profileId description skills');
-
-        if (!freelancers.length) {
-            return res.status(404).json({ message: 'No freelancers found.' });
-        }
-
-        return res.status(200).json(freelancers);
-    } catch (error) {
-        return res.status(500).json({ message: 'Server error while retrieving freelancers.' });
-    }
-};
-
-
 
 module.exports = {
     createProfile,
     getProfiles,
     getProfile,
-    getAllFreelancers,
     updateProfile,
     deleteProfile,
 };

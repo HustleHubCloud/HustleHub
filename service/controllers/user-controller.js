@@ -1,7 +1,6 @@
 const Joi = require('joi');
 const userService = require("../services/UserService.js");
 const { blacklistToken } = require('../services/UserService.js');
-
 const userSchema = Joi.object({
     fullname: Joi.string().required(),
     email: Joi.string().email().required(),
@@ -27,7 +26,6 @@ const createUser = async(req, res) => {
                 fullname: user.fullname,
                 email: user.email,
                 role: user.role,
-                freelancerId: user.freelancerId // Only present for freelancers
             }
         });
     } catch (err) {
@@ -116,6 +114,11 @@ const logout = async(req, res) => {
         res.status(200).json({
             success: true,
             message: 'Logout successful.',
+            data: {
+                userId: req.user.userId,
+                role: req.user.role,
+                fullname: req.user.fullname,
+            },
         });
     } catch (err) {
         res.status(500).json({
@@ -125,6 +128,38 @@ const logout = async(req, res) => {
     }
 };
 
+const deleteUser = async(req, res) => {
+    try {
+        const { userId } = req.params;
+        console.log(userId);
+        // Validate userId presence and format
+        if (!userId) {
+            return res.status(400).json({ message: 'Invalid or missing userId' });
+        }
+
+        // Attempt to find the user by userId and delete
+        const result = await userService.deleteUserByUserId(userId);
+        console.log(result);
+
+        // If no user is found, send 404
+        if (!result) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        // Send success message
+        res.status(200).json({
+            message: 'User deleted successfully',
+            deletedUser: {
+                id: result._id, // Return only safe fields
+                fullname: result.fullname,
+                role: result.role,
+            },
+        });
+    } catch (error) {
+        console.error('Error deleting freelancer:', error);
+        res.status(500).json({ message: 'Error deleting User', error: error.message });
+    }
+};
 
 const deleteFreelancer = async(req, res) => {
     try {
@@ -151,11 +186,41 @@ const deleteFreelancer = async(req, res) => {
     }
 };
 
+const getAllFreelancers = async(req, res) => {
+    try {
+        // Fetch all users with role 'freelancer'
+        const freelancers = await userService.getUsersByRole('freelancer');
+
+        if (!freelancers || freelancers.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'No freelancers found.',
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: 'Freelancers fetched successfully!',
+            freelancers,
+        });
+    } catch (error) {
+        console.error('Error fetching freelancers:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Internal server error.',
+            error: error.message,
+        });
+    }
+};
+
+
 
 module.exports = {
     getAllUsers,
     createUser,
     loginUser,
     logout,
+    deleteUser,
     deleteFreelancer,
+    getAllFreelancers
 };

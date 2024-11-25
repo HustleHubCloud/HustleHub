@@ -1,7 +1,7 @@
 openapi: 3.0.0
 info:
-  title: HustleHub
-  description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
+  title: HustleHub Bid
+  description: HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
   version: 1.0.0
 paths:
   /projects/{projectId}/bids:
@@ -17,14 +17,14 @@ paths:
           example: "proj_12345"
           description: The unique identifier of the project.
       responses:
-        '200':
+        "200":
           description: A list of bids for the specified project.
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Bid'
+                  $ref: "#/components/schemas/Bid"
               example:
                 - bidId: "bid_56789"
                   freelancerId: "freel_001"
@@ -32,12 +32,12 @@ paths:
                   bidAmount: 500.0
                   deliveryTime: 15
                   status: "pending"
-        '404':
+        "404":
           description: Project not found.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: "#/components/schemas/Error"
               example:
                 error: "Project not found"
                 message: "The specified project ID does not exist."
@@ -57,18 +57,18 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewBid'
+              $ref: "#/components/schemas/NewBid"
             example:
               freelancerId: "freel_001"
               bidAmount: 500.0
               deliveryTime: 15
       responses:
-        '201':
+        "201":
           description: Bid created successfully.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Bid'
+                $ref: "#/components/schemas/Bid"
               example:
                 bidId: "bid_56789"
                 freelancerId: "freel_001"
@@ -76,12 +76,12 @@ paths:
                 bidAmount: 500.0
                 deliveryTime: 15
                 status: "pending"
-        '400':
+        "400":
           description: Invalid request data.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: "#/components/schemas/Error"
               example:
                 error: "Invalid data"
                 message: "Bid amount must be greater than zero."
@@ -113,12 +113,12 @@ paths:
             example:
               status: "accepted"
       responses:
-        '200':
+        "200":
           description: Bid status updated successfully.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Bid'
+                $ref: "#/components/schemas/Bid"
               example:
                 bidId: "bid_56789"
                 freelancerId: "freel_001"
@@ -126,12 +126,12 @@ paths:
                 bidAmount: 500.0
                 deliveryTime: 15
                 status: "accepted"
-        '404':
+        "404":
           description: Bid not found.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: "#/components/schemas/Error"
               example:
                 error: "Bid not found"
                 message: "The specified bid ID does not exist."
@@ -223,3 +223,4 @@ components:
           type: string
           description: Detailed error message.
           example: "The specified bid ID does not exist."
+

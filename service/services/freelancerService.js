@@ -8,13 +8,13 @@ const createProfile = async(data) => {
 };
 
 // Get profiles by freelancerId
-const getProfilesByFreelancerId = async(freelancerId) => {
-    return await FreelancerProfile.find({ freelancerId });
+const getProfilesByUserId = async(userId) => {
+    return await FreelancerProfile.find({ userId });
 };
 
 // Get a single profile by profileId
 const getProfileByProfileId = async(profileId) => {
-    return await FreelancerProfile.findOne({ profileId });
+    return await FreelancerProfile.findOne({ _id: profileId });
 };
 
 // Update a profile by profileId
@@ -33,20 +33,19 @@ const findOneAndUpdate = async(query, updates, options) => {
 };
 
 // Delete a profile by profileId
-const deleteProfileByProfileId = async(freelancerId, profileId) => {
-    return await FreelancerProfile.findOneAndDelete({ freelancerId, profileId });
+const deleteProfileByProfileId = async(userId, profileId) => {
+    return await FreelancerProfile.findOneAndDelete({ userId, _id: profileId });
 };
 
-const findFreelancerById = async(freelancerId) => {
-    const freelancer = await FreelancerProfile.findOne({ freelancerId });
-    console.log("Result of findOne:", freelancer); // Debug log
+const findFreelancerById = async(userId) => {
+    const freelancer = await FreelancerProfile.find({ userId });
     return freelancer;
 };
 
 
 module.exports = {
     createProfile,
-    getProfilesByFreelancerId,
+    getProfilesByUserId,
     getProfileByProfileId,
     updateProfileByProfileId,
     deleteProfileByProfileId,
