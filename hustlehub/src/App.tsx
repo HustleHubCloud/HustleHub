@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PostProjectForm from './components/PostProjectForm';
+import PostBid from './components/postBid';
 import { Container } from '@mui/material';
 import SignUp from './pages/SignUpForm';
 import Login from './pages/LoginForm';
@@ -45,8 +46,7 @@ const initialLoginData = {
       <Navbar />
       <Container maxWidth="lg" sx={{ minHeight: '80vh', marginTop: 2 }}>
         <Routes>
-          <Route
-            path="/post-project"
+          <Route path="/post-project"
             element={
               <PostProjectForm
                 initialData={initialData} // Pre-fill the form with sample data
@@ -54,6 +54,7 @@ const initialLoginData = {
               />
             }
           />
+
           <Route
             path="/register"
             element={
@@ -111,6 +112,9 @@ const initialLoginData = {
           
             }
            
+          <Route path='/postbid' element = { 
+            <PostBid/>
+          }
 
           />
         </Routes>
