@@ -121,7 +121,7 @@ const initialLoginData = {
               />
           
             }
-           
+          /> 
           <Route path='/postbid' element = { 
             <PostBid/>
           }
