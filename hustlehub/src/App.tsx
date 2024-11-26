@@ -4,11 +4,20 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PostProjectForm from './components/PostProjectForm';
 import PostReviewForm from './components/PostReviewForm';
+import PostBid from './components/postBid';
 import { Container } from '@mui/material';
+import SignUp from './pages/SignUpForm';
+import Login from './pages/LoginForm';
+import HomePage from './pages/HomePage'
+import HomeAdmin from './pages/HomeAdminPage';
+import HomeClient from './pages/HomeClientPage';
+import HomeFreelancer from './pages/HomeFreelancerPage';
+import AuthenticatedRoute from './components/AuthenticatedRoute';
 
 function App() {
   // Example: categories and initial data for the form
   const categories = ['Web Development', 'Design', 'AI/ML', 'Content Writing', 'Other'];
+  const roles = ['client','freelancer','admin']
   const initialData = {
     title: 'Build a Personal Portfolio Website',
     description: 'Looking for a freelance developer to build a personal portfolio.',
@@ -18,14 +27,27 @@ function App() {
     tags: ['React', 'Portfolio', 'Developer'],
     category: 'Web Development',
   };
+  
+const initialRegisterData = {
+  fullName: 'JohnDoe',
+  email: 'john@gmail.com',
+  password: '12341234',
+  role: 'admin',
+};
+
+const initialLoginData = {
+  email: 'john@gmail.com',
+  password: '12341234',
+};
+
+  
 
   return (
     <Router>
       <Navbar />
       <Container maxWidth="lg" sx={{ minHeight: '80vh', marginTop: 2 }}>
         <Routes>
-          <Route
-            path="/post-project"
+          <Route path="/post-project"
             element={
               <PostProjectForm
                 initialData={initialData} // Pre-fill the form with sample data
@@ -33,6 +55,7 @@ function App() {
               />
             }
           />
+          
           <Route
             path="/post-review"
             element={
@@ -41,6 +64,70 @@ function App() {
               />
             }
           />
+
+          <Route
+            path="/register"
+            element={
+              <SignUp
+                 initialData={initialRegisterData } // Pre-fill the form with sample data
+                roles={roles} // Provide custom categories
+              />
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <Login
+                 initialData={initialLoginData } // Pre-fill the form with sample data
+              />
+            }
+          />
+          <Route
+            path="/HomeAdmin"
+            element={
+              <AuthenticatedRoute requiredRole="admin">
+              <HomeAdmin
+              />
+              </AuthenticatedRoute>
+            }
+
+          />
+          <Route
+            path="/HomeClient"
+            element={
+              <AuthenticatedRoute requiredRole="client">
+
+              <HomeClient
+              />
+               </AuthenticatedRoute>
+            }
+
+          />
+          <Route
+            path="/HomeFreelancer"
+            element={
+              <AuthenticatedRoute requiredRole="freelancer">
+
+              <HomeFreelancer
+              />
+               </AuthenticatedRoute>
+            }
+
+          />
+          <Route
+            path="/"
+            element={
+              <HomePage
+              />
+          
+            }
+           
+          <Route path='/postbid' element = { 
+            <PostBid/>
+          }
+
+          />
+            
         </Routes>
       </Container>
       <Footer />

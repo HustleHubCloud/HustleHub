@@ -17,6 +17,15 @@ const createUser = async(req, res) => {
             throw error; // Joi errors include the 'details' field
         }
 
+        // Check if the email already exists
+        const existingUser = await userService.getUserByEmail(req.body.email);
+        if (existingUser) {
+            return res.status(400).json({
+                success: false,
+                message: 'Email already exists', // Custom error message
+            });
+        }
+
         const user = await userService.createUser(req.body);
         res.status(201).json({
             success: true,
