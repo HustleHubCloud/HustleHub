@@ -14,7 +14,7 @@ const paymentRoutes = require("./services/routes/PaymentRoutes.js");
 const reviewRoutes = require("./services/routes/ReviewRoutes.js");
 
 const app = express();
-
+app.use(cors());
 app.use(bodyParser.json());
 app.use(express.json());
 
