@@ -62,7 +62,7 @@ const PostBid: React.FC = () => {
         };
 
         try {
-            await axios.post(`http://localhost:3000/api/bids/projects/${projectId}`, payload); // Correct API endpoint
+            await axios.post(`http://localhost:5000/api/bids/projects/${projectId}`, payload); // Correct API endpoint
 
             setSnackbar({
                 open: true,
