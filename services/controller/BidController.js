@@ -4,16 +4,24 @@ const bidService = require("../service/BidService");
 const getAllBidsByProject = async (req, res) => {
     try {
         const { projectId } = req.params; // Extract projectId from the route
+        if (!projectId) {
+            return res
+                .status(400)
+                .json({ error: "Invalid Request", message: "Project ID is required." });
+        }
+
         const bids = await bidService.getAllBidsByProject(projectId);
-        if (!bids.length) {
+
+        if (!bids || bids.length === 0) {
             return res
                 .status(404)
-                .json({ error: "Project not found", message: "The specified project ID does not exist." });
+                .json({ error: "Project not found", message: "No bids found for the specified project ID." });
         }
+
         res.status(200).json(bids);
     } catch (err) {
-        console.error("Error fetching bids:", err.message); // Debug log
-        res.status(500).json({ error: "Server error", message: err.message });
+        console.error("Error fetching bids:", err.message);
+        res.status(500).json({ error: "Server error", message: "An error occurred while fetching bids." });
     }
 };
 
