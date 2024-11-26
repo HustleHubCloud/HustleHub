@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PostProjectForm from './components/PostProjectForm';
+import PostReviewForm from './components/PostReviewForm';
 import { Container } from '@mui/material';
 
 function App() {
@@ -29,6 +30,14 @@ function App() {
               <PostProjectForm
                 initialData={initialData} // Pre-fill the form with sample data
                 categories={categories} // Provide custom categories
+              />
+            }
+          />
+          <Route
+            path="/post-review"
+            element={
+              <PostReviewForm
+             
               />
             }
           />

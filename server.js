@@ -17,6 +17,7 @@ const app = express();
 
 app.use(bodyParser.json());
 app.use(express.json());
+app.use(cors());
 
 // MongoDB Connection
 mongoose
@@ -32,14 +33,14 @@ mongoose
     });
 
 // Mount routes
-app.use("/api/users", userRoutes);
-app.use("/api/freelancers", freelancerRoutes);
-app.use("/api/projects", projectRouter);
-app.use("/api/contracts", contractRoutes);
-app.use("/api/bids", bidRoutes);
-app.use("/api/clients", clientRoutes);
-app.use("/api/payments", paymentRoutes);
-app.use("/api/reviews", reviewRoutes);
+app.use("/api", userRoutes);
+app.use("/api", freelancerRoutes);
+app.use("/api", projectRouter);
+app.use("/api", contractRoutes);
+app.use("/api", bidRoutes);
+app.use("/api", clientRoutes);
+app.use("/api", paymentRoutes);
+app.use("/api", reviewRoutes);
 
 
 // Error handling middleware
