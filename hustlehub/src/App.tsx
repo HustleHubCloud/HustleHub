@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PostProjectForm from './components/PostProjectForm';
+import PostBid from './components/postBid';
 import { Container } from '@mui/material';
 
 function App() {
@@ -23,14 +24,17 @@ function App() {
       <Navbar />
       <Container maxWidth="lg" sx={{ minHeight: '80vh', marginTop: 2 }}>
         <Routes>
-          <Route
-            path="/post-project"
+          <Route path="/post-project"
             element={
               <PostProjectForm
                 initialData={initialData} // Pre-fill the form with sample data
                 categories={categories} // Provide custom categories
               />
             }
+          />
+          <Route path='/postbid' element = { 
+            <PostBid/>
+          }
           />
         </Routes>
       </Container>
