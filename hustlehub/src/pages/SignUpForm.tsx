@@ -109,7 +109,7 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
         try {
             console.log('Form Data:', formData);
             console.log('Payload:', payload);
-            await axios.post('http://localhost:5000/api/user/signup', payload, {
+            const response =await axios.post('http://localhost:5000/api/user/signup', payload, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -134,6 +134,12 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                 console.error('Backend response status:', error.response.status); // Log status code
             } else {
                 console.error('Unexpected error:', error);
+            }
+            if (error.response.data.message.includes('Email already exists')) {
+                setErrors((prevErrors) => ({
+                    ...prevErrors,
+                    email: 'This email is already registered.',
+                }));
             }
             setSnackbar({
                 open: true,
