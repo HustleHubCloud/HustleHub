@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PostProjectForm from './components/PostProjectForm';
+import PostReviewForm from './components/PostReviewForm';
 import PostBid from './components/postBid';
 import { Container } from '@mui/material';
 import SignUp from './pages/SignUpForm';
@@ -51,6 +52,15 @@ const initialLoginData = {
               <PostProjectForm
                 initialData={initialData} // Pre-fill the form with sample data
                 categories={categories} // Provide custom categories
+              />
+            }
+          />
+          
+          <Route
+            path="/post-review"
+            element={
+              <PostReviewForm
+             
               />
             }
           />
@@ -117,6 +127,7 @@ const initialLoginData = {
           }
 
           />
+            
         </Routes>
       </Container>
       <Footer />

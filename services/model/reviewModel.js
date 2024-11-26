@@ -12,15 +12,16 @@ const ReviewSchema = new mongoose.Schema({
     },
     comments: {
       type: String,
+      required: true,
       trim: true 
     },
     freelancerId: {
       type: String,
-      required: true,
+      required: false,
     },
     clientId: {
       type: String,
-      required: true,
+      required: false,
     },
     postedAt: {
       type: String, 
