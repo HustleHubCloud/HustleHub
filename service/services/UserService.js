@@ -17,6 +17,11 @@ const createUser = async(newUser) => {
     }
 }
 
+// Get user by email
+const getUserByEmail = async(email) => {
+    return await User.findOne({ email }); // This will return a user if found, otherwise null
+};
+
 const loginUser = async(email, password) => {
     // Find the user by email
     const user = await User.findOne({ email });
@@ -86,5 +91,6 @@ module.exports = {
     blacklistToken,
     isTokenBlacklisted,
     deleteUserByUserId,
-    getUsersByRole
+    getUsersByRole,
+    getUserByEmail,
 };
