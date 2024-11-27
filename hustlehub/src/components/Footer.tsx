@@ -36,7 +36,7 @@ const Footer = () => {
                     Privacy Policy
                 </Link>
                 <Link
-                    href="/contact"
+                    href="/ContactUs"
                     color="inherit"
                     underline="hover"
                     sx={{ mx: 1 }}

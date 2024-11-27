@@ -14,6 +14,7 @@ import HomeClient from './pages/HomeClientPage';
 import HomeFreelancer from './pages/HomeFreelancerPage';
 import AuthenticatedRoute from './components/AuthenticatedRoute';
 import CreateFreelancerProfile from './pages/CreateFreelancerProfileForm';
+import ContactForm from './pages/ContactUsForm';
 
 function App() {
   // Example: categories and initial data for the form
@@ -142,6 +143,14 @@ const initialLoginData = {
             path="/"
             element={
               <HomePage
+              />
+          
+            }
+          /> 
+          <Route
+            path="/ContactUs"
+            element={
+              <ContactForm
               />
           
             }
