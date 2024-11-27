@@ -13,6 +13,7 @@ import HomeAdmin from './pages/HomeAdminPage';
 import HomeClient from './pages/HomeClientPage';
 import HomeFreelancer from './pages/HomeFreelancerPage';
 import AuthenticatedRoute from './components/AuthenticatedRoute';
+import CreateFreelancerProfile from './pages/CreateFreelancerProfileForm';
 
 function App() {
   // Example: categories and initial data for the form
@@ -26,6 +27,19 @@ function App() {
     deadline: '2024-12-15',
     tags: ['React', 'Portfolio', 'Developer'],
     category: 'Web Development',
+  };
+
+  const initialProfieData = {
+    description: 'Looking for a freelance developer to build a personal portfolio.',
+    skills: ['HTML', 'CSS', 'JavaScript'],
+    category: 'Web Development',
+    pricing: '50',
+    noOfDaysToComplete: '30',
+    previousCompanies: [
+      "TechCorp",
+      "WebDev Studios"
+    ],  
+    portfolio: "https://www.freelancerportfolio.com/johndoe",
   };
   
 const initialRegisterData = {
@@ -71,6 +85,16 @@ const initialLoginData = {
               <SignUp
                  initialData={initialRegisterData } // Pre-fill the form with sample data
                 roles={roles} // Provide custom categories
+              />
+            }
+          />
+          <Route
+            path="/post-profile/:userId"
+            element={
+              <CreateFreelancerProfile 
+              initialData={initialProfieData} // Pre-fill the form with sample data
+              categories={categories} // Provide custom categories
+             
               />
             }
           />

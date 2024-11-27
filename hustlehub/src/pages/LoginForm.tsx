@@ -3,6 +3,7 @@ import { TextField, Button, Box, Typography, Stack, Snackbar, Alert, IconButton,
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import loginimage from '../assets/Team spirit-pana.svg'
 
 // Define Props Type
 type PropsType = {
@@ -104,6 +105,7 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
             // Store the token and user details
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(user));
+            localStorage.setItem('userId', user.id);
 
             // Notify the application of the login change
             window.dispatchEvent(new Event('authChange'));
@@ -159,6 +161,8 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
     }, [formData.email, formData.password]); // Validate on formData change
 
     return (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px' }}>
+            
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
                 Login
@@ -224,6 +228,21 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
                 </Alert>
             </Snackbar>
         </Box>
+
+        <Box 
+                component="img"
+                src={loginimage}
+                alt="Signup Image"
+                sx={{
+                    width: 'auto',
+                    height: 'auto',
+                    maxWidth:'50%',
+                    marginRight:'40px',
+                    flex:1
+                }}
+            />
+         
+        </div>
     );
 };
 

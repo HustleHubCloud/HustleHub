@@ -3,7 +3,7 @@ import { TextField, Button, MenuItem, Box, Typography, Stack, Snackbar, Alert, A
 import axios from 'axios';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
-
+import signupimage from './../assets/Creative team-pana.svg';
 // Define Props Type
 type PropsType = {
     roles: string[];
@@ -164,7 +164,22 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
     }, [formData]);
 
     return (
-        <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px' }}>
+            
+            <Box 
+                component="img"
+                src={signupimage}
+                alt="Signup Image"
+                sx={{
+                    width: 'auto',
+                    height: 'auto',
+                    maxWidth:'50%',
+                    marginRight:'40px',
+                    flex:1
+                }}
+            />
+         
+            <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5,mb:5, p: 3, boxShadow: 3, borderRadius: 2,flex:1 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
                 SignUp
             </Typography>
@@ -289,6 +304,9 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                 </Alert>
             </Snackbar>
         </Box>
+        </div>
+        
+
     );
 };
 
