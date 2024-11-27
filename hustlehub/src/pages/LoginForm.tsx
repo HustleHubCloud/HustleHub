@@ -104,6 +104,7 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
             // Store the token and user details
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(user));
+            localStorage.setItem('userId', user.id);
 
             // Notify the application of the login change
             window.dispatchEvent(new Event('authChange'));
