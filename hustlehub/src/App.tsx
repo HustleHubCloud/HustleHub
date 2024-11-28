@@ -15,11 +15,13 @@ import HomeFreelancer from './pages/HomeFreelancerPage';
 import AuthenticatedRoute from './components/AuthenticatedRoute';
 import CreateFreelancerProfile from './pages/CreateFreelancerProfileForm';
 import ContactForm from './pages/ContactUsForm';
+import store from './store';
+import { Provider } from 'react-redux';
 
 function App() {
   // Example: categories and initial data for the form
   const categories = ['Web Development', 'Design', 'AI/ML', 'Content Writing', 'Other'];
-  const roles = ['client','freelancer','admin']
+  const roles = ['client', 'freelancer', 'admin']
   const initialData = {
     title: 'Build a Personal Portfolio Website',
     description: 'Looking for a freelance developer to build a personal portfolio.',
@@ -39,23 +41,23 @@ function App() {
     previousCompanies: [
       "TechCorp",
       "WebDev Studios"
-    ],  
+    ],
     portfolio: "https://www.freelancerportfolio.com/johndoe",
   };
-  
-const initialRegisterData = {
-  fullName: 'JohnDoe',
-  email: 'john@gmail.com',
-  password: '12341234',
-  role: 'admin',
-};
 
-const initialLoginData = {
-  email: 'john@gmail.com',
-  password: '12341234',
-};
+  const initialRegisterData = {
+    fullName: 'JohnDoe',
+    email: 'john@gmail.com',
+    password: '12341234',
+    role: 'admin',
+  };
 
-  
+  const initialLoginData = {
+    email: 'john@gmail.com',
+    password: '12341234',
+  };
+
+
 
   return (
     <Router>
@@ -64,18 +66,20 @@ const initialLoginData = {
         <Routes>
           <Route path="/post-project"
             element={
-              <PostProjectForm
-                initialData={initialData} // Pre-fill the form with sample data
-                categories={categories} // Provide custom categories
-              />
+              <Provider store={store}>
+                <PostProjectForm
+                  initialData={initialData} // Pre-fill the form with sample data
+                  categories={categories} // Provide custom categories
+                />
+              </Provider>
             }
           />
-          
+
           <Route
             path="/post-review"
             element={
               <PostReviewForm
-             
+
               />
             }
           />
@@ -84,7 +88,7 @@ const initialLoginData = {
             path="/register"
             element={
               <SignUp
-                 initialData={initialRegisterData } // Pre-fill the form with sample data
+                initialData={initialRegisterData} // Pre-fill the form with sample data
                 roles={roles} // Provide custom categories
               />
             }
@@ -92,10 +96,10 @@ const initialLoginData = {
           <Route
             path="/post-profile/:userId"
             element={
-              <CreateFreelancerProfile 
-              initialData={initialProfieData} // Pre-fill the form with sample data
-              categories={categories} // Provide custom categories
-             
+              <CreateFreelancerProfile
+                initialData={initialProfieData} // Pre-fill the form with sample data
+                categories={categories} // Provide custom categories
+
               />
             }
           />
@@ -103,7 +107,7 @@ const initialLoginData = {
             path="/login"
             element={
               <Login
-                 initialData={initialLoginData } // Pre-fill the form with sample data
+                initialData={initialLoginData} // Pre-fill the form with sample data
               />
             }
           />
@@ -111,8 +115,8 @@ const initialLoginData = {
             path="/HomeAdmin"
             element={
               <AuthenticatedRoute requiredRole="admin">
-              <HomeAdmin
-              />
+                <HomeAdmin
+                />
               </AuthenticatedRoute>
             }
 
@@ -122,9 +126,9 @@ const initialLoginData = {
             element={
               <AuthenticatedRoute requiredRole="client">
 
-              <HomeClient
-              />
-               </AuthenticatedRoute>
+                <HomeClient
+                />
+              </AuthenticatedRoute>
             }
 
           />
@@ -133,9 +137,9 @@ const initialLoginData = {
             element={
               <AuthenticatedRoute requiredRole="freelancer">
 
-              <HomeFreelancer
-              />
-               </AuthenticatedRoute>
+                <HomeFreelancer
+                />
+              </AuthenticatedRoute>
             }
 
           />
@@ -144,23 +148,23 @@ const initialLoginData = {
             element={
               <HomePage
               />
-          
+
             }
-          /> 
+          />
           <Route
             path="/ContactUs"
             element={
               <ContactForm
               />
-          
+
             }
-          /> 
-          <Route path='/postbid' element = { 
-            <PostBid/>
+          />
+          <Route path='/postbid' element={
+            <PostBid />
           }
 
           />
-            
+
         </Routes>
       </Container>
       <Footer />
