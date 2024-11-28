@@ -1,9 +1,12 @@
+// src/components/PostProjectForm.tsx
 import React, { useState } from 'react';
-import { TextField, Button, MenuItem, Box, Typography, Stack, Snackbar, Alert, AlertColor } from '@mui/material';
-import axios from 'axios';
-import moment from 'moment-timezone';
+import { TextField, Button, MenuItem, Box, Typography, Stack, Snackbar, Alert } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../store';
+import { postProject } from '../controllers/projectController'; // Correct path to actions
+import { resetSnackbar } from '../reducers/projectReducer'; // Correct path to resetSnackbar
+import { AppDispatch } from '../store';
 
-// Define Props Type
 type PropsType = {
     categories: string[];
     initialData?: {
@@ -30,15 +33,8 @@ const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
         }
     );
 
-    const [snackbar, setSnackbar] = useState<{
-        open: boolean;
-        message: string;
-        severity: AlertColor;
-    }>({
-        open: false,
-        message: '',
-        severity: 'success',
-    });
+    const dispatch = useDispatch<AppDispatch>();
+    const snackbar = useSelector((state: RootState) => state.project.snackbar);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -51,49 +47,11 @@ const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        const payload = {
-            ...formData,
-            budget: Number(formData.budget),
-            daysToComplete: Number(formData.daysToComplete),
-            postedAt: moment(new Date()).format('MMM-DD-YYYY hh:mm A'),
-            status: 'open', // Default status
-            currentBidCount: 0,
-            minimumBid: 0,
-            averageBid: 0
-        };
-
-        try {
-            await axios.post('http://localhost:5000/api/projects', payload);
-
-            setSnackbar({
-                open: true,
-                message: 'Project posted successfully!',
-                severity: 'success',
-            });
-
-            setFormData({
-                title: '',
-                description: '',
-                budget: '',
-                daysToComplete: '',
-                deadline: '',
-                tags: [],
-                category: '',
-            });
-        } catch (error) {
-            console.error('Error posting project:', error);
-
-            setSnackbar({
-                open: true,
-                message: 'Failed to post project. Please try again.',
-                severity: 'error',
-            });
-        }
+        dispatch(postProject(formData)); // Dispatching the thunk to post project
     };
 
     const handleSnackbarClose = () => {
-        setSnackbar({ ...snackbar, open: false });
+        dispatch(resetSnackbar()); // Reset snackbar state when closed
     };
 
     return (
@@ -181,14 +139,6 @@ const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
                         color="primary"
                         size="large"
                         fullWidth
-                        sx={{
-                            backgroundColor: 'primary.main',
-                            color: '#FFF',
-                            fontWeight: 'bold',
-                            borderRadius: '8px',
-                            padding: '12px 16px',
-                            boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-                        }}
                     >
                         Post Project
                     </Button>
