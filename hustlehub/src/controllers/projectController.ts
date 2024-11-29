@@ -28,7 +28,7 @@ export const postProject = (formData: PostProjectData) => async (dispatch: AppDi
     };
 
     try {
-        await axios.post('http://localhost:5000/api/projects', payload);
+        await axios.post('http://localhost:5001/api/projects', payload);
         dispatch(showSuccessSnackbar('Project posted successfully!'));
     } catch (error) {
         console.error('Error posting project:', error);
