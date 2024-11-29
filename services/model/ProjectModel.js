@@ -16,7 +16,7 @@ const projectSchema = new mongoose.Schema({
     default: moment(new Date()).format("MMM-DD-YYYY hh:mm A")
   },
   deadline: { type: Date, required: true },
-  clientId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: false },
+  clientId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   tags: { type: Array, required: true },
   category: { type: String, required: true },
   currentBidCount: { type: Number, required: false },
