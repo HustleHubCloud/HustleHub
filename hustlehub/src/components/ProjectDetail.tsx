@@ -1,7 +1,7 @@
 // src/components/ProjectDetail.tsx
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { fetchProjectById } from '../controllers/projectController'; // Thunk for fetching a single project
 import { RootState } from '../store';
 import { AppDispatch } from '../store';
@@ -11,12 +11,14 @@ import {
     CircularProgress,
     Card,
     CardContent,
+    Button,
 } from '@mui/material';
 
 const ProjectDetail: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>(); // Get the project ID from URL
     const dispatch = useDispatch<AppDispatch>();
     const { project, loading, error } = useSelector((state: RootState) => state.project);
+    const navigate = useNavigate();
 
     useEffect(() => {
         if (projectId) {
@@ -88,6 +90,12 @@ const ProjectDetail: React.FC = () => {
                     <Typography variant="body2">
                         <strong> Average Bid:</strong> {project.averageBid}
                     </Typography>
+                    <Button onClick={() => navigate('/bid')} variant="contained"
+                        color="primary"
+                        size="large"
+                    >
+                        View Bids
+                    </Button>
                 </CardContent>
             </Card>
         </Box>
