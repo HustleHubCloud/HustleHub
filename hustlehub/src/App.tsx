@@ -17,6 +17,9 @@ import CreateFreelancerProfile from './pages/CreateFreelancerProfileForm';
 import ContactForm from './pages/ContactUsForm';
 import store from './store';
 import { Provider } from 'react-redux';
+import ProjectListing from './components/ProjectListing';
+import EditProjectForm from './components/EditProject';
+import ProjectDetail from './components/ProjectDetail';
 
 function App() {
   // Example: categories and initial data for the form
@@ -31,6 +34,23 @@ function App() {
     tags: ['React', 'Portfolio', 'Developer'],
     category: 'Web Development',
   };
+
+  // const updateData = {
+  //   _id: '12345',
+  //   title: 'Build a Personal Portfolio Website',
+  //   description: 'Looking for a freelance developer to build a personal portfolio.',
+  //   budget: 500,
+  //   daysToComplete: 30,
+  //   deadline: '2024-12-15',
+  //   tags: ['React', 'Portfolio', 'Developer'],
+  //   category: 'Web Development',
+  //   clientId: '54321',
+  //   postedAt: '2024-11-01',
+  //   status: 'Open',
+  //   currentBidCount: 3,
+  //   minimumBid: 50,
+  //   averageBid: 100,
+  // };
 
   const initialProfieData = {
     description: 'Looking for a freelance developer to build a personal portfolio.',
@@ -70,6 +90,33 @@ function App() {
                 <PostProjectForm
                   initialData={initialData} // Pre-fill the form with sample data
                   categories={categories} // Provide custom categories
+                />
+              </Provider>
+            }
+          />
+          <Route path="/project-list"
+            element={
+              <Provider store={store}>
+                <ProjectListing
+                />
+              </Provider>
+            }
+          />
+          <Route
+            path="/edit-project/:projectId"
+            element={
+              <Provider store={store}>
+                <EditProjectForm
+                  categories={categories} // Provide categories to the edit form
+                />
+              </Provider>
+            }
+          />
+          <Route
+            path="/view-project/:projectId"
+            element={
+              <Provider store={store}>
+                <ProjectDetail
                 />
               </Provider>
             }

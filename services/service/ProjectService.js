@@ -16,6 +16,10 @@ const getProjectById = async (projectId) => {
   return await Project.findById(projectId);
 };
 
+const getProjectByClientId = async (clientId) => {
+  return await Project.find({ clientId });
+};
+
 // Service to update project budget
 const updateProjectDetail = async (projectId, project) => {
   // Validate and sanitize data
@@ -39,13 +43,14 @@ const updateProjectDetail = async (projectId, project) => {
 
 // Service to delete a project
 const deleteProject = async (projectId, reason) => {
-  return await Project.findByIdAndDelete(projectId, {deletedAt: Date.now(), reason }, {new: true});
+  return await Project.findByIdAndDelete(projectId, { deletedAt: Date.now(), reason }, { new: true });
 };
 
 module.exports = {
   getAllProjects,
   createProject,
   getProjectById,
+  getProjectByClientId,
   updateProjectDetail,
   deleteProject
 };
