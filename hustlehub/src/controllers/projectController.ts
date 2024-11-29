@@ -116,3 +116,13 @@ export const fetchProjectById = (projectId: string) => async (dispatch: AppDispa
     }
 };
 
+export const fetchAllProjects = () => async (dispatch: AppDispatch) => {
+    try {
+        const response = await axios.get('http://localhost:5000/api/projects'); // Replace with actual API endpoint
+        dispatch(setProjects(response.data)); // Set the projects in the store
+    } catch (error) {
+        console.error('Error fetching projects:', error);
+        dispatch(showErrorSnackbar('Failed to fetch projects. Please try again.'));
+    }
+};
+

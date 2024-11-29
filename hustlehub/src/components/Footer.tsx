@@ -15,7 +15,7 @@ const Footer = () => {
                 bottom: 0,
             }}
         >
-            <Typography variant="body2" sx={{ mb: 1 }}>
+            <Typography variant="body2" sx={{ mb: 1, color: 'white' }}>
                 © {new Date().getFullYear()} HustleHub. All Rights Reserved.
             </Typography>
             <Box>
