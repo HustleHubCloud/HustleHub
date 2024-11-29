@@ -20,6 +20,7 @@ import { Provider } from 'react-redux';
 import ProjectListing from './components/ProjectListing';
 import EditProjectForm from './components/EditProject';
 import ProjectDetail from './components/ProjectDetail';
+import ProjectDetailFreelancer from './components/ProjectDetailFreelancer';
 
 function App() {
   // Example: categories and initial data for the form
@@ -121,6 +122,15 @@ function App() {
               </Provider>
             }
           />
+          <Route
+            path="/view-project-freelancer/:projectId"
+            element={
+              <Provider store={store}>
+                <ProjectDetailFreelancer
+                />
+              </Provider>
+            }
+          />
 
           <Route
             path="/post-review"
@@ -182,11 +192,13 @@ function App() {
           <Route
             path="/HomeFreelancer"
             element={
-              <AuthenticatedRoute requiredRole="freelancer">
+              <Provider store={store}>
+                <AuthenticatedRoute requiredRole="freelancer">
 
-                <HomeFreelancer
-                />
-              </AuthenticatedRoute>
+                  <HomeFreelancer
+                  />
+                </AuthenticatedRoute>
+              </Provider>
             }
 
           />
