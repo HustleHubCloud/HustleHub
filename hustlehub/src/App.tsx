@@ -14,10 +14,19 @@ import HomeAdmin from './pages/HomeAdminPage';
 import HomeClient from './pages/HomeClientPage';
 import HomeFreelancer from './pages/HomeFreelancerPage';
 import AuthenticatedRoute from './components/AuthenticatedRoute';
-import CreateFreelancerProfile from './pages/CreateFreelancerProfileForm';
 import ContactForm from './pages/ContactUsForm';
 import store from './store';
 import { Provider } from 'react-redux';
+import ProjectListing from './components/ProjectListing';
+import EditProjectForm from './components/EditProject';
+import ProjectDetail from './components/ProjectDetail';
+import PostFreelancerProfileForm from './components/PostFreelancerProfileForm';
+import ProfileList from './components/FreelancerProfileListing';
+import EditFreelancerProfile from './components/EditFreelancerProfile';
+import FreelancerDetail from './components/FreelancerDetail';
+import ProjectDetailFreelancer from './components/ProjectDetailFreelancer';
+import AboutUsPage from './pages/AboutUsPage';
+import PrivatePolicyPage from './pages/PrivatePolicyPage';
 
 function App() {
   const categories = ['Web Development', 'Design', 'AI/ML', 'Content Writing', 'Other'];
@@ -33,7 +42,7 @@ function App() {
   };
 
   const initialProfileData = {
-    description: 'Looking for a freelance developer to build a personal portfolio.',
+    description: 'Experienced web developer specializing in full-stack development.',
     skills: ['HTML', 'CSS', 'JavaScript'],
     category: 'Web Development',
     pricing: '50',
@@ -77,7 +86,7 @@ function App() {
             <Route
               path="/post-profile/:userId"
               element={
-                <CreateFreelancerProfile
+                <PostFreelancerProfileForm
                   initialData={initialProfileData}
                   categories={categories}
                 />
@@ -115,7 +124,34 @@ function App() {
             <Route path="/ContactUs" element={<ContactForm />} />
             <Route path="/postbid" element={<PostBid />} />
             <Route path="/bids/projects/:projectId" element={<ListAllBids />} />
-            </Routes>
+            <Route path="/project-list" element={<ProjectListing />} />
+            <Route
+              path="/edit-project/:projectId"
+              element={
+                <EditProjectForm
+                  categories={categories}
+                />
+              }
+            />
+            <Route path="/view-project/:projectId" element={<ProjectDetail />} />
+            <Route
+              path="/view-project-freelancer/:projectId"
+              element={<ProjectDetailFreelancer />}
+            />
+            <Route path="/profile-list" element={<ProfileList />} />
+            <Route
+              path="/view-profile/:profileId"
+              element={<FreelancerDetail />}
+            />
+            <Route
+              path="/edit-profile/:profileId"
+              element={
+                <EditFreelancerProfile categories={categories} />
+              }
+            />
+            <Route path="/about" element={<AboutUsPage />} />
+            <Route path="/privacy" element={<PrivatePolicyPage />} />
+          </Routes>
         </Container>
         <Footer />
       </Router>

@@ -6,6 +6,7 @@ import { RootState } from '../store';
 import { postProject } from '../controllers/projectController'; // Correct path to actions
 import { resetSnackbar } from '../reducers/projectReducer'; // Correct path to resetSnackbar
 import { AppDispatch } from '../store';
+import { useNavigate } from 'react-router-dom';
 
 type PropsType = {
     categories: string[];
@@ -35,6 +36,7 @@ const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const snackbar = useSelector((state: RootState) => state.project.snackbar);
+    const navigate = useNavigate();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -48,6 +50,7 @@ const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         dispatch(postProject(formData)); // Dispatching the thunk to post project
+        navigate('/project-list');
     };
 
     const handleSnackbarClose = () => {
