@@ -55,10 +55,10 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
         if (formData.password.length < 8) {
             newErrors.password = 'Password must be at least 8 characters long';
         } else {
-            newErrors.password = ''; 
+            newErrors.password = '';
         }
 
-        setErrors(newErrors); 
+        setErrors(newErrors);
     };
 
     /**
@@ -94,7 +94,7 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
         };
 
         try {
-            const response = await axios.post('http://localhost:5001/api/user/login', payload, {
+            const response = await axios.post('http://localhost:5000/api/user/login', payload, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -117,10 +117,10 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
             });
 
             setFormData({
-              
+
                 email: '',
                 password: '',
-               
+
             });
 
             switch (user.role) {
@@ -162,86 +162,86 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
 
     return (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px' }}>
-            
-        <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
-            <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                Login
-            </Typography>
-            <form onSubmit={handleSubmit}>
-                <Stack spacing={2}>
-                    <TextField
-                        label="Email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        onBlur={handleBlur} // Validate on blur for email
-                        fullWidth
-                        required
-                        error={!!errors.email}
-                        helperText={errors.email}
-                    />
 
-                    <TextField
-                        label="Password"
-                        name="password"
-                        value={formData.password}
-                        onChange={handleChange}
-                        onBlur={handleBlur} // Validate on blur for password
-                        fullWidth
-                        required
-                        error={!!errors.password}
-                        helperText={errors.password}
-                        type={showPassword ? 'text' : 'password'}
-                        InputProps={{
-                            endAdornment: (
-                                <InputAdornment position="end">
-                                    <IconButton onClick={() => setShowPassword(!showPassword)}>
-                                        {showPassword ? <Visibility /> : <VisibilityOff />}
-                                    </IconButton>
-                                </InputAdornment>
-                            ),
-                        }}
-                    />
+            <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
+                <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
+                    Login
+                </Typography>
+                <form onSubmit={handleSubmit}>
+                    <Stack spacing={2}>
+                        <TextField
+                            label="Email"
+                            name="email"
+                            type="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            onBlur={handleBlur} // Validate on blur for email
+                            fullWidth
+                            required
+                            error={!!errors.email}
+                            helperText={errors.email}
+                        />
 
-                    <Button
-                        type="submit"
-                        variant="contained"
-                        color="primary"
-                        size="large"
-                        fullWidth
-                        disabled={!formData.email || !formData.password || !!errors.email || !!errors.password}
-                    >
-                        Login
-                    </Button>
-                </Stack>
-            </form>
+                        <TextField
+                            label="Password"
+                            name="password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            onBlur={handleBlur} // Validate on blur for password
+                            fullWidth
+                            required
+                            error={!!errors.password}
+                            helperText={errors.password}
+                            type={showPassword ? 'text' : 'password'}
+                            InputProps={{
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton onClick={() => setShowPassword(!showPassword)}>
+                                            {showPassword ? <Visibility /> : <VisibilityOff />}
+                                        </IconButton>
+                                    </InputAdornment>
+                                ),
+                            }}
+                        />
 
-            <Snackbar
-                open={snackbar.open}
-                autoHideDuration={6000}
-                onClose={handleSnackbarClose}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-            >
-                <Alert onClose={handleSnackbarClose} severity={snackbar.severity} sx={{ width: '100%' }}>
-                    {snackbar.message}
-                </Alert>
-            </Snackbar>
-        </Box>
+                        <Button
+                            type="submit"
+                            variant="contained"
+                            color="primary"
+                            size="large"
+                            fullWidth
+                            disabled={!formData.email || !formData.password || !!errors.email || !!errors.password}
+                        >
+                            Login
+                        </Button>
+                    </Stack>
+                </form>
 
-        <Box 
+                <Snackbar
+                    open={snackbar.open}
+                    autoHideDuration={6000}
+                    onClose={handleSnackbarClose}
+                    anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+                >
+                    <Alert onClose={handleSnackbarClose} severity={snackbar.severity} sx={{ width: '100%' }}>
+                        {snackbar.message}
+                    </Alert>
+                </Snackbar>
+            </Box>
+
+            <Box
                 component="img"
                 src={loginimage}
                 alt="Signup Image"
                 sx={{
                     width: 'auto',
                     height: 'auto',
-                    maxWidth:'50%',
-                    marginRight:'40px',
-                    flex:1
+                    maxWidth: '50%',
+                    marginRight: '40px',
+                    flex: 1
                 }}
             />
-         
+
         </div>
     );
 };

@@ -43,7 +43,7 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
     });
     const [showPassword, setShowPassword] = useState(false);
 
-    
+
     /**
      * Validate form fields, check for empty fields, valid email and password strengh
      */
@@ -61,17 +61,17 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
         if (formData.password.length < 8) {
             newErrors.password = 'Password must be at least 8 characters long';
         } else {
-            newErrors.password = ''; 
+            newErrors.password = '';
         }
 
         if (!formData.role) {
             newErrors.role = 'Please select a role';
         }
 
-        setErrors(newErrors); 
+        setErrors(newErrors);
     };
 
-    
+
     /**
      * Handles change in form fields. Updates the corresponding form data state and triggers validation.
      * @param e - event object for input chnage
@@ -92,11 +92,11 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
      */
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        validate(); 
+        validate();
 
-       
+
         if (Object.values(errors).some((error) => error !== '')) {
-            return; 
+            return;
         }
 
         const payload = {
@@ -109,7 +109,7 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
         try {
             console.log('Form Data:', formData);
             console.log('Payload:', payload);
-            const response =await axios.post('http://localhost:5001/api/user/signup', payload, {
+            const response = await axios.post('http://localhost:5000/api/user/signup', payload, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -165,147 +165,147 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
 
     return (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px' }}>
-            
-            <Box 
+
+            <Box
                 component="img"
                 src={signupimage}
                 alt="Signup Image"
                 sx={{
                     width: 'auto',
                     height: 'auto',
-                    maxWidth:'50%',
-                    marginRight:'40px',
-                    flex:1
+                    maxWidth: '50%',
+                    marginRight: '40px',
+                    flex: 1
                 }}
             />
-         
-            <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5,mb:5, p: 3, boxShadow: 3, borderRadius: 2,flex:1 }}>
-            <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                SignUp
-            </Typography>
-            <form onSubmit={handleSubmit}>
-                <Stack spacing={2}>
-                    {/* Full Name */}
-                    <TextField
-                        label="FullName"
-                        name="fullName"
-                        value={formData.fullName}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                        error={!!errors.fullName}
-                        helperText={errors.fullName}
-                    />
 
-                    {/* Email */}
-                    <TextField
-                        label="Email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                        error={!!errors.email}
-                        helperText={errors.email}
-                    />
+            <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, mb: 5, p: 3, boxShadow: 3, borderRadius: 2, flex: 1 }}>
+                <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
+                    SignUp
+                </Typography>
+                <form onSubmit={handleSubmit}>
+                    <Stack spacing={2}>
+                        {/* Full Name */}
+                        <TextField
+                            label="FullName"
+                            name="fullName"
+                            value={formData.fullName}
+                            onChange={handleChange}
+                            fullWidth
+                            required
+                            error={!!errors.fullName}
+                            helperText={errors.fullName}
+                        />
 
-                    <TextField
-                        label="Password"
-                        name="password"
-                        value={formData.password}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                        error={!!errors.password}
-                        helperText={errors.password}
-                        type={showPassword ? 'text' : 'password'}
-                        InputProps={{
-                            endAdornment: (
-                                <InputAdornment position="end">
-                                    <IconButton onClick={() => setShowPassword(!showPassword)}>
-                                        {showPassword ? <Visibility /> : <VisibilityOff />}
-                                    </IconButton>
-                                </InputAdornment>
-                            ),
-                        }}
-                    />
+                        {/* Email */}
+                        <TextField
+                            label="Email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            fullWidth
+                            required
+                            error={!!errors.email}
+                            helperText={errors.email}
+                        />
 
-                    <TextField
-                        label="Role"
-                        name="role"
-                        value={formData.role}
-                        onChange={handleChange}
-                        select
-                        fullWidth
-                        required
-                        error={!!errors.role}
-                        helperText={errors.role}
-                    >
-                        {roles && roles.length > 0 ? (
-                            roles.map((role) => (
-                                <MenuItem key={role} value={role}>
-                                    {role}
-                                </MenuItem>
-                            ))
-                        ) : (
-                            <MenuItem disabled>No roles available</MenuItem>
-                        )}
-                    </TextField>
+                        <TextField
+                            label="Password"
+                            name="password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            fullWidth
+                            required
+                            error={!!errors.password}
+                            helperText={errors.password}
+                            type={showPassword ? 'text' : 'password'}
+                            InputProps={{
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton onClick={() => setShowPassword(!showPassword)}>
+                                            {showPassword ? <Visibility /> : <VisibilityOff />}
+                                        </IconButton>
+                                    </InputAdornment>
+                                ),
+                            }}
+                        />
 
-                    <Button
-                        type="submit"
-                        variant="contained"
-                        color="primary"
-                        size="large"
-                        fullWidth
-                        sx={{
-                            backgroundColor: 'primary.main',
-                            color: '#FFF',
-                            fontWeight: 'bold',
-                            borderRadius: '8px',
-                            padding: '12px 16px',
-                            boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-                        }}
-                        disabled={!!Object.values(errors).find((error) => error !== '') || !formData.fullName || !formData.email || !formData.password || !formData.role}
-                    >
-                        SignUp
-                    </Button>
+                        <TextField
+                            label="Role"
+                            name="role"
+                            value={formData.role}
+                            onChange={handleChange}
+                            select
+                            fullWidth
+                            required
+                            error={!!errors.role}
+                            helperText={errors.role}
+                        >
+                            {roles && roles.length > 0 ? (
+                                roles.map((role) => (
+                                    <MenuItem key={role} value={role}>
+                                        {role}
+                                    </MenuItem>
+                                ))
+                            ) : (
+                                <MenuItem disabled>No roles available</MenuItem>
+                            )}
+                        </TextField>
 
-                    <p>Already have an account? </p>
-                    <Button
-                        type="button"
-                        variant="contained"
-                        color="primary"
-                        size="large"
-                        fullWidth
-                        sx={{
-                            backgroundColor: 'primary.main',
-                            color: '#FFF',
-                            fontWeight: 'bold',
-                            borderRadius: '8px',
-                            padding: '12px 16px',
-                            boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-                        }}
-                        component={Link} to="/login"
-                    >
-                        Login
-                    </Button>
-                </Stack>
-            </form>
+                        <Button
+                            type="submit"
+                            variant="contained"
+                            color="primary"
+                            size="large"
+                            fullWidth
+                            sx={{
+                                backgroundColor: 'primary.main',
+                                color: '#FFF',
+                                fontWeight: 'bold',
+                                borderRadius: '8px',
+                                padding: '12px 16px',
+                                boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                            }}
+                            disabled={!!Object.values(errors).find((error) => error !== '') || !formData.fullName || !formData.email || !formData.password || !formData.role}
+                        >
+                            SignUp
+                        </Button>
 
-            <Snackbar
-                open={snackbar.open}
-                autoHideDuration={6000}
-                onClose={handleSnackbarClose}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-            >
-                <Alert onClose={handleSnackbarClose} severity={snackbar.severity} sx={{ width: '100%' }}>
-                    {snackbar.message}
-                </Alert>
-            </Snackbar>
-        </Box>
+                        <p>Already have an account? </p>
+                        <Button
+                            type="button"
+                            variant="contained"
+                            color="primary"
+                            size="large"
+                            fullWidth
+                            sx={{
+                                backgroundColor: 'primary.main',
+                                color: '#FFF',
+                                fontWeight: 'bold',
+                                borderRadius: '8px',
+                                padding: '12px 16px',
+                                boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                            }}
+                            component={Link} to="/login"
+                        >
+                            Login
+                        </Button>
+                    </Stack>
+                </form>
+
+                <Snackbar
+                    open={snackbar.open}
+                    autoHideDuration={6000}
+                    onClose={handleSnackbarClose}
+                    anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+                >
+                    <Alert onClose={handleSnackbarClose} severity={snackbar.severity} sx={{ width: '100%' }}>
+                        {snackbar.message}
+                    </Alert>
+                </Snackbar>
+            </Box>
         </div>
-        
+
 
     );
 };
