@@ -1,0 +1,128 @@
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../store';
+import { deleteFreelancerProfileByID,fetchFreelancerProfiles } from '../controllers/freelancerprofileController';
+import { AppDispatch } from '../store';
+import {
+    Box,
+    Typography,
+    Card,
+    CardContent,
+    CardActions,
+    Button,
+    Stack,
+    CircularProgress,
+    IconButton,
+} from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import { useNavigate } from 'react-router-dom';
+const FreelancerProfileListing: React.FC = () => {
+    const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user') as string) : null;
+    const dispatch = useDispatch<AppDispatch>();
+    const { freelancerprofiles, loading, error } = useSelector((state: RootState) => state.freelancerprofile);
+    const navigate = useNavigate(); // Initialize navigate hook
+
+    useEffect(() => {
+        dispatch(fetchFreelancerProfiles()); // Fetch projects when component mounts
+    }, [dispatch]);
+
+    const handleEdit = (freelancerprofile: any) => {
+        console.log(`Edit project with ID: ${freelancerprofile._id}`);
+        navigate(`/edit-profile/${freelancerprofile._id}`, { state: freelancerprofile });
+    };
+
+    const handleDelete = (profileId: string) => {
+        if (window.confirm('Are you sure you want to delete this project?')) {
+            dispatch(deleteFreelancerProfileByID(profileId));
+        }
+    };
+
+    const handleViewDetails = (profileId: string) => {
+        navigate(`/view-profile/${profileId}`);
+    };
+
+    if (loading) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
+                <CircularProgress />
+            </Box>
+        );
+    }
+
+    if (error) {
+        return (
+            <Typography variant="h6" color="error" sx={{ textAlign: 'center', mt: 5 }}>
+                Failed to load profiles: {error}
+            </Typography>
+        );
+    }
+
+    return (
+        <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
+             <Box
+            display="flex"
+            alignItems="center"
+            justifyContent="space-between"
+            padding="16px"
+            sx={{
+                borderBottom: '1px solid #ddd',
+            }}
+        >
+            <h1 style={{ margin: 0 }}>Profiles</h1>
+            <Button
+                variant="contained"
+                color="primary"
+                size="large"
+                sx={{
+                    backgroundColor: 'primary.main',
+                    color: '#FFF',
+                    fontWeight: 'bold',
+                    borderRadius: '8px',
+                    padding: '12px 16px',
+                    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                }}
+                onClick={() => navigate(`/post-profile/${user.id}`)}
+            >
+                Create New Profile
+            </Button>
+        </Box>
+            <Stack spacing={3}>
+                {freelancerprofiles.map((freelancerprofile) => (
+                    <Card key={freelancerprofile._id} sx={{ boxShadow: 3 }}>
+                        <CardContent>
+                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                                <Typography variant="h5" sx={{ flexGrow: 1 }}>
+                                    {freelancerprofile.description}
+                                </Typography>
+                                <Box>
+                                    <IconButton onClick={() => handleEdit(freelancerprofile)} key={freelancerprofile._id} color="primary" sx={{ mr: 1 }}>
+                                        <EditIcon />
+                                    </IconButton>
+                                    <IconButton onClick={() => handleDelete(freelancerprofile._id)} color="error">
+                                        <DeleteIcon />
+                                    </IconButton>
+                                </Box>
+                            </Box>
+                            <Typography variant="body2" sx={{ mt: 1 }}>
+                                Pricing: ${freelancerprofile.pricing}
+                            </Typography>
+                            <Typography variant="body2">
+                                No of Days to complete: {freelancerprofile.noOfDaysToComplete}
+                            </Typography>
+                        </CardContent>
+                        <CardActions>
+                            <Button onClick={() => handleViewDetails(freelancerprofile._id)} variant="contained" size="small">
+                                View Details
+                            </Button>
+                        </CardActions>
+                    </Card>
+                ))}
+            </Stack>
+        </Box>
+       
+
+    );
+};
+
+export default FreelancerProfileListing;

@@ -1,8 +1,7 @@
-import {  Button, Box} from '@mui/material';
+import { Button, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 export default function Home() {
-    const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user') as string) : null;
     const navigate = useNavigate();
     return (
         <Box
@@ -24,12 +23,12 @@ export default function Home() {
                     color: '#FFF',
                     fontWeight: 'bold',
                     borderRadius: '8px',
-                    padding: '12px 16px',
+                    padding: '12px 10px',
                     boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
                 }}
-                onClick={() => navigate(`/post-profile/${user.id}`)}
+                onClick={() => navigate(`/profile-list`)}
             >
-                Create New Profile
+                View All Profiles
             </Button>
         </Box>
     );
