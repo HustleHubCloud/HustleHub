@@ -81,21 +81,7 @@ const ProjectDetail: React.FC = () => {
                     <Typography variant="body2">
                         <strong> PostedAt:</strong> {project.postedAt}
                     </Typography>
-                    <Typography variant="body2">
-                        <strong> Current Bid Count:</strong> {project.currentBidCount}
-                    </Typography>
-                    <Typography variant="body2">
-                        <strong> Minimum Bid:</strong> {project.minimumBid}
-                    </Typography>
-                    <Typography variant="body2">
-                        <strong> Average Bid:</strong> {project.averageBid}
-                    </Typography>
-                    <Button onClick={() => navigate('/bid')} variant="contained"
-                        color="primary"
-                        size="large"
-                    >
-                        View Bids
-                    </Button>
+
                 </CardContent>
             </Card>
         </Box>

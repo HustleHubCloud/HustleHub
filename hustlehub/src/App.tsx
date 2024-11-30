@@ -124,7 +124,6 @@ function App() {
             <Route path="/ContactUs" element={<ContactForm />} />
             <Route path="/postbid" element={<PostBid />} />
             <Route path="/bids/projects/:projectId" element={<ListAllBids />} />
-            <Route path="/project-list" element={<ProjectListing />} />
             <Route
               path="/edit-project/:projectId"
               element={

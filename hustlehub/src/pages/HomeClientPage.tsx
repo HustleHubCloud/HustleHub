@@ -1,5 +1,6 @@
 import { Button } from "@mui/material"
 import { useNavigate } from "react-router-dom"
+import ProjectListing from "../components/ProjectListing";
 
 export default function Home() {
     const navigate = useNavigate();
@@ -11,6 +12,7 @@ export default function Home() {
             >
                 Post Project
             </Button>
+            <ProjectListing />
         </>
     )
 

@@ -38,7 +38,7 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         dispatch(editProjectById(formData)); // Dispatching the thunk to update project
-        navigate('/project-list');
+        navigate('/HomeClient');
     };
 
     const handleSnackbarClose = () => {
@@ -132,30 +132,7 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
                         fullWidth
                         required
                     />
-                    <TextField
-                        label="Current Bid Count"
-                        name="currentBidCount"
-                        value={formData.currentBidCount}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-                    <TextField
-                        label="Minimum Bid"
-                        name="minimumBid"
-                        value={formData.minimumBid}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-                    <TextField
-                        label="Average Bid"
-                        name="averageBid"
-                        value={formData.averageBid}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
+
                     <Button
                         type="submit"
                         variant="contained"

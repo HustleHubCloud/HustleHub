@@ -17,6 +17,7 @@ import {
 } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
+import PaymentIcon from '@mui/icons-material/Payment'; // Import Payment Icon
 import { useNavigate } from 'react-router-dom';
 const ProjectListing: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();
@@ -92,11 +93,30 @@ const ProjectListing: React.FC = () => {
                             <Typography variant="body2">
                                 Deadline: {new Date(project.deadline).toLocaleDateString()}
                             </Typography>
+                            <Typography variant="body2">
+                                Status: {project.status}
+                            </Typography>
                         </CardContent>
                         <CardActions>
                             <Button onClick={() => handleViewDetails(project._id)} variant="contained" size="small">
                                 View Details
                             </Button>
+                            <Button onClick={() => navigate(`/bids/projects/${project._id}`)} variant="contained"
+                                color="primary"
+                                size="small"
+                            >
+                                View Bids
+                            </Button>
+                            {project.status === 'completed' && (
+                                <Button
+                                    variant="contained"
+                                    color="success"
+                                    size="small"
+                                    startIcon={<PaymentIcon />}
+                                >
+                                    Make Payment
+                                </Button>
+                            )}
                         </CardActions>
                     </Card>
                 ))}
