@@ -19,7 +19,7 @@ import {
 import axios from 'axios';
 
 type Bid = {
-    id: string;
+    bidId: string; // Unique bid identifier provided by the API
     freelancerId: string;
     bidAmount: number;
     deliveryTime: number;
@@ -49,7 +49,8 @@ const ListAllBids: React.FC = () => {
                 setError(null);
 
                 const response = await axios.get(`http://localhost:5001/api/bids/projects/${projectId}`);
-                setBids(response.data);
+                console.log('Fetched Bids:', response.data); // Debugging: Ensure bidId is part of the response
+                setBids(response.data); // Store fetched bids in state
                 setLoading(false);
             } catch (err: any) {
                 console.error('Error fetching bids:', err.response || err.message);
@@ -64,9 +65,10 @@ const ListAllBids: React.FC = () => {
     const handleStatusChange = async (bidId: string, newStatus: string) => {
         try {
             const response = await axios.put(`http://localhost:5001/api/bids/${bidId}/status`, { status: newStatus });
+            // Update the local state with the new status
             setBids((prevBids) =>
                 prevBids.map((bid) =>
-                    bid.id === bidId ? { ...bid, status: response.data.status } : bid
+                    bid.bidId === bidId ? { ...bid, status: response.data.status } : bid
                 )
             );
             setSnackbar({
@@ -128,32 +130,31 @@ const ListAllBids: React.FC = () => {
                         </TableHead>
                         <TableBody>
                             {bids.map((bid) => (
-                                <TableRow key={bid.id}>
+                                <TableRow key={bid.bidId}>
                                     <TableCell>{bid.freelancerId}</TableCell>
                                     <TableCell align="right">{bid.bidAmount}</TableCell>
                                     <TableCell align="right">{bid.deliveryTime}</TableCell>
                                     <TableCell align="center">
-              <Select
-        value={bid.status}
-        onChange={(e) => handleStatusChange(bid.id, e.target.value)}
-        sx={{
-            height: '30px', // Set the desired height
-            fontSize: '14px', // Adjust font size if needed
-        }}
-        MenuProps={{
-            PaperProps: {
-                sx: {
-                    maxHeight: '200px', // Optional: Limit dropdown height
-                },
-            },
-        }}
-    >
-        <MenuItem value="pending">Pending</MenuItem>
-        <MenuItem value="accepted">Accepted</MenuItem>
-        <MenuItem value="rejected">Rejected</MenuItem>
-    </Select>
-</TableCell>
-
+                                        <Select
+                                            value={bid.status}
+                                            onChange={(e) => handleStatusChange(bid.bidId, e.target.value)}
+                                            sx={{
+                                                height: '30px', // Compact dropdown height
+                                                fontSize: '14px', // Adjust font size for compact display
+                                            }}
+                                            MenuProps={{
+                                                PaperProps: {
+                                                    sx: {
+                                                        maxHeight: '200px', // Optional: Limit dropdown height
+                                                    },
+                                                },
+                                            }}
+                                        >
+                                            <MenuItem value="pending">Pending</MenuItem>
+                                            <MenuItem value="accepted">Accepted</MenuItem>
+                                            <MenuItem value="rejected">Rejected</MenuItem>
+                                        </Select>
+                                    </TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
