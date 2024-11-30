@@ -50,7 +50,7 @@ const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         dispatch(postProject(formData)); // Dispatching the thunk to post project
-        navigate('/project-list');
+        navigate('/HomeClient');
     };
 
     const handleSnackbarClose = () => {
