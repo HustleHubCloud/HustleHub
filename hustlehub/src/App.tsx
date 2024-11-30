@@ -13,13 +13,16 @@ import HomeAdmin from './pages/HomeAdminPage';
 import HomeClient from './pages/HomeClientPage';
 import HomeFreelancer from './pages/HomeFreelancerPage';
 import AuthenticatedRoute from './components/AuthenticatedRoute';
-import CreateFreelancerProfile from './pages/CreateFreelancerProfileForm';
 import ContactForm from './pages/ContactUsForm';
 import store from './store';
 import { Provider } from 'react-redux';
 import ProjectListing from './components/ProjectListing';
 import EditProjectForm from './components/EditProject';
 import ProjectDetail from './components/ProjectDetail';
+import PostFreelancerProfileForm from './components/PostFreelancerProfileForm'; 
+import ProfileList from './components/FreelancerProfileListing';
+import EditFreelancerProfile from "./components/EditFreelancerProfile";
+import FreelancerDetail from './components/FreelancerDetail';
 import ProjectDetailFreelancer from './components/ProjectDetailFreelancer';
 import AboutUsPage from './pages/AboutUsPage';
 import PrivatePolicyPage from './pages/PrivatePolicyPage';
@@ -56,7 +59,7 @@ function App() {
   // };
 
   const initialProfieData = {
-    description: 'Looking for a freelance developer to build a personal portfolio.',
+    description: 'Experienced web developer specializing in full-stack development.',
     skills: ['HTML', 'CSS', 'JavaScript'],
     category: 'Web Development',
     pricing: '50',
@@ -152,14 +155,41 @@ function App() {
               />
             }
           />
-          <Route
-            path="/post-profile/:userId"
+          <Route path="/post-profile/:userId"
             element={
-              <CreateFreelancerProfile
-                initialData={initialProfieData} // Pre-fill the form with sample data
-                categories={categories} // Provide custom categories
-
-              />
+              <Provider store={store}>
+                <PostFreelancerProfileForm
+                  initialData={initialProfieData} // Pre-fill the form with sample data
+                  categories={categories} // Provide custom categories
+                />
+              </Provider>
+            }
+          />
+          <Route path="/profile-list"
+            element={
+              <Provider store={store}>
+                <ProfileList
+                />
+              </Provider>
+            }
+          />
+          <Route
+            path="/view-profile/:profileId"
+            element={
+              <Provider store={store}>
+                <FreelancerDetail
+                />
+              </Provider>
+            }
+          />
+          <Route
+            path="/edit-profile/:profileId"
+            element={
+              <Provider store={store}>
+                <EditFreelancerProfile
+                  categories={categories} // Provide categories to the edit form
+                />
+              </Provider>
             }
           />
           <Route

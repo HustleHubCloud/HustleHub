@@ -1,0 +1,85 @@
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate, useParams } from 'react-router-dom';
+import { fetchFreelancerProfileById} from '../controllers/freelancerprofileController';
+import { RootState } from '../store';
+import { AppDispatch } from '../store';
+import {
+    Box,
+    Typography,
+    CircularProgress,
+    Card,
+    CardContent,
+    Button,
+} from '@mui/material';
+
+const FreelancerProfileDetail: React.FC = () => {
+    const { profileId } = useParams<{ profileId: string }>(); // Get the project ID from URL
+    const dispatch = useDispatch<AppDispatch>();
+    const { freelancerprofile, loading, error } = useSelector((state: RootState) => state.freelancerprofile);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        if (profileId) {
+            dispatch(fetchFreelancerProfileById(profileId)); // Fetch project by ID
+        }
+    }, [dispatch, profileId]);
+
+    if (loading) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
+                <CircularProgress />
+            </Box>
+        );
+    }
+
+    if (error) {
+        return (
+            <Typography variant="h6" color="error" sx={{ textAlign: 'center', mt: 5 }}>
+                Failed to load project details: {error}
+            </Typography>
+        );
+    }
+
+    if (!freelancerprofile) {
+        return (
+            <Typography variant="h6" color="textSecondary" sx={{ textAlign: 'center', mt: 5 }}>
+                Profile not found
+            </Typography>
+        );
+    }else{
+        console.log(freelancerprofile);
+    }
+
+    return (
+        <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
+            <Card sx={{ boxShadow: 3 }}>
+                <CardContent>
+                    <Typography variant="h4" sx={{ mb: 3 }}>
+                        {freelancerprofile.description}
+                    </Typography>
+                    <Typography variant="body2" >
+                    <strong> Skills:</strong>{freelancerprofile.skills}
+                    </Typography>
+                    <Typography variant="body2">
+                        <strong> Category:</strong> {freelancerprofile.category}
+                    </Typography>
+                    <Typography variant="body2" sx={{ mb: 1 }}>
+                        <strong>Pricing:</strong> ${freelancerprofile.pricing}
+                    </Typography>
+                    <Typography variant="body2">
+                        <strong>Days To Complete:</strong> {freelancerprofile.noOfDaysToComplete}
+                    </Typography>
+                    <Typography variant="body2">
+                        <strong> Previous Companies:</strong> {freelancerprofile.previousCompanies}
+                    </Typography>
+                    <Typography variant="body2">
+                        <strong> Portfolio:</strong> {freelancerprofile.portfolio}
+                    </Typography>
+                </CardContent>
+            </Card>
+        </Box>
+    );
+};
+
+export default FreelancerProfileDetail;

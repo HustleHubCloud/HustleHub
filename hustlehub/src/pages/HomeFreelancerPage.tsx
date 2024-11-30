@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
@@ -15,7 +16,6 @@ import {
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 export default function Home() {
-    const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user') as string) : null;
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const { projects, loading, error } = useSelector((state: RootState) => state.project);
@@ -55,6 +55,19 @@ export default function Home() {
                 justifyContent="space-between"
                 padding="16px"
                 sx={{
+                    backgroundColor: 'primary.main',
+                    color: '#FFF',
+                    fontWeight: 'bold',
+                    borderRadius: '8px',
+                    padding: '12px 10px',
+                    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                }}
+                onClick={() => navigate(`/profile-list`)}
+            >
+                View All Profiles
+            </Button>
+        </Box>
+
                     borderBottom: '1px solid #ddd',
                 }}
             >
