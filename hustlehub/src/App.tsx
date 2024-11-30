@@ -23,6 +23,9 @@ import PostFreelancerProfileForm from './components/PostFreelancerProfileForm';
 import ProfileList from './components/FreelancerProfileListing';
 import EditFreelancerProfile from "./components/EditFreelancerProfile";
 import FreelancerDetail from './components/FreelancerDetail';
+import ProjectDetailFreelancer from './components/ProjectDetailFreelancer';
+import AboutUsPage from './pages/AboutUsPage';
+import PrivatePolicyPage from './pages/PrivatePolicyPage';
 
 function App() {
   // Example: categories and initial data for the form
@@ -124,6 +127,15 @@ function App() {
               </Provider>
             }
           />
+          <Route
+            path="/view-project-freelancer/:projectId"
+            element={
+              <Provider store={store}>
+                <ProjectDetailFreelancer
+                />
+              </Provider>
+            }
+          />
 
           <Route
             path="/post-review"
@@ -212,11 +224,13 @@ function App() {
           <Route
             path="/HomeFreelancer"
             element={
-              <AuthenticatedRoute requiredRole="freelancer">
+              <Provider store={store}>
+                <AuthenticatedRoute requiredRole="freelancer">
 
-                <HomeFreelancer
-                />
-              </AuthenticatedRoute>
+                  <HomeFreelancer
+                  />
+                </AuthenticatedRoute>
+              </Provider>
             }
 
           />
@@ -234,6 +248,22 @@ function App() {
               <ContactForm
               />
 
+            }
+          />
+          <Route
+            path="/about"
+            element={
+              <AboutUsPage
+
+              />
+            }
+          />
+          <Route
+            path="/privacy"
+            element={
+              <PrivatePolicyPage
+
+              />
             }
           />
           <Route path='/postbid' element={
