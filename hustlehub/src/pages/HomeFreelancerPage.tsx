@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
@@ -15,16 +14,15 @@ import {
     CircularProgress,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+
 export default function Home() {
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const { projects, loading, error } = useSelector((state: RootState) => state.project);
 
-
     useEffect(() => {
         dispatch(fetchAllProjects()); // Fetch projects when component mounts
     }, [dispatch]);
-
 
     const handleViewDetails = (projectId: string) => {
         // Redirect to the ProjectDetail page with the project ID
@@ -49,6 +47,7 @@ export default function Home() {
 
     return (
         <>
+            {/* View All Profiles Section */}
             <Box
                 display="flex"
                 alignItems="center"
@@ -62,16 +61,34 @@ export default function Home() {
                     padding: '12px 10px',
                     boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
                 }}
-                onClick={() => navigate(`/profile-list`)}
             >
-                View All Profiles
-            </Button>
-        </Box>
+                <Button
+                    variant="contained"
+                    onClick={() => navigate(`/profile-list`)}
+                    sx={{
+                        backgroundColor: '#FFF',
+                        color: 'primary.main',
+                        fontWeight: 'bold',
+                    }}
+                >
+                    View All Profiles
+                </Button>
+            </Box>
 
+            {/* Header Section */}
+            <Box
+                sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    mt: 2,
+                    padding: '16px',
                     borderBottom: '1px solid #ddd',
                 }}
             >
-                <h1 style={{ margin: 0 }}>Hello Freelancer</h1>
+                <Typography variant="h5" sx={{ margin: 0 }}>
+                    Hello Freelancer
+                </Typography>
                 <Button
                     variant="contained"
                     color="primary"
@@ -84,11 +101,13 @@ export default function Home() {
                         padding: '12px 16px',
                         boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
                     }}
-                    onClick={() => navigate(`/post-profile/${user.id}`)}
+                    onClick={() => navigate(`/post-profile`)}
                 >
                     Create New Profile
                 </Button>
             </Box>
+
+            {/* Project Listings Section */}
             <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
                 <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
                     Project Listings
@@ -126,5 +145,4 @@ export default function Home() {
             </Box>
         </>
     );
-
 }
