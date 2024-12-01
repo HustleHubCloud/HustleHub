@@ -46,6 +46,12 @@ const ProjectListing: React.FC = () => {
         navigate(`/view-project/${projectId}`);
     };
 
+    //remove this if error
+    const handlePayment = (project: any) => {
+        // Pass project details via state when navigating to payment page
+        navigate(`/payment/${project._id}`, { state: { project } });
+    };
+
     if (loading) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
@@ -113,6 +119,8 @@ const ProjectListing: React.FC = () => {
                                     color="success"
                                     size="small"
                                     startIcon={<PaymentIcon />}
+                                 //   onClick={() => navigate(`/payment/${project._id}`)}
+                                 onClick={() => handlePayment(project)}
                                 >
                                     Make Payment
                                 </Button>
