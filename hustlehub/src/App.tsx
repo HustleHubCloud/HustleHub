@@ -27,6 +27,11 @@ import FreelancerDetail from './components/FreelancerDetail';
 import ProjectDetailFreelancer from './components/ProjectDetailFreelancer';
 import AboutUsPage from './pages/AboutUsPage';
 import PrivatePolicyPage from './pages/PrivatePolicyPage';
+import PaymentForm from './components/Payment';
+import { Elements } from '@stripe/react-stripe-js';
+const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY as string;
+const stripePromise = loadStripe(stripePublicKey);
+import { loadStripe } from "@stripe/stripe-js";
 
 function App() {
   const categories = ['Web Development', 'Design', 'AI/ML', 'Content Writing', 'Other'];
@@ -150,6 +155,14 @@ function App() {
             />
             <Route path="/about" element={<AboutUsPage />} />
             <Route path="/privacy" element={<PrivatePolicyPage />} />
+            <Route
+                path="/payment/:id"
+                element={
+                    <Elements stripe={stripePromise}>
+                        <PaymentForm />
+                    </Elements>
+                }
+            />
           </Routes>
         </Container>
         <Footer />
