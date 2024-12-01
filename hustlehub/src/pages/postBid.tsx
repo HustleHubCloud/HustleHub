@@ -1,31 +1,56 @@
-import React, { useState } from 'react';
-import { TextField, Button, Box, Typography, Stack, Snackbar, Alert, AlertColor } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import { TextField, Button, Box, Typography, Stack, Snackbar, Alert } from '@mui/material';
+import { useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { RootState } from '../store';
 import axios from 'axios';
 
 const PostBid: React.FC = () => {
+    const { projectId } = useParams<{ projectId: string }>();
+    const loggedInUser = useSelector((state: RootState) => state.auth); // Fetch logged-in user details
+    const freelancerId = loggedInUser.id; // Extract Freelancer ID
+    const freelancerName = loggedInUser.name; // Extract Freelancer Name
+
     const [formData, setFormData] = useState({
-        projectId: '', // Passed in the URL
-        freelancerId: '', // New field for the request body
         bidAmount: '',
         deliveryTime: '',
     });
 
+    const [projectName, setProjectName] = useState<string>('Loading...');
     const [snackbar, setSnackbar] = useState<{
         open: boolean;
         message: string;
-        severity: AlertColor;
+        severity: 'success' | 'error';
     }>({
         open: false,
         message: '',
         severity: 'success',
     });
 
+    useEffect(() => {
+        const fetchProjectDetails = async () => {
+            if (projectId) {
+                try {
+                    const response = await axios.get(`http://localhost:5000/api/projects/${projectId}`);
+                    setProjectName(response.data.title || 'Unknown Project');
+                } catch (err: any) {
+                    console.error('Error fetching project details:', {
+                        message: err.message,
+                        response: err.response?.data || 'No response from server',
+                    });
+                    setProjectName('Error loading project name');
+                }
+            }
+        };
+
+        fetchProjectDetails();
+    }, [projectId]);
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
 
-        // Restrict numeric fields to numeric values only
         if (name === 'bidAmount' || name === 'deliveryTime') {
-            if (!/^\d*$/.test(value)) return; // Prevent invalid input
+            if (!/^\d*$/.test(value)) return; // Ensure only numeric input
         }
 
         setFormData({ ...formData, [name]: value });
@@ -33,8 +58,6 @@ const PostBid: React.FC = () => {
 
     const handleClear = () => {
         setFormData({
-            projectId: '',
-            freelancerId: '',
             bidAmount: '',
             deliveryTime: '',
         });
@@ -43,9 +66,8 @@ const PostBid: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        const { projectId, freelancerId, bidAmount, deliveryTime } = formData;
+        const { bidAmount, deliveryTime } = formData;
 
-        // Ensure required fields are provided
         if (!projectId || !freelancerId) {
             setSnackbar({
                 open: true,
@@ -56,13 +78,13 @@ const PostBid: React.FC = () => {
         }
 
         const payload = {
-            freelancerId, // Add freelancerId to the request body
+            freelancerId, // Push Freelancer ID to backend
             bidAmount: Number(bidAmount),
             deliveryTime: Number(deliveryTime),
         };
 
         try {
-            await axios.post(`http://localhost:5001/api/bids/projects/${projectId}`, payload); // Correct API endpoint
+            await axios.post(`http://localhost:5000/api/bids/projects/${projectId}`, payload);
 
             setSnackbar({
                 open: true,
@@ -86,6 +108,10 @@ const PostBid: React.FC = () => {
         setSnackbar({ ...snackbar, open: false });
     };
 
+    const handleBack = () => {
+        window.history.back();
+    };
+
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
@@ -93,22 +119,12 @@ const PostBid: React.FC = () => {
             </Typography>
             <form onSubmit={handleSubmit}>
                 <Stack spacing={2}>
-                    <TextField
-                        label="Project ID"
-                        name="projectId"
-                        value={formData.projectId}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-                    <TextField
-                        label="Freelancer ID"
-                        name="freelancerId"
-                        value={formData.freelancerId}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
+                    {/* Display Project Name */}
+                    <TextField label="Project Name" value={projectName} fullWidth disabled />
+
+                    {/* Display Freelancer Name */}
+                    <TextField label="Freelancer Name" value={freelancerName} fullWidth disabled />
+
                     <TextField
                         label="Bid Amount"
                         name="bidAmount"
@@ -150,6 +166,17 @@ const PostBid: React.FC = () => {
                     </Stack>
                 </Stack>
             </form>
+            <Box sx={{ mt: 3, textAlign: 'center' }}>
+                <Button
+                    variant="outlined"
+                    color="secondary"
+                    size="large"
+                    fullWidth
+                    onClick={handleBack}
+                >
+                    Back
+                </Button>
+            </Box>
             <Snackbar
                 open={snackbar.open}
                 autoHideDuration={6000}

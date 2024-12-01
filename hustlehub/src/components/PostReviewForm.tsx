@@ -52,7 +52,7 @@ const ReviewForm: React.FC = () => {
 
         try {
             // Send the review data to the server using a POST request
-            await axios.post('http://localhost:5001/api/reviews', payload);
+            await axios.post('http://localhost:5000/api/reviews', payload);
 
             // If the request is successful, show a success Snackbar
             setSnackbar({

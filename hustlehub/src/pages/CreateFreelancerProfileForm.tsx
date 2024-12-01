@@ -135,7 +135,7 @@ const CreateFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialD
                 throw new Error('Authorization token is missing');
             }
 
-            const url = `http://localhost:5001/api/user/${encodeURIComponent(userId)}/profile`;
+            const url = `http://localhost:5000/api/user/${encodeURIComponent(userId)}/profile`;
 
             const response =await axios.post(url, payload, {
                 headers: {

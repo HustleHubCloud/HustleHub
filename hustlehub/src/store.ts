@@ -1,12 +1,37 @@
-// src/store/index.ts
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import projectReducer from './reducers/projectReducer';
 import freelancerReducer from './reducers/freelancerReducer';
+
+interface AuthState {
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+}
+
+const initialAuthState: AuthState = {
+    id: '',
+    name: '',
+    email: '',
+    role: '',
+};
+
+const authSlice = createSlice({
+    name: 'auth',
+    initialState: initialAuthState,
+    reducers: {
+        login: (state, action: PayloadAction<AuthState>) => action.payload,
+        logout: () => initialAuthState,
+    },
+});
+
+export const { login, logout } = authSlice.actions;
 
 const store = configureStore({
     reducer: {
         project: projectReducer,
-        freelancerprofile:freelancerReducer,
+        freelancerprofile: freelancerReducer,
+        auth: authSlice.reducer,
     },
 });
 
