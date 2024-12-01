@@ -8,7 +8,6 @@ import axios from 'axios';
 const PostBid: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
     const loggedInUser = useSelector((state: RootState) => state.auth); // Fetch logged-in user details
-    const freelancerId = loggedInUser.id; // Extract Freelancer ID
     const freelancerName = loggedInUser.name; // Extract Freelancer Name
 
     const [formData, setFormData] = useState({
@@ -68,17 +67,17 @@ const PostBid: React.FC = () => {
 
         const { bidAmount, deliveryTime } = formData;
 
-        if (!projectId || !freelancerId) {
+        if (!projectId || !freelancerName) {
             setSnackbar({
                 open: true,
-                message: 'Project ID and Freelancer ID are required.',
+                message: 'Project ID and Freelancer Name are required.',
                 severity: 'error',
             });
             return;
         }
 
         const payload = {
-            freelancerId, // Push Freelancer ID to backend
+            freelancerId: freelancerName, // Keep the key as "freelancerId" but send the freelancer name as its value
             bidAmount: Number(bidAmount),
             deliveryTime: Number(deliveryTime),
         };
