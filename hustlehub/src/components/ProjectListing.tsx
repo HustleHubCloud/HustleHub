@@ -42,8 +42,15 @@ const ProjectListing: React.FC = () => {
         navigate(`/view-project/${projectId}`);
     };
 
+
     const handleViewBids = (projectId: string) => {
         navigate(`/bids/projects/${projectId}`); // Navigate to ListAllBids with projectId
+
+    //remove this if error
+    const handlePayment = (project: any) => {
+        // Pass project details via state when navigating to payment page
+        navigate(`/payment/${project._id}`, { state: { project } });
+
     };
 
     if (loading) {
@@ -115,6 +122,8 @@ const ProjectListing: React.FC = () => {
                                     color="success"
                                     size="small"
                                     startIcon={<PaymentIcon />}
+                                 //   onClick={() => navigate(`/payment/${project._id}`)}
+                                 onClick={() => handlePayment(project)}
                                 >
                                     Make Payment
                                 </Button>
