@@ -74,21 +74,21 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         validate();
-    
+
         const payload = {
             email: formData.email,
             password: formData.password,
         };
-    
+
         try {
             const response = await axios.post('http://localhost:5000/api/user/login', payload, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
             });
-    
+
             const { token, user } = response.data;
-    
+
             // Store user data in Redux
             dispatch(
                 login({
@@ -98,22 +98,23 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
                     role: user.role,
                 })
             );
-    
+
             // Optionally store token and user in localStorage
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(user));
-    
+            localStorage.setItem('userId', user.id);
+
             setSnackbar({
                 open: true,
                 message: 'Login successful!',
                 severity: 'success',
             });
-    
+
             setFormData({
                 email: '',
                 password: '',
             });
-    
+
             switch (user.role) {
                 case 'admin':
                     navigate('/HomeAdmin');
@@ -136,7 +137,7 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
             });
         }
     };
-        
+
 
     useEffect(() => {
         validate();
