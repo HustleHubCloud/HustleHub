@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
-import { fetchAllProjects } from '../controllers/projectController'; // Thunk for fetching projects
+import { fetchAllProjects } from '../controllers/projectController'; 
 import { AppDispatch } from '../store';
 import {
     Box,
@@ -29,6 +29,11 @@ export default function Home() {
         navigate(`/view-project-freelancer/${projectId}`);
     };
 
+    const handleSubmitBid = (projectId: string) => {
+        // Redirect to the PostBid page with the project ID
+        navigate(`/postbid/${projectId}`);
+    };
+
     if (loading) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
@@ -47,66 +52,6 @@ export default function Home() {
 
     return (
         <>
-            {/* View All Profiles Section */}
-            <Box
-                display="flex"
-                alignItems="center"
-                justifyContent="space-between"
-                padding="16px"
-                sx={{
-                    backgroundColor: 'primary.main',
-                    color: '#FFF',
-                    fontWeight: 'bold',
-                    borderRadius: '8px',
-                    padding: '12px 10px',
-                    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-                }}
-            >
-                <Button
-                    variant="contained"
-                    onClick={() => navigate(`/profile-list`)}
-                    sx={{
-                        backgroundColor: '#FFF',
-                        color: 'primary.main',
-                        fontWeight: 'bold',
-                    }}
-                >
-                    View All Profiles
-                </Button>
-            </Box>
-
-            {/* Header Section */}
-            <Box
-                sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    mt: 2,
-                    padding: '16px',
-                    borderBottom: '1px solid #ddd',
-                }}
-            >
-                <Typography variant="h5" sx={{ margin: 0 }}>
-                    Hello Freelancer
-                </Typography>
-                <Button
-                    variant="contained"
-                    color="primary"
-                    size="large"
-                    sx={{
-                        backgroundColor: 'primary.main',
-                        color: '#FFF',
-                        fontWeight: 'bold',
-                        borderRadius: '8px',
-                        padding: '12px 16px',
-                        boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-                    }}
-                    onClick={() => navigate(`/post-profile`)}
-                >
-                    Create New Profile
-                </Button>
-            </Box>
-
             {/* Project Listings Section */}
             <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
                 <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
@@ -135,7 +80,11 @@ export default function Home() {
                                 <Button onClick={() => handleViewDetails(project._id)} variant="contained" size="small">
                                     View Details
                                 </Button>
-                                <Button variant="contained" size="small">
+                                <Button
+                                    onClick={() => handleSubmitBid(project._id)}
+                                    variant="contained"
+                                    size="small"
+                                >
                                     Submit Bid
                                 </Button>
                             </CardActions>

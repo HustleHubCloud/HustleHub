@@ -15,6 +15,7 @@ import {
     MenuItem,
     Snackbar,
     Alert,
+    Button,
 } from '@mui/material';
 import axios from 'axios';
 
@@ -29,6 +30,7 @@ type Bid = {
 const ListAllBids: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
     const [bids, setBids] = useState<Bid[]>([]);
+    const [projectName, setProjectName] = useState<string>('Loading...');
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: "success" | "error" }>({
@@ -38,9 +40,10 @@ const ListAllBids: React.FC = () => {
     });
 
     useEffect(() => {
-        const fetchBids = async () => {
+        const fetchProjectDetails = async () => {
             if (!projectId) {
-                console.error('Project ID is undefined');
+                setError('Project ID is missing. Unable to fetch project details.');
+                setLoading(false);
                 return;
             }
 
@@ -48,24 +51,31 @@ const ListAllBids: React.FC = () => {
                 setLoading(true);
                 setError(null);
 
-                const response = await axios.get(`http://localhost:5001/api/bids/projects/${projectId}`);
-                console.log('Fetched Bids:', response.data); // Debugging: Ensure bidId is part of the response
-                setBids(response.data); // Store fetched bids in state
+                // Fetch project name
+                const projectResponse = await axios.get(`http://localhost:5000/api/projects/${projectId}`);
+                setProjectName(projectResponse.data.title || 'Unknown Project');
+
+                // Fetch bids for the project
+                const bidsResponse = await axios.get(`http://localhost:5000/api/bids/projects/${projectId}`);
+                setBids(bidsResponse.data);
+
                 setLoading(false);
             } catch (err: any) {
-                console.error('Error fetching bids:', err.response || err.message);
-                setError('Failed to fetch bids. Please try again later.');
+                console.error('Error fetching data:', {
+                    message: err.message,
+                    response: err.response?.data || 'No response from server',
+                });
+                setError('Failed to fetch project details or bids. Please try again later.');
                 setLoading(false);
             }
         };
 
-        fetchBids();
+        fetchProjectDetails();
     }, [projectId]);
 
     const handleStatusChange = async (bidId: string, newStatus: string) => {
         try {
-            const response = await axios.put(`http://localhost:5001/api/bids/${bidId}/status`, { status: newStatus });
-            // Update the local state with the new status
+            const response = await axios.put(`http://localhost:5000/api/bids/${bidId}/status`, { status: newStatus });
             setBids((prevBids) =>
                 prevBids.map((bid) =>
                     bid.bidId === bidId ? { ...bid, status: response.data.status } : bid
@@ -77,7 +87,10 @@ const ListAllBids: React.FC = () => {
                 severity: 'success',
             });
         } catch (err: any) {
-            console.error('Error updating status:', err.response || err.message);
+            console.error('Error updating status:', {
+                message: err.message,
+                response: err.response?.data || 'No response from server',
+            });
             setSnackbar({
                 open: true,
                 message: 'Failed to update status. Please try again.',
@@ -88,6 +101,10 @@ const ListAllBids: React.FC = () => {
 
     const handleCloseSnackbar = () => {
         setSnackbar({ ...snackbar, open: false });
+    };
+
+    const handleBack = () => {
+        window.history.back(); // Navigate to the previous page
     };
 
     if (loading) {
@@ -111,7 +128,7 @@ const ListAllBids: React.FC = () => {
     return (
         <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5, p: 3 }}>
             <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
-                Bids Submitted for Project: {projectId}
+                Bids Submitted for Project: {projectName}
             </Typography>
             {bids.length === 0 ? (
                 <Typography variant="h6" sx={{ textAlign: 'center' }}>
@@ -139,13 +156,13 @@ const ListAllBids: React.FC = () => {
                                             value={bid.status}
                                             onChange={(e) => handleStatusChange(bid.bidId, e.target.value)}
                                             sx={{
-                                                height: '30px', // Compact dropdown height
-                                                fontSize: '14px', // Adjust font size for compact display
+                                                height: '30px',
+                                                fontSize: '14px',
                                             }}
                                             MenuProps={{
                                                 PaperProps: {
                                                     sx: {
-                                                        maxHeight: '200px', // Optional: Limit dropdown height
+                                                        maxHeight: '200px',
                                                     },
                                                 },
                                             }}
@@ -161,6 +178,17 @@ const ListAllBids: React.FC = () => {
                     </Table>
                 </TableContainer>
             )}
+            <Box sx={{ mt: 3, textAlign: 'center' }}>
+                <Button
+                    type="submit"
+                    variant="contained"
+                    color="primary"
+                    size="large"
+                    onClick={handleBack}
+                >
+                    Back
+                </Button>
+            </Box>
             <Snackbar
                 open={snackbar.open}
                 autoHideDuration={4000}

@@ -1,8 +1,7 @@
-// src/components/ProjectListing.tsx
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
-import { deleteProjectById, fetchProjects } from '../controllers/projectController'; // Thunk for fetching projects
+import { deleteProjectById, fetchProjects } from '../controllers/projectController';
 import { AppDispatch } from '../store';
 import {
     Box,
@@ -19,31 +18,32 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import PaymentIcon from '@mui/icons-material/Payment'; // Import Payment Icon
 import { useNavigate } from 'react-router-dom';
+
 const ProjectListing: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();
     const { projects, loading, error } = useSelector((state: RootState) => state.project);
-    const navigate = useNavigate(); // Initialize navigate hook
+    const navigate = useNavigate();
 
     useEffect(() => {
         dispatch(fetchProjects()); // Fetch projects when component mounts
     }, [dispatch]);
 
     const handleEdit = (project: any) => {
-        // Handle the edit action
-        console.log(`Edit project with ID: ${project._id}`);
         navigate(`/edit-project/${project._id}`, { state: project });
     };
 
     const handleDelete = (projectId: string) => {
-        // Handle the delete action
         if (window.confirm('Are you sure you want to delete this project?')) {
             dispatch(deleteProjectById(projectId));
         }
     };
 
     const handleViewDetails = (projectId: string) => {
-        // Redirect to the ProjectDetail page with the project ID
         navigate(`/view-project/${projectId}`);
+    };
+
+    const handleViewBids = (projectId: string) => {
+        navigate(`/bids/projects/${projectId}`); // Navigate to ListAllBids with projectId
     };
 
     if (loading) {
@@ -76,7 +76,7 @@ const ProjectListing: React.FC = () => {
                                     {project.title}
                                 </Typography>
                                 <Box>
-                                    <IconButton onClick={() => handleEdit(project)} key={project._id} color="primary" sx={{ mr: 1 }}>
+                                    <IconButton onClick={() => handleEdit(project)} color="primary" sx={{ mr: 1 }}>
                                         <EditIcon />
                                     </IconButton>
                                     <IconButton onClick={() => handleDelete(project._id)} color="error">
@@ -101,7 +101,9 @@ const ProjectListing: React.FC = () => {
                             <Button onClick={() => handleViewDetails(project._id)} variant="contained" size="small">
                                 View Details
                             </Button>
-                            <Button onClick={() => navigate(`/bids/projects/${project._id}`)} variant="contained"
+                            <Button
+                                onClick={() => handleViewBids(project._id)} // Link to ListAllBids
+                                variant="contained"
                                 color="primary"
                                 size="small"
                             >
