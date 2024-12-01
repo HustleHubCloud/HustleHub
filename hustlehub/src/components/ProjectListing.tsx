@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import PaymentIcon from '@mui/icons-material/Payment'; // Import Payment Icon
+import PaymentIcon from '@mui/icons-material/Payment';
 import { useNavigate } from 'react-router-dom';
 
 const ProjectListing: React.FC = () => {
@@ -25,7 +25,7 @@ const ProjectListing: React.FC = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(fetchProjects()); // Fetch projects when component mounts
+        dispatch(fetchProjects());
     }, [dispatch]);
 
     const handleEdit = (project: any) => {
@@ -42,15 +42,12 @@ const ProjectListing: React.FC = () => {
         navigate(`/view-project/${projectId}`);
     };
 
-
     const handleViewBids = (projectId: string) => {
-        navigate(`/bids/projects/${projectId}`); // Navigate to ListAllBids with projectId
+        navigate(`/bids/projects/${projectId}`);
+    };
 
-    //remove this if error
     const handlePayment = (project: any) => {
-        // Pass project details via state when navigating to payment page
         navigate(`/payment/${project._id}`, { state: { project } });
-
     };
 
     if (loading) {
@@ -109,7 +106,7 @@ const ProjectListing: React.FC = () => {
                                 View Details
                             </Button>
                             <Button
-                                onClick={() => handleViewBids(project._id)} // Link to ListAllBids
+                                onClick={() => handleViewBids(project._id)}
                                 variant="contained"
                                 color="primary"
                                 size="small"
@@ -122,8 +119,7 @@ const ProjectListing: React.FC = () => {
                                     color="success"
                                     size="small"
                                     startIcon={<PaymentIcon />}
-                                 //   onClick={() => navigate(`/payment/${project._id}`)}
-                                 onClick={() => handlePayment(project)}
+                                    onClick={() => handlePayment(project)}
                                 >
                                     Make Payment
                                 </Button>
