@@ -4,6 +4,8 @@ import axios from 'axios';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 import signupimage from './../assets/Creative team-pana.svg';
+import { useTranslation } from 'react-i18next';
+
 // Define Props Type
 type PropsType = {
     roles: string[];
@@ -16,6 +18,7 @@ type PropsType = {
 };
 
 const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
+    const { t } = useTranslation(); // Use translations from 'common' namespace
     const [formData, setFormData] = useState(
         initialData || {
             fullName: '',
@@ -43,39 +46,30 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
     });
     const [showPassword, setShowPassword] = useState(false);
 
-
-    /**
-     * Validate form fields, check for empty fields, valid email and password strengh
-     */
     const validate = () => {
         const newErrors: any = {};
 
         if (!formData.fullName) {
-            newErrors.fullName = 'Full Name is required';
+            newErrors.fullName = t('fullNameError');
         }
 
         if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) {
-            newErrors.email = 'Please enter a valid email address';
+            newErrors.email = t('emailError');
         }
 
         if (formData.password.length < 8) {
-            newErrors.password = 'Password must be at least 8 characters long';
+            newErrors.password = t('passwordError');
         } else {
             newErrors.password = '';
         }
 
         if (!formData.role) {
-            newErrors.role = 'Please select a role';
+            newErrors.role = t('roleError');
         }
 
         setErrors(newErrors);
     };
 
-
-    /**
-     * Handles change in form fields. Updates the corresponding form data state and triggers validation.
-     * @param e - event object for input chnage
-     */
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData((prevData) => ({
@@ -84,16 +78,9 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
         }));
     };
 
-    /**
-     * Handles form submission, prevents default submission, validates the form fields,
-     * and registers the user based on the form data if the values are valid else prevent submission
-     * @param e The event object for the form submission.
-     * @returns 
-     */
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         validate();
-
 
         if (Object.values(errors).some((error) => error !== '')) {
             return;
@@ -107,8 +94,6 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
         };
 
         try {
-            console.log('Form Data:', formData);
-            console.log('Payload:', payload);
             const response = await axios.post('http://localhost:5000/api/user/signup', payload, {
                 headers: {
                     'Content-Type': 'application/json',
@@ -117,7 +102,7 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
 
             setSnackbar({
                 open: true,
-                message: 'Register successfully!',
+                message: t('registrationSuccess'),
                 severity: 'success',
             });
 
@@ -129,43 +114,30 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
             });
         } catch (error) {
             console.error('Error signing up:', error);
-            if (axios.isAxiosError(error) && error.response) {
-                console.error('Backend response data:', error.response.data); // Log server-side error message
-                console.error('Backend response status:', error.response.status); // Log status code
-            } else {
-                console.error('Unexpected error:', error);
-            }
-            if (error.response.data.message.includes('Email already exists')) {
+            if (error.response?.data.message.includes('Email already exists')) {
                 setErrors((prevErrors) => ({
                     ...prevErrors,
-                    email: 'This email is already registered.',
+                    email: t('emailError'),
                 }));
             }
             setSnackbar({
                 open: true,
-                message: 'Failed to register. Please try again.',
+                message: t('registrationError'),
                 severity: 'error',
             });
         }
     };
 
-    /** 
-     * Handles closing the snackbar notification
-     */
     const handleSnackbarClose = () => {
         setSnackbar({ ...snackbar, open: false });
     };
 
-    /**
-     * Validate the form whenever formData changes
-     */
     useEffect(() => {
         validate();
     }, [formData]);
 
     return (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px' }}>
-
             <Box
                 component="img"
                 src={signupimage}
@@ -181,13 +153,12 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
 
             <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, mb: 5, p: 3, boxShadow: 3, borderRadius: 2, flex: 1 }}>
                 <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                    SignUp
+                    {t('signUp')}
                 </Typography>
                 <form onSubmit={handleSubmit}>
                     <Stack spacing={2}>
-                        {/* Full Name */}
                         <TextField
-                            label="FullName"
+                            label={t('fullName')}
                             name="fullName"
                             value={formData.fullName}
                             onChange={handleChange}
@@ -196,10 +167,8 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                             error={!!errors.fullName}
                             helperText={errors.fullName}
                         />
-
-                        {/* Email */}
                         <TextField
-                            label="Email"
+                            label={t('emails')}
                             name="email"
                             value={formData.email}
                             onChange={handleChange}
@@ -208,9 +177,8 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                             error={!!errors.email}
                             helperText={errors.email}
                         />
-
                         <TextField
-                            label="Password"
+                            label={t('passwords')}
                             name="password"
                             value={formData.password}
                             onChange={handleChange}
@@ -229,9 +197,8 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                                 ),
                             }}
                         />
-
                         <TextField
-                            label="Role"
+                            label={t('role')}
                             name="role"
                             value={formData.role}
                             onChange={handleChange}
@@ -251,7 +218,6 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                                 <MenuItem disabled>No roles available</MenuItem>
                             )}
                         </TextField>
-
                         <Button
                             type="submit"
                             variant="contained"
@@ -268,10 +234,9 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                             }}
                             disabled={!!Object.values(errors).find((error) => error !== '') || !formData.fullName || !formData.email || !formData.password || !formData.role}
                         >
-                            SignUp
+                            {t('signUp')}
                         </Button>
-
-                        <p>Already have an account? </p>
+                        <p>{t('alreadyHaveAccount')}</p>
                         <Button
                             type="button"
                             variant="contained"
@@ -288,7 +253,7 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                             }}
                             component={Link} to="/login"
                         >
-                            Login
+                            {t('loginss')}
                         </Button>
                     </Stack>
                 </form>
@@ -305,8 +270,6 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                 </Snackbar>
             </Box>
         </div>
-
-
     );
 };
 

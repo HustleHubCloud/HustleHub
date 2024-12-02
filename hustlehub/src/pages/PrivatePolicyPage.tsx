@@ -1,78 +1,62 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import "./PrivatePolicyPage.css"; // Import the corresponding CSS file
 
 const PrivacyPolicyPage: React.FC = () => {
+    const { t } = useTranslation();
+
     return (
         <div className="privacy-policy-page">
             <section className="privacy-policy-section">
-                <h1>Privacy Policy</h1>
-                <p>
-                    At HustleHub, your privacy is our priority. This Privacy Policy outlines the types of personal information we collect, how we use it, and the steps we take to protect your data. By using our platform, you consent to the collection and use of your information as described in this policy.
-                </p>
+                <h1>{t('privacy_policy_title')}</h1>
+                <p>{t('privacy_policy_intro')}</p>
 
-                <h2>1. Information We Collect</h2>
-                <p>
-                    We collect various types of personal information to provide and improve our services. This information may include:
-                </p>
+                <h2>{t('section_1_title')}</h2>
+                <p>{t('section_1_description')}</p>
                 <ul>
-                    <li><strong>Personal Information:</strong> Name, email address, phone number, and other details that you provide when registering or using our services.</li>
-                    <li><strong>Usage Information:</strong> Information about how you interact with our platform, including IP addresses, browser type, operating system, and pages you visit.</li>
-                    <li><strong>Transaction Information:</strong> Payment details, billing addresses, and other transaction-related information when making or receiving payments on the platform.</li>
+                    <li><strong>{t('personal_information_title')}</strong>: {t('personal_information_description')}</li>
+                    <li><strong>{t('usage_information_title')}</strong>: {t('usage_information_description')}</li>
+                    <li><strong>{t('transaction_information_title')}</strong>: {t('transaction_information_description')}</li>
                 </ul>
 
-                <h2>2. How We Use Your Information</h2>
-                <p>
-                    We use the information we collect in the following ways:
-                </p>
+                <h2>{t('section_2_title')}</h2>
+                <p>{t('section_2_description')}</p>
                 <ul>
-                    <li>To provide and maintain our services, including enabling clients to post projects and freelancers to bid on them.</li>
-                    <li>To improve and personalize the user experience on the platform.</li>
-                    <li>To process payments and manage contracts between clients and freelancers.</li>
-                    <li>To communicate with users about updates, promotions, and customer support inquiries.</li>
-                    <li>To monitor and analyze platform usage for performance and security purposes.</li>
+                    <li>{t('use_1')}</li>
+                    <li>{t('use_2')}</li>
+                    <li>{t('use_3')}</li>
+                    <li>{t('use_4')}</li>
+                    <li>{t('use_5')}</li>
                 </ul>
 
-                <h2>3. Data Sharing and Disclosure</h2>
-                <p>
-                    We do not sell, rent, or share your personal data with third parties without your consent, except in the following cases:
-                </p>
+                <h2>{t('section_3_title')}</h2>
+                <p>{t('section_3_description')}</p>
                 <ul>
-                    <li><strong>Service Providers:</strong> We may share your data with trusted third-party service providers who help us deliver our services, such as payment processors or email marketing platforms. These providers are obligated to protect your information.</li>
-                    <li><strong>Legal Requirements:</strong> We may disclose your information if required to do so by law or in response to valid requests by public authorities (e.g., a court or government agency).</li>
-                    <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of all or part of our assets, your information may be transferred as part of the transaction.</li>
+                    <li><strong>{t('service_providers_title')}</strong>: {t('service_providers_description')}</li>
+                    <li><strong>{t('legal_requirements_title')}</strong>: {t('legal_requirements_description')}</li>
+                    <li><strong>{t('business_transfers_title')}</strong>: {t('business_transfers_description')}</li>
                 </ul>
 
-                <h2>4. Data Security</h2>
-                <p>
-                    We take the security of your personal information seriously and employ industry-standard security measures to protect it. However, no method of transmission over the internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your information, we cannot guarantee its absolute security.
-                </p>
+                <h2>{t('section_4_title')}</h2>
+                <p>{t('section_4_description')}</p>
 
-                <h2>5. Your Rights</h2>
-                <p>
-                    You have the following rights regarding your personal data:
-                </p>
+                <h2>{t('section_5_title')}</h2>
+                <p>{t('section_5_description')}</p>
                 <ul>
-                    <li><strong>Access:</strong> You can request access to the personal information we hold about you.</li>
-                    <li><strong>Correction:</strong> You can request that we correct any inaccuracies in your personal information.</li>
-                    <li><strong>Deletion:</strong> You can request that we delete your personal information, subject to any legal obligations we may have.</li>
-                    <li><strong>Opt-Out:</strong> You can opt-out of receiving marketing communications from us at any time.</li>
+                    <li><strong>{t('access_right')}</strong>: {t('access_right_description')}</li>
+                    <li><strong>{t('correction_right')}</strong>: {t('correction_right_description')}</li>
+                    <li><strong>{t('deletion_right')}</strong>: {t('deletion_right_description')}</li>
+                    <li><strong>{t('opt_out_right')}</strong>: {t('opt_out_right_description')}</li>
                 </ul>
 
-                <h2>6. Cookies</h2>
-                <p>
-                    We use cookies and similar technologies to enhance your experience on our platform. Cookies are small files stored on your device that allow us to track your activity and preferences. You can adjust your browser settings to refuse cookies or alert you when cookies are being used. However, disabling cookies may affect your ability to use certain features of our platform.
-                </p>
+                <h2>{t('section_6_title')}</h2>
+                <p>{t('section_6_description')}</p>
 
-                <h2>7. Third-Party Links</h2>
-                <p>
-                    Our platform may contain links to third-party websites or services that are not operated by us. We are not responsible for the privacy practices or content of these third-party sites. We encourage you to review the privacy policies of any external websites before providing any personal information.
-                </p>
+                <h2>{t('section_7_title')}</h2>
+                <p>{t('section_7_description')}</p>
 
-                <h2>8. Changes to This Privacy Policy</h2>
-                <p>
-                    We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. We encourage you to review this policy periodically for any updates.
-                </p>
-
+                <h2>{t('section_8_title')}</h2>
+                <p>{t('section_8_description')}</p>
             </section>
         </div>
     );

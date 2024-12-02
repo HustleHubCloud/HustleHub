@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import loginimage from '../assets/Team spirit-pana.svg';
 import { useDispatch } from 'react-redux';
 import { login } from '../store';
+import { useTranslation } from 'react-i18next';
 
 type PropsType = {
     initialData?: {
@@ -15,6 +16,7 @@ type PropsType = {
 };
 
 const LoginForm: React.FC<PropsType> = ({ initialData }) => {
+    const { t } = useTranslation();
     const dispatch = useDispatch();
     const [formData, setFormData] = useState(
         initialData || {
@@ -45,13 +47,13 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
         const newErrors: any = {};
 
         if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) {
-            newErrors.email = 'Please enter a valid email address';
+            newErrors.email = t('enterValidEmail');
         } else {
             newErrors.email = '';
         }
 
         if (formData.password.length < 8) {
-            newErrors.password = 'Password must be at least 8 characters long';
+            newErrors.password = t('passwordMinLength');
         } else {
             newErrors.password = '';
         }
@@ -89,24 +91,22 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
 
             const { token, user } = response.data;
 
-            // Store user data in Redux
             dispatch(
                 login({
-                    id: user.id, // Freelancer ID
-                    name: user.fullname, // Map fullname to name in Redux
+                    id: user.id,
+                    name: user.fullname,
                     email: user.email,
                     role: user.role,
                 })
             );
 
-            // Optionally store token and user in localStorage
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(user));
             localStorage.setItem('userId', user.id);
 
             setSnackbar({
                 open: true,
-                message: 'Login successful!',
+                message: t('loginSuccess'),
                 severity: 'success',
             });
 
@@ -129,15 +129,13 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
                     navigate('/unauthorized');
             }
         } catch (error: any) {
-            console.error('Login error:', error);
             setSnackbar({
                 open: true,
-                message: error.response?.data?.message || 'Failed to login. Please try again.',
+                message: error.response?.data?.message || t('loginFailure'),
                 severity: 'error',
             });
         }
     };
-
 
     useEffect(() => {
         validate();
@@ -151,12 +149,12 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px' }}>
             <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
                 <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                    Login
+                    {t('logins')}
                 </Typography>
                 <form onSubmit={handleSubmit}>
                     <Stack spacing={2}>
                         <TextField
-                            label="Email"
+                            label={t('email')}
                             name="email"
                             type="email"
                             value={formData.email}
@@ -168,7 +166,7 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
                             helperText={errors.email}
                         />
                         <TextField
-                            label="Password"
+                            label={t('password')}
                             name="password"
                             value={formData.password}
                             onChange={handleChange}
@@ -196,7 +194,7 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
                             fullWidth
                             disabled={!formData.email || !formData.password || !!errors.email || !!errors.password}
                         >
-                            Login
+                            {t('logins')}
                         </Button>
                     </Stack>
                 </form>
