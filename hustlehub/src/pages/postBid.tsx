@@ -167,8 +167,8 @@ const PostBid: React.FC = () => {
             </form>
             <Box sx={{ mt: 3, textAlign: 'center' }}>
                 <Button
-                    variant="outlined"
-                    color="secondary"
+                    variant="contained" // Match Submit button style
+                    color="primary" // Match Submit button color
                     size="large"
                     fullWidth
                     onClick={handleBack}
