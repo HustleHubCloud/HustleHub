@@ -33,7 +33,7 @@ const ListAllBids: React.FC = () => {
     const [projectName, setProjectName] = useState<string>('Loading...');
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-    const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: "success" | "error" }>({
+    const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({
         open: false,
         message: '',
         severity: 'success',
@@ -57,16 +57,23 @@ const ListAllBids: React.FC = () => {
 
                 // Fetch bids for the project
                 const bidsResponse = await axios.get(`http://localhost:5000/api/bids/projects/${projectId}`);
-                setBids(bidsResponse.data);
 
+                setBids(bidsResponse.data); // This will set an empty array if no bids are found
                 setLoading(false);
             } catch (err: any) {
                 console.error('Error fetching data:', {
                     message: err.message,
                     response: err.response?.data || 'No response from server',
                 });
-                setError('Failed to fetch project details or bids. Please try again later.');
-                setLoading(false);
+
+                // Check for 404 status code and handle no bids scenario
+                if (err.response?.status === 404) {
+                    setBids([]); // No bids submitted, handle gracefully
+                    setLoading(false);
+                } else {
+                    setError('Failed to fetch project details or bids. Please try again later.');
+                    setLoading(false);
+                }
             }
         };
 
@@ -127,19 +134,16 @@ const ListAllBids: React.FC = () => {
 
     return (
         <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5, p: 3 }}>
-            <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
-                Bids Submitted for Project: {projectName}
-            </Typography>
             {bids.length === 0 ? (
                 <Typography variant="h6" sx={{ textAlign: 'center' }}>
-                    No bids found for this project.
+                    No bids submitted for this project.
                 </Typography>
             ) : (
                 <TableContainer component={Paper}>
                     <Table>
                         <TableHead>
                             <TableRow>
-                                <TableCell>Freelancer ID</TableCell>
+                                <TableCell>Freelancer Name</TableCell>
                                 <TableCell align="right">Bid Amount ($)</TableCell>
                                 <TableCell align="right">Delivery Time (Days)</TableCell>
                                 <TableCell align="center">Status</TableCell>
@@ -155,6 +159,7 @@ const ListAllBids: React.FC = () => {
                                         <Select
                                             value={bid.status}
                                             onChange={(e) => handleStatusChange(bid.bidId, e.target.value)}
+                                            disabled={bid.status !== 'pending'} // Disable if status is accepted/rejected
                                             sx={{
                                                 height: '30px',
                                                 fontSize: '14px',
