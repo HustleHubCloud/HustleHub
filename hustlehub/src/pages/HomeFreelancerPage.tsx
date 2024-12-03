@@ -52,7 +52,7 @@ export default function Home() {
 
     return (
         <>
-            {/* View All Profiles Section */}
+            {/* View All Profiles and Submitted Bids Section */}
             <Box
                 display="flex"
                 alignItems="center"
@@ -78,7 +78,19 @@ export default function Home() {
                 >
                     {t('viewfreelancerprofile')}
                 </Button>
+                <Button
+                    variant="contained"
+                    onClick={() => navigate('/retrieve-freelancer-bids')}
+                    sx={{
+                        backgroundColor: '#FFF',
+                        color: 'primary.main',
+                        fontWeight: 'bold',
+                    }}
+                >
+                    Submitted Bids
+                </Button>
             </Box>
+
             {/* Project Listings Section */}
             <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
                 <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
