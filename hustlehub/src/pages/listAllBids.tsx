@@ -18,9 +18,10 @@ import {
     Button,
 } from '@mui/material';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
 
 type Bid = {
-    bidId: string; // Unique bid identifier provided by the API
+    bidId: string;
     freelancerId: string;
     bidAmount: number;
     deliveryTime: number;
@@ -29,6 +30,7 @@ type Bid = {
 
 const ListAllBids: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
+    const { t } = useTranslation();
     const [bids, setBids] = useState<Bid[]>([]);
     const [projectName, setProjectName] = useState<string>('Loading...');
     const [loading, setLoading] = useState<boolean>(true);
@@ -42,7 +44,7 @@ const ListAllBids: React.FC = () => {
     useEffect(() => {
         const fetchProjectDetails = async () => {
             if (!projectId) {
-                setError('Project ID is missing. Unable to fetch project details.');
+                setError(t('projectNotFound'));
                 setLoading(false);
                 return;
             }
@@ -57,8 +59,7 @@ const ListAllBids: React.FC = () => {
 
                 // Fetch bids for the project
                 const bidsResponse = await axios.get(`http://localhost:5000/api/bids/projects/${projectId}`);
-
-                setBids(bidsResponse.data); // This will set an empty array if no bids are found
+                setBids(bidsResponse.data);
                 setLoading(false);
             } catch (err: any) {
                 console.error('Error fetching data:', {
@@ -67,16 +68,16 @@ const ListAllBids: React.FC = () => {
                 });
 
                 if (err.response?.status === 404) {
-                    setBids([]); // No bids submitted
+                    setBids([]);
                 } else {
-                    setError('Failed to fetch project details or bids. Please try again later.');
+                    setError(t('fetchError'));
                 }
                 setLoading(false);
             }
         };
 
         fetchProjectDetails();
-    }, [projectId]);
+    }, [projectId, t]);
 
     const handleStatusChange = async (bidId: string, newStatus: string) => {
         try {
@@ -88,7 +89,7 @@ const ListAllBids: React.FC = () => {
             );
             setSnackbar({
                 open: true,
-                message: `Status updated to ${newStatus}`,
+                message: t('statusUpdated', { status: newStatus }),
                 severity: 'success',
             });
         } catch (err: any) {
@@ -98,7 +99,7 @@ const ListAllBids: React.FC = () => {
             });
             setSnackbar({
                 open: true,
-                message: 'Failed to update status. Please try again.',
+                message: t('statusUpdateError'),
                 severity: 'error',
             });
         }
@@ -134,17 +135,17 @@ const ListAllBids: React.FC = () => {
         <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5, p: 3 }}>
             {bids.length === 0 ? (
                 <Typography variant="h6" sx={{ textAlign: 'center' }}>
-                    No bids submitted for this project.
+                    {t('noBids')}
                 </Typography>
             ) : (
                 <TableContainer component={Paper}>
                     <Table>
                         <TableHead>
                             <TableRow>
-                                <TableCell>Freelancer ID</TableCell>
-                                <TableCell align="right">Bid Amount ($)</TableCell>
-                                <TableCell align="right">Delivery Time (Days)</TableCell>
-                                <TableCell align="center">Status</TableCell>
+                                <TableCell>{t('freelancerId')}</TableCell>
+                                <TableCell align="right">{t('bidAmount')}</TableCell>
+                                <TableCell align="right">{t('deliveryTime')}</TableCell>
+                                <TableCell align="center">{t('status')}</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -157,7 +158,7 @@ const ListAllBids: React.FC = () => {
                                         <Select
                                             value={bid.status}
                                             onChange={(e) => handleStatusChange(bid.bidId, e.target.value)}
-                                            disabled={bid.status !== 'pending'} // Disable if status is accepted/rejected
+                                            disabled={bid.status !== 'pending'}
                                             sx={{
                                                 height: '30px',
                                                 fontSize: '14px',
@@ -170,9 +171,9 @@ const ListAllBids: React.FC = () => {
                                                 },
                                             }}
                                         >
-                                            <MenuItem value="pending">Pending</MenuItem>
-                                            <MenuItem value="accepted">Accepted</MenuItem>
-                                            <MenuItem value="rejected">Rejected</MenuItem>
+                                            <MenuItem value="pending">{t('pending')}</MenuItem>
+                                            <MenuItem value="accepted">{t('accepted')}</MenuItem>
+                                            <MenuItem value="rejected">{t('rejected')}</MenuItem>
                                         </Select>
                                     </TableCell>
                                 </TableRow>
@@ -189,7 +190,7 @@ const ListAllBids: React.FC = () => {
                     size="large"
                     onClick={handleBack}
                 >
-                    Back
+                    {t('backButton')}
                 </Button>
             </Box>
             <Snackbar

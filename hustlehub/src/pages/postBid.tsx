@@ -4,12 +4,14 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '../store';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
 
 const PostBid: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
     const navigate = useNavigate();
-    const loggedInUser = useSelector((state: RootState) => state.auth); // Fetch logged-in user details
-    const freelancerName = loggedInUser.name; // Extract Freelancer Name
+    const loggedInUser = useSelector((state: RootState) => state.auth);
+    const freelancerName = loggedInUser.name;
+    const { t } = useTranslation(); // Access translations
 
     const [formData, setFormData] = useState({
         bidAmount: '',
@@ -17,7 +19,7 @@ const PostBid: React.FC = () => {
     });
 
     const [projectName, setProjectName] = useState<string>('Loading...');
-    const [isBidSubmitted, setIsBidSubmitted] = useState<boolean>(false); // Track if bid is submitted
+    const [isBidSubmitted, setIsBidSubmitted] = useState<boolean>(false);
     const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({
         open: false,
         message: '',
@@ -37,7 +39,7 @@ const PostBid: React.FC = () => {
                     setIsBidSubmitted(true);
                     setSnackbar({
                         open: true,
-                        message: 'Bid already submitted for this project.',
+                        message: t('bid_already_submitted'),
                         severity: 'error',
                     });
                 }
@@ -51,7 +53,7 @@ const PostBid: React.FC = () => {
         };
 
         fetchProjectDetails();
-    }, [projectId, freelancerName]);
+    }, [projectId, freelancerName, t]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -71,7 +73,8 @@ const PostBid: React.FC = () => {
         const { bidAmount, deliveryTime } = formData;
 
         const payload = {
-            freelancerId: loggedInUser.id, // Post the freelancer name instead of ID
+
+            freelancerId: loggedInUser.id, 
             bidAmount: Number(bidAmount),
             deliveryTime: Number(deliveryTime),
         };
@@ -79,11 +82,13 @@ const PostBid: React.FC = () => {
         try {
             await axios.post(`http://localhost:5000/api/bids/projects/${projectId}`, payload);
             setIsBidSubmitted(true);
+
             setSnackbar({ open: true, message: 'Bid submitted successfully!', severity: 'success' });
             setFormData({ bidAmount: '', deliveryTime: '', });
+
         } catch (error) {
             console.error('Error submitting bid:', error);
-            setSnackbar({ open: true, message: 'Failed to submit bid. Please try again.', severity: 'error' });
+            setSnackbar({ open: true, message: t('bid_error'), severity: 'error' });
         }
     };
 
@@ -94,12 +99,13 @@ const PostBid: React.FC = () => {
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                Submit Bid
+                {t('submit_bid')}
             </Typography>
             <form onSubmit={handleSubmit}>
                 <Stack spacing={2}>
-                    <TextField label="Project Name" value={projectName} fullWidth disabled />
+                    <TextField label={t('project_name')} value={projectName} fullWidth disabled />
                     <TextField
+
                      label="Freelancer Name"
                       value={loggedInUser.name} // Display the freelancer name
                       fullWidth
@@ -107,7 +113,10 @@ const PostBid: React.FC = () => {
                      />
 
                     <TextField
-                        label="Bid Amount"
+                       
+
+                        label={t('bid_amount')}
+
                         name="bidAmount"
                         type="text"
                         value={formData.bidAmount}
@@ -117,7 +126,7 @@ const PostBid: React.FC = () => {
                         disabled={isBidSubmitted}
                     />
                     <TextField
-                        label="Delivery Time (Days)"
+                        label={t('delivery_time')}
                         name="deliveryTime"
                         type="text"
                         value={formData.deliveryTime}
@@ -134,7 +143,7 @@ const PostBid: React.FC = () => {
                             fullWidth
                             disabled={isBidSubmitted}
                         >
-                            {isBidSubmitted ? 'Bid Submitted' : 'Submit Bid'}
+                            {isBidSubmitted ? t('bid_submitted') : t('submit_bid')}
                         </Button>
                         <Button
                             type="button"
@@ -144,7 +153,7 @@ const PostBid: React.FC = () => {
                             onClick={handleClear}
                             disabled={isBidSubmitted}
                         >
-                            Clear
+                            {t('clear')}
                         </Button>
                     </Stack>
                     <Button
@@ -154,7 +163,7 @@ const PostBid: React.FC = () => {
                         fullWidth
                         onClick={handleBack}
                     >
-                        Back
+                        {t('back')}
                     </Button>
                 </Stack>
             </form>
