@@ -4,23 +4,18 @@ import { Box, Button, Typography, CircularProgress, Snackbar, Alert } from '@mui
 import axios from 'axios';
 import { useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
-/**
- *  Payment Page for making payment to freelancer on project completion it utilizes stripe API for processing the payment
- *  A form is displyed to enter the card details after successful completion of payment you get a success snackbar 
- * else a payment failed snackbar
- *  Then redirects to project listing page
- * @returns {TSX.Element} The rendered PaymentPage component
- */
 const PaymentPage: React.FC = () => {
-    const { projectId } = useParams<{ projectId: string }>(); 
+    const { projectId } = useParams<{ projectId: string }>();
     const location = useLocation();
+    const { t } = useTranslation();
     const [project, setProject] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [openSnackbar, setOpenSnackbar] = useState(false);
     const [snackbarMessage, setSnackbarMessage] = useState('');
     const [snackbarSeverity, setSnackbarSeverity] = useState<'success' | 'error'>('success');
-    
+
     const stripe = useStripe();
     const elements = useElements();
     const navigate = useNavigate();
@@ -46,15 +41,6 @@ const PaymentPage: React.FC = () => {
         }
     }, [projectId, passedProject]);
 
-    /**
-     * handlePayment function
-     * 
-     * This function is responsible for processing the payment through Stripe
-     * When the user submits the form  a request is sent to backend for creating a payment intent based on the project budget
-     * the payment is confirmed based on details provided and shows a success or error message for the payment
-     * 
-     * @returns 
-     */
     const handlePayment = async () => {
         if (!stripe || !elements || !project) return;
 
@@ -69,25 +55,22 @@ const PaymentPage: React.FC = () => {
             });
 
             if (error) {
-                setSnackbarMessage('Payment failed!');
+                setSnackbarMessage(t('payment.payment_failed'));
                 setSnackbarSeverity('error');
                 setOpenSnackbar(true);
             } else if (paymentIntent?.status === 'succeeded') {
-                setSnackbarMessage('Payment successful!');
+                setSnackbarMessage(t('payment.payment_success'));
                 setSnackbarSeverity('success');
                 setOpenSnackbar(true);
             }
         } catch (error) {
             console.error('Error during payment:', error);
-            setSnackbarMessage('An error occurred. Please try again.');
+            setSnackbarMessage(t('payment.error_message'));
             setSnackbarSeverity('error');
             setOpenSnackbar(true);
         }
     };
 
-    /** 
-     * Handles closing the snackbar notification
-     */
     const handleCloseSnackbar = () => {
         navigate('/HomeClient');
         setOpenSnackbar(false);
@@ -102,32 +85,31 @@ const PaymentPage: React.FC = () => {
     }
 
     if (!project) {
-        return <Typography variant="h6" color="error">Project not found</Typography>;
+        return <Typography variant="h6" color="error">{t('payment.project_not_found')}</Typography>;
     }
 
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5 }}>
-            <Typography variant="h4" sx={{ mb: 2 }}>Payment for Project :{project.title}</Typography>
-            <Typography variant="body1" sx={{ mb: 3 }}>Budget: ${project.budget}</Typography>
+            <Typography variant="h4" sx={{ mb: 2 }}>{t('payment.title')} : {project.title}</Typography>
+            <Typography variant="body1" sx={{ mb: 3 }}>{t('payment.budget')}: ${project.budget}</Typography>
             <CardElement />
             <Button onClick={handlePayment} variant="contained" color="primary" sx={{ mt: 3 }}>
-                Pay ${project.budget}
+                {t('payment.pay_button', { amount: project.budget })}
             </Button>
 
-            {/* Snackbar for success or error messages */}
             <Snackbar
                 open={openSnackbar}
                 autoHideDuration={6000}
                 onClose={handleCloseSnackbar}
-                anchorOrigin={{ vertical: 'top', horizontal: 'center' }} 
+                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
                 sx={{
                     position: 'fixed',
                     top: '50%',
                     left: '50%',
                     transform: 'translate(-50%, -50%)',
-                    zIndex: 1300, 
+                    zIndex: 1300,
                     width: 'auto',
-                    maxWidth: '100%', 
+                    maxWidth: '100%',
                 }}
             >
                 <Alert onClose={handleCloseSnackbar} severity={snackbarSeverity}>

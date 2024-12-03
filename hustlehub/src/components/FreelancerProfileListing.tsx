@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
-import { deleteFreelancerProfileByID,fetchFreelancerProfiles } from '../controllers/freelancerprofileController';
+import { deleteFreelancerProfileByID, fetchFreelancerProfiles } from '../controllers/freelancerprofileController';
 import { AppDispatch } from '../store';
 import {
     Box,
@@ -17,23 +17,26 @@ import {
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
 const FreelancerProfileListing: React.FC = () => {
+    const { t } = useTranslation();  // useTranslation hook for translation
     const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user') as string) : null;
     const dispatch = useDispatch<AppDispatch>();
     const { freelancerprofiles, loading, error } = useSelector((state: RootState) => state.freelancerprofile);
     const navigate = useNavigate(); // Initialize navigate hook
 
     useEffect(() => {
-        dispatch(fetchFreelancerProfiles()); // Fetch projects when component mounts
+        dispatch(fetchFreelancerProfiles()); // Fetch profiles when component mounts
     }, [dispatch]);
 
     const handleEdit = (freelancerprofile: any) => {
-        console.log(`Edit project with ID: ${freelancerprofile._id}`);
+        console.log(`Edit profile with ID: ${freelancerprofile._id}`);
         navigate(`/edit-profile/${freelancerprofile._id}`, { state: freelancerprofile });
     };
 
     const handleDelete = (profileId: string) => {
-        if (window.confirm('Are you sure you want to delete this project?')) {
+        if (window.confirm(t('confirm_delete'))) {
             dispatch(deleteFreelancerProfileByID(profileId));
         }
     };
@@ -53,40 +56,40 @@ const FreelancerProfileListing: React.FC = () => {
     if (error) {
         return (
             <Typography variant="h6" color="error" sx={{ textAlign: 'center', mt: 5 }}>
-                Failed to load profiles: {error}
+                {t('failed_to_load_profiles')}: {error}
             </Typography>
         );
     }
 
     return (
         <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
-             <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="space-between"
-            padding="16px"
-            sx={{
-                borderBottom: '1px solid #ddd',
-            }}
-        >
-            <h1 style={{ margin: 0 }}>Profiles</h1>
-            <Button
-                variant="contained"
-                color="primary"
-                size="large"
+            <Box
+                display="flex"
+                alignItems="center"
+                justifyContent="space-between"
+                padding="16px"
                 sx={{
-                    backgroundColor: 'primary.main',
-                    color: '#FFF',
-                    fontWeight: 'bold',
-                    borderRadius: '8px',
-                    padding: '12px 16px',
-                    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                    borderBottom: '1px solid #ddd',
                 }}
-                onClick={() => navigate(`/post-profile/${user.id}`)}
             >
-                Create New Profile
-            </Button>
-        </Box>
+                <h1 style={{ margin: 0 }}>{t('profiles')}</h1>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    size="large"
+                    sx={{
+                        backgroundColor: 'primary.main',
+                        color: '#FFF',
+                        fontWeight: 'bold',
+                        borderRadius: '8px',
+                        padding: '12px 16px',
+                        boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                    }}
+                    onClick={() => navigate(`/post-profile/${user.id}`)}
+                >
+                    {t('create_new_profile')}
+                </Button>
+            </Box>
             <Stack spacing={3}>
                 {freelancerprofiles.map((freelancerprofile) => (
                     <Card key={freelancerprofile._id} sx={{ boxShadow: 3 }}>
@@ -105,23 +108,21 @@ const FreelancerProfileListing: React.FC = () => {
                                 </Box>
                             </Box>
                             <Typography variant="body2" sx={{ mt: 1 }}>
-                                Pricing: ${freelancerprofile.pricing}
+                                {t('pricing')}: ${freelancerprofile.pricing}
                             </Typography>
                             <Typography variant="body2">
-                                No of Days to complete: {freelancerprofile.noOfDaysToComplete}
+                                {t('days_to_complete')}: {freelancerprofile.noOfDaysToComplete}
                             </Typography>
                         </CardContent>
                         <CardActions>
                             <Button onClick={() => handleViewDetails(freelancerprofile._id)} variant="contained" size="small">
-                                View Details
+                                {t('view_details')}
                             </Button>
                         </CardActions>
                     </Card>
                 ))}
             </Stack>
         </Box>
-       
-
     );
 };
 

@@ -1,100 +1,98 @@
 import './LandingPage.css'; // Add your styles here
 import shriyaPhoto from '../images/Shriya.jpg';
+import { useTranslation } from 'react-i18next';
 
 export default function HomePage() {
+    const { t } = useTranslation();
+
     return (
         <div className="landing-page">
             {/* Hero Section */}
             <header className="hero">
                 <div className="hero-content">
-                    <h1>Welcome to HustleHub</h1>
-                    <p>Where clients and freelancers collaborate seamlessly.</p>
+                    <h1>{t('landingPage.heroTitle')}</h1>
+                    <p>{t('landingPage.heroSubtitle')}</p>
                 </div>
             </header>
 
             {/* Features Section */}
             <section className="features">
-                <h2>Why Choose HustleHub?</h2>
+                <h2>{t('landingPage.whyChoose')}</h2>
                 <div className="features-list">
                     <div className="feature">
-                        <h3>Post Projects Easily</h3>
-                        <p>Clients can list their projects with required skills, timelines, and budgets in minutes.</p>
+                        <h3>{t('landingPage.features.postProjects.title')}</h3>
+                        <p>{t('landingPage.features.postProjects.description')}</p>
                     </div>
                     <div className="feature">
-                        <h3>Find Qualified Freelancers</h3>
-                        <p>Freelancers can showcase their expertise and connect with the right projects.</p>
+                        <h3>{t('landingPage.features.findFreelancers.title')}</h3>
+                        <p>{t('landingPage.features.findFreelancers.description')}</p>
                     </div>
                     <div className="feature">
-                        <h3>Secure Payments</h3>
-                        <p>Manage contracts and payments efficiently through our secure platform.</p>
+                        <h3>{t('landingPage.features.securePayments.title')}</h3>
+                        <p>{t('landingPage.features.securePayments.description')}</p>
                     </div>
                     <div className="feature">
-                        <h3>Reviews and Feedback</h3>
-                        <p>Clients can provide feedback to help freelancers grow and ensure project satisfaction.</p>
+                        <h3>{t('landingPage.features.reviewsFeedback.title')}</h3>
+                        <p>{t('landingPage.features.reviewsFeedback.description')}</p>
                     </div>
                 </div>
             </section>
 
             {/* Testimonials Section */}
             <section className="testimonials">
-                <h2>What Our Users Say</h2>
+                <h2>{t('landingPage.testimonialsTitle')}</h2>
                 <div className="testimonial">
-                    <p>
-                        "HustleHub helped me find the perfect freelancer for my project. The process was seamless, and the results were exceptional!"
-                    </p>
-                    <p className="author">- John Doe, Client</p>
+                    <p>{t('landingPage.testimonials.0.quote')}</p>
+                    <p className="author">{t('landingPage.testimonials.0.author')}</p>
                 </div>
                 <div className="testimonial">
-                    <p>
-                        "I’ve worked on multiple projects through HustleHub. The platform makes collaboration easy and stress-free."
-                    </p>
-                    <p className="author">- Jane Smith, Freelancer</p>
+                    <p>{t('landingPage.testimonials.1.quote')}</p>
+                    <p className="author">{t('landingPage.testimonials.1.author')}</p>
                 </div>
             </section>
 
+            {/* Authors Section */}
             <section className="testimonials-authors">
-                <h2>Meet the Authors</h2>
+                <h2>{t('landingPage.authorsTitle')}</h2>
                 <div className="authors-list">
                     <div className="author-card">
                         <img
                             src="https://via.placeholder.com/150"
-                            alt="Divya Prakash"
+                            alt={t('landingPage.authors.divya.name')}
                             className="author-photo"
                         />
-                        <p className="author-name">Divya Prakash</p>
-                        <p className="author-specialization">Specializing in React-Redux</p>
+                        <p className="author-name">{t('landingPage.authors.divya.name')}</p>
+                        <p className="author-specialization">{t('landingPage.authors.divya.specialization')}</p>
                     </div>
                     <div className="author-card">
                         <img
                             src="https://via.placeholder.com/150"
-                            alt="Priyanka Basavaraj Bhadrappanavar"
+                            alt={t('landingPage.authors.priyanka.name')}
                             className="author-photo"
                         />
-                        <p className="author-name">Priyanka Basavaraj Bhadrappanavar</p>
-                        <p className="author-specialization">Specializing in React-Redux</p>
+                        <p className="author-name">{t('landingPage.authors.priyanka.name')}</p>
+                        <p className="author-specialization">{t('landingPage.authors.priyanka.specialization')}</p>
                     </div>
                     <div className="author-card">
                         <img
                             src="https://via.placeholder.com/150"
-                            alt="Shivani Sugurushetty"
+                            alt={t('landingPage.authors.shivani.name')}
                             className="author-photo"
                         />
-                        <p className="author-name">Shivani Sugurushetty</p>
-                        <p className="author-specialization">Specializing in React-Redux</p>
+                        <p className="author-name">{t('landingPage.authors.shivani.name')}</p>
+                        <p className="author-specialization">{t('landingPage.authors.shivani.specialization')}</p>
                     </div>
                     <div className="author-card">
                         <img
                             src={shriyaPhoto}
-                            alt="Shriya Pratapwar"
+                            alt={t('landingPage.authors.shriya.name')}
                             className="author-photo"
                         />
-                        <p className="author-name">Shriya Pratapwar</p>
-                        <p className="author-specialization">Specializing in React-Redux</p>
+                        <p className="author-name">{t('landingPage.authors.shriya.name')}</p>
+                        <p className="author-specialization">{t('landingPage.authors.shriya.specialization')}</p>
                     </div>
                 </div>
             </section>
-
-
         </div>
     );
 }

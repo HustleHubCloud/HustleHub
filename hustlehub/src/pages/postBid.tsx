@@ -4,12 +4,15 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '../store';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
 
 const PostBid: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
     const navigate = useNavigate();
     const loggedInUser = useSelector((state: RootState) => state.auth); // Fetch logged-in user details
     const freelancerName = loggedInUser.name; // Extract Freelancer Name
+
+    const { t } = useTranslation(); // Hook to get translations
 
     const [formData, setFormData] = useState({
         bidAmount: '',
@@ -71,6 +74,15 @@ const PostBid: React.FC = () => {
 
         const { bidAmount, deliveryTime } = formData;
 
+        if (!projectId || !freelancerName) {
+            setSnackbar({
+                open: true,
+                message: t('projectError'),
+                severity: 'error',
+            });
+            return;
+        }
+
         const payload = {
             freelancerId: freelancerName, // Post the freelancer name instead of ID
             bidAmount: Number(bidAmount),
@@ -79,18 +91,27 @@ const PostBid: React.FC = () => {
 
         try {
             await axios.post(`http://localhost:5000/api/bids/projects/${projectId}`, payload);
-            setIsBidSubmitted(true); // Disable the button after successful submission
-            setSnackbar({ open: true, message: 'Bid submitted successfully!', severity: 'success' });
 
-            // Clear and disable the form fields
-            setFormData({
-                bidAmount: '',
-                deliveryTime: '',
+            setSnackbar({
+                open: true,
+                message: t('successMessage'),
+                severity: 'success',
             });
+
+            handleClear();
         } catch (error) {
             console.error('Error submitting bid:', error);
-            setSnackbar({ open: true, message: 'Failed to submit bid. Please try again.', severity: 'error' });
+
+            setSnackbar({
+                open: true,
+                message: t('errorMessage'),
+                severity: 'error',
+            });
         }
+    };
+
+    const handleSnackbarClose = () => {
+        setSnackbar({ ...snackbar, open: false });
     };
 
     const handleBack = () => {
@@ -100,13 +121,18 @@ const PostBid: React.FC = () => {
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                Submit Bid
+                {t('submitBid')}
             </Typography>
             <form onSubmit={handleSubmit}>
                 <Stack spacing={2}>
-                    <TextField label="Project Name" value={projectName} fullWidth disabled />
+                    {/* Display Project Name */}
+                    <TextField label={t('projectName')} value={projectName} fullWidth disabled />
+
+                    {/* Display Freelancer Name */}
+                    <TextField label={t('freelancerName')} value={freelancerName} fullWidth disabled />
+
                     <TextField
-                        label="Bid Amount"
+                        label={t('bidAmount')}
                         name="bidAmount"
                         type="text"
                         value={formData.bidAmount}
@@ -116,7 +142,7 @@ const PostBid: React.FC = () => {
                         disabled={isBidSubmitted} // Disable after bid is submitted
                     />
                     <TextField
-                        label="Delivery Time (Days)"
+                        label={t('deliveryTime')}
                         name="deliveryTime"
                         type="text"
                         value={formData.deliveryTime}
@@ -143,20 +169,31 @@ const PostBid: React.FC = () => {
                             onClick={handleClear}
                             disabled={isBidSubmitted} // Disable if bid already submitted
                         >
-                            Clear
+                            {t('clear')}
+                        </Button>
+                        <Button
+                            type="submit"
+                            variant="contained"
+                            color="primary"
+                            size="large"
+                            fullWidth
+                        >
+                            {t('submitBid')}
                         </Button>
                     </Stack>
-                    <Button
-                        type="button"
-                        variant="contained"
-                        color="primary" // Match Submit button style
-                        fullWidth
-                        onClick={handleBack}
-                    >
-                        Back
-                    </Button>
                 </Stack>
             </form>
+            <Box sx={{ mt: 3, textAlign: 'center' }}>
+                <Button
+                    variant="contained" // Match Submit button style
+                    color="primary" // Match Submit button color
+                    size="large"
+                    fullWidth
+                    onClick={handleBack}
+                >
+                    {t('back')}
+                </Button>
+            </Box>
             <Snackbar
                 open={snackbar.open}
                 autoHideDuration={6000}

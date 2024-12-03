@@ -1,12 +1,13 @@
-import React, { useState} from 'react';
-import { TextField, Button, MenuItem, Box, Typography, Stack, Snackbar, Alert} from '@mui/material';
+import React, { useState } from 'react';
+import { TextField, Button, MenuItem, Box, Typography, Stack, Snackbar, Alert } from '@mui/material';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
 import { resetSnackbar } from '../reducers/freelancerReducer'; // Correct path to resetSnackbar
 import { AppDispatch } from '../store';
 import { useNavigate } from 'react-router-dom';
-import {postFreelancerProfile} from '../controllers/freelancerprofileController';
+import { postFreelancerProfile } from '../controllers/freelancerprofileController';
+import { useTranslation } from 'react-i18next'; // Importing i18next hook
 
 // Define Props Type
 type PropsType = {
@@ -18,86 +19,65 @@ type PropsType = {
         pricing: string | number;
         noOfDaysToComplete: string | number;
         previousCompanies: string[];
-        portfolio:string;
+        portfolio: string;
     };
 };
 
 const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialData }) => {
-    const { userId } = useParams<{userId:string}>(); // Extract userId from the URL
+    const { userId } = useParams<{ userId: string }>(); // Extract userId from the URL
     const [formData, setFormData] = useState(
         initialData || {
             description: '',
-            skills:  [] as string[],
+            skills: [] as string[],
             category: '',
             pricing: '',
             noOfDaysToComplete: '',
-            previousCompanies:  [] as string[],
-            portfolio:'',
+            previousCompanies: [] as string[],
+            portfolio: '',
         }
     );
 
     const dispatch = useDispatch<AppDispatch>();
     const snackbar = useSelector((state: RootState) => state.freelancerprofile.snackbar);
     const navigate = useNavigate();
+    const { t } = useTranslation(); // Hook to get translation function
 
-    /**
-     * Handles change in form fields. Updates the corresponding form data state and triggers validation.
-     * @param e - event object for input chnage
-     */
+    // Form handling functions...
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value });
     };
 
-    /**
-     * handles the change in skills field  Updates the corresponding form data state and triggers validation.
-     * @param e - event object for input chnage
-     */
     const handleSkillsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData({ ...formData, skills: e.target.value.split(',') });
     };
 
-    /**
-     * handles the change in previous companies field  Updates the corresponding form data state and triggers validation.
-     * @param e - event object for input chnage
-     */
     const handleCompaniesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setFormData({ ...formData,previousCompanies : e.target.value.split(',') });
+        setFormData({ ...formData, previousCompanies: e.target.value.split(',') });
     };
 
-    /**
-     * Handles form submission, prevents default submission, validates the form fields,
-     * and creates the user profile based on the form data if the values are valid else prevent submission
-     * @param e The event object for the form submission.
-     * @returns 
-     */
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!userId) {
             console.error('User ID is missing from URL');
             return;
         }
-        dispatch(postFreelancerProfile(userId,formData)); // Dispatching the thunk to post project
-        // navigate('/profile-list');
+        dispatch(postFreelancerProfile(userId, formData));
     };
 
-    /** 
-     * Handles closing the snackbar notification
-     */
     const handleSnackbarClose = () => {
-        dispatch(resetSnackbar()); // Reset snackbar state when closed
+        dispatch(resetSnackbar());
     };
 
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                Create Profile
+                {t('createProfile')}
             </Typography>
             <form onSubmit={handleSubmit}>
                 <Stack spacing={2}>
-                    {/* Full Name */}
                     <TextField
-                        label="Description"
+                        label={t('description')}
                         name="description"
                         value={formData.description}
                         onChange={handleChange}
@@ -105,14 +85,14 @@ const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialDat
                         required
                     />
                     <TextField
-                        label="Skills (Comma separated)"
+                        label={t('skills')}
                         name="skills"
                         value={formData.skills.join(',')}
                         onChange={handleSkillsChange}
                         fullWidth
                     />
                     <TextField
-                        label="Category"
+                        label={t('category')}
                         name="category"
                         value={formData.category}
                         onChange={handleChange}
@@ -127,11 +107,11 @@ const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialDat
                                 </MenuItem>
                             ))
                         ) : (
-                            <MenuItem disabled>No categories available</MenuItem>
+                            <MenuItem disabled>{t('noCategories')}</MenuItem>
                         )}
                     </TextField>
                     <TextField
-                        label="Pricing ($)"
+                        label={t('pricing')}
                         name="pricing"
                         type="number"
                         value={formData.pricing}
@@ -140,7 +120,7 @@ const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialDat
                         required
                     />
                     <TextField
-                        label="Days to Complete"
+                        label={t('daysToComplete')}
                         name="noOfDaysToComplete"
                         type="number"
                         value={formData.noOfDaysToComplete}
@@ -149,42 +129,32 @@ const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialDat
                         required
                     />
                     <TextField
-                        label="Companies (Comma separated)"
+                        label={t('companies')}
                         name="previousCompanies"
-                        value={formData.previousCompanies.join('')}
-                        onChange={ handleCompaniesChange}
+                        value={formData.previousCompanies.join(',')}
+                        onChange={handleCompaniesChange}
                         fullWidth
                     />
                     <TextField
-                        label="portfolio"
+                        label={t('portfolio')}
                         name="portfolio"
                         value={formData.portfolio}
                         onChange={handleChange}
                         fullWidth
                         required
                     />
-    
                     <Button
                         type="submit"
                         variant="contained"
                         color="primary"
                         size="large"
                         fullWidth
-                        sx={{
-                            backgroundColor: 'primary.main',
-                            color: '#FFF',
-                            fontWeight: 'bold',
-                            borderRadius: '8px',
-                            padding: '12px 16px',
-                            boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
-                        }}
-                       >
-                        Create Profile
+                    >
+                        {t('createProfile')}
                     </Button>
-    
                 </Stack>
             </form>
-    
+
             <Snackbar
                 open={snackbar.open}
                 autoHideDuration={6000}
@@ -198,8 +168,5 @@ const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialDat
         </Box>
     );
 };
-    
-
 
 export default PostFreelancerProfileForm;
-

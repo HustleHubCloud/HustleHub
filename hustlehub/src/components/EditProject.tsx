@@ -7,13 +7,15 @@ import { editProjectById } from '../controllers/projectController'; // Correct p
 import { resetSnackbar } from '../reducers/projectReducer'; // Correct path to resetSnackbar
 import { AppDispatch } from '../store';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 type PropsType = {
     categories: string[];
-
 };
 
 const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
+    const { t } = useTranslation(); // use the i18next translation hook
+
     const location = useLocation();
     const projectData = location.state;
     const [formData, setFormData] = useState(projectData);
@@ -48,12 +50,12 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                Edit Project
+                {t('editProject')} {/* Translate text */}
             </Typography>
             <form onSubmit={handleSubmit}>
                 <Stack spacing={2}>
                     <TextField
-                        label="Title"
+                        label={t('title')} // Translate text
                         name="title"
                         value={formData.title}
                         onChange={handleChange}
@@ -61,7 +63,7 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
                         required
                     />
                     <TextField
-                        label="Description"
+                        label={t('description')} // Translate text
                         name="description"
                         value={formData.description}
                         onChange={handleChange}
@@ -71,7 +73,7 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
                         required
                     />
                     <TextField
-                        label="Budget ($)"
+                        label={t('budget')} // Translate text
                         name="budget"
                         type="number"
                         value={formData.budget}
@@ -80,7 +82,7 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
                         required
                     />
                     <TextField
-                        label="Days to Complete"
+                        label={t('daysToComplete')} // Translate text
                         name="daysToComplete"
                         type="number"
                         value={formData.daysToComplete}
@@ -89,7 +91,7 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
                         required
                     />
                     <TextField
-                        label="Deadline"
+                        label={t('deadline')} // Translate text
                         name="deadline"
                         type="date"
                         value={formData.deadline}
@@ -99,7 +101,7 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
                         required
                     />
                     <TextField
-                        label="Category"
+                        label={t('category')} // Translate text
                         name="category"
                         value={formData.category}
                         onChange={handleChange}
@@ -114,18 +116,18 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
                                 </MenuItem>
                             ))
                         ) : (
-                            <MenuItem disabled>No categories available</MenuItem>
+                            <MenuItem disabled>{t('noCategoriesAvailable')}</MenuItem> // Translate text
                         )}
                     </TextField>
                     <TextField
-                        label="Tags (Comma separated)"
+                        label={t('tags')} // Translate text
                         name="tags"
                         value={formData.tags.join(',')}
                         onChange={handleTagsChange}
                         fullWidth
                     />
                     <TextField
-                        label="Status"
+                        label={t('status')} // Translate text
                         name="status"
                         value={formData.status}
                         onChange={handleChange}
@@ -140,7 +142,7 @@ const EditProjectForm: React.FC<PropsType> = ({ categories }) => {
                         size="large"
                         fullWidth
                     >
-                        Update Project
+                        {t('updateProject')} {/* Translate text */}
                     </Button>
                 </Stack>
             </form>
