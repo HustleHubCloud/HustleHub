@@ -66,14 +66,12 @@ const ListAllBids: React.FC = () => {
                     response: err.response?.data || 'No response from server',
                 });
 
-                // Check for 404 status code and handle no bids scenario
                 if (err.response?.status === 404) {
-                    setBids([]); // No bids submitted, handle gracefully
-                    setLoading(false);
+                    setBids([]); // No bids submitted
                 } else {
                     setError('Failed to fetch project details or bids. Please try again later.');
-                    setLoading(false);
                 }
+                setLoading(false);
             }
         };
 
@@ -143,7 +141,7 @@ const ListAllBids: React.FC = () => {
                     <Table>
                         <TableHead>
                             <TableRow>
-                                <TableCell>Freelancer Name</TableCell>
+                                <TableCell>Freelancer ID</TableCell>
                                 <TableCell align="right">Bid Amount ($)</TableCell>
                                 <TableCell align="right">Delivery Time (Days)</TableCell>
                                 <TableCell align="center">Status</TableCell>
