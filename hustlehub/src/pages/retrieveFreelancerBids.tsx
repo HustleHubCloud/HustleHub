@@ -1,0 +1,129 @@
+import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { RootState } from '../store';
+import {
+    Typography,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    Paper,
+    Box,
+    CircularProgress,
+    Alert,
+} from '@mui/material';
+import axios from 'axios';
+
+type Bid = {
+    bidId: string;
+    projectId: string;
+    bidAmount: number;
+    deliveryTime: number;
+    status: string;
+    projectName?: string;
+};
+
+const RetrieveFreelancerBids: React.FC = () => {
+    const loggedInUser = useSelector((state: RootState) => state.auth);
+    const freelancerId = loggedInUser.id; // Ensure freelancerId is correctly set in Redux.
+
+    const [bids, setBids] = useState<Bid[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+
+    const fetchBids = async () => {
+        try {
+            console.log("Fetching bids for freelancer ID:", freelancerId);
+            if (!freelancerId) {
+                setError("Freelancer ID is missing. Please log in again.");
+                return;
+            }
+
+            setLoading(true);
+            const bidResponse = await axios.get(
+                `http://localhost:5000/api/bids/freelancers/${freelancerId}`
+            );
+            console.log("Bids fetched:", bidResponse.data);
+
+            const bids: Bid[] = bidResponse.data;
+
+            if (!bids.length) {
+                setError("No bids found for this freelancer.");
+                return;
+            }
+
+            const projectNamePromises = bids.map(async (bid) => {
+                try {
+                    const projectResponse = await axios.get(
+                        `http://localhost:5000/api/projects/${bid.projectId}`
+                    );
+                    return { ...bid, projectName: projectResponse.data.title };
+                } catch {
+                    console.error(`Error fetching project name for ID: ${bid.projectId}`);
+                    return { ...bid, projectName: "Unknown Project" };
+                }
+            });
+
+            const bidsWithNames = await Promise.all(projectNamePromises);
+            setBids(bidsWithNames);
+            setError(null);
+        } catch (err) {
+            console.error("Error fetching bids or project details:", err);
+            setError("Failed to fetch bids or project details. Please try again later.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchBids();
+    }, [freelancerId]);
+
+    if (loading) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
+                <CircularProgress />
+            </Box>
+        );
+    }
+
+    return (
+        <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5, p: 3 }}>
+            <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
+                My Submitted Bids
+            </Typography>
+            {error ? (
+                <Alert severity="error" sx={{ mb: 3 }}>
+                    {error}
+                </Alert>
+            ) : (
+                <TableContainer component={Paper}>
+                    <Table>
+                        <TableHead>
+                            <TableRow>
+                                <TableCell>Project Name</TableCell>
+                                <TableCell align="right">Bid Amount ($)</TableCell>
+                                <TableCell align="right">Delivery Time (Days)</TableCell>
+                                <TableCell align="center">Status</TableCell>
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {bids.map((bid) => (
+                                <TableRow key={bid.bidId}>
+                                    <TableCell>{bid.projectName || "Unknown Project"}</TableCell>
+                                    <TableCell align="right">{bid.bidAmount}</TableCell>
+                                    <TableCell align="right">{bid.deliveryTime}</TableCell>
+                                    <TableCell align="center">{bid.status}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            )}
+        </Box>
+    );
+};
+
+export default RetrieveFreelancerBids;

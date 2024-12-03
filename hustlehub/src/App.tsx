@@ -6,6 +6,7 @@ import PostProjectForm from './components/PostProjectForm';
 import PostReviewForm from './components/PostReviewForm';
 import PostBid from './pages/postBid';
 import ListAllBids from './pages/listAllBids';
+import RetrieveFreelancerBids from './pages/retrieveFreelancerBids';
 import { Container } from '@mui/material';
 import SignUp from './pages/SignUpForm';
 import Login from './pages/LoginForm';
@@ -29,9 +30,10 @@ import AboutUsPage from './pages/AboutUsPage';
 import PrivatePolicyPage from './pages/PrivatePolicyPage';
 import PaymentForm from './components/Payment';
 import { Elements } from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
+
 const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY as string;
 const stripePromise = loadStripe(stripePublicKey);
-import { loadStripe } from "@stripe/stripe-js";
 
 function App() {
   const categories = ['Web Development', 'Design', 'AI/ML', 'Content Writing', 'Other'];
@@ -156,13 +158,14 @@ function App() {
             <Route path="/about" element={<AboutUsPage />} />
             <Route path="/privacy" element={<PrivatePolicyPage />} />
             <Route
-                path="/payment/:id"
-                element={
-                    <Elements stripe={stripePromise}>
-                        <PaymentForm />
-                    </Elements>
-                }
+              path="/payment/:id"
+              element={
+                <Elements stripe={stripePromise}>
+                  <PaymentForm />
+                </Elements>
+              }
             />
+            <Route path="/retrieve-freelancer-bids" element={<RetrieveFreelancerBids />} />
           </Routes>
         </Container>
         <Footer />

@@ -1,6 +1,7 @@
 import { configureStore, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import projectReducer from './reducers/projectReducer';
 import freelancerReducer from './reducers/freelancerReducer';
+import authReducer from './reducers/authReducer'; 
 
 interface AuthState {
     id: string;

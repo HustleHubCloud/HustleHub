@@ -4,10 +4,13 @@ const bidService = require("../service/BidService");
 const getAllBidsByProject = async (req, res) => {
     try {
         const { projectId } = req.params;
+
+        // Validate projectId
         if (!projectId) {
             return res.status(400).json({ error: "Invalid Request", message: "Project ID is required." });
         }
 
+        // Fetch bids
         const bids = await bidService.getAllBidsByProject(projectId);
         if (!bids || bids.length === 0) {
             return res.status(404).json({ error: "No Bids Found", message: "No bids found for this project." });
@@ -20,12 +23,43 @@ const getAllBidsByProject = async (req, res) => {
     }
 };
 
+// Get all bids submitted by a specific freelancer
+const getBidsByFreelancer = async (req, res) => {
+    try {
+        const { freelancerId } = req.params;
+        console.log("Fetching bids for freelancerId:", freelancerId);
+
+        if (!freelancerId) {
+            console.error("Freelancer ID is missing.");
+            return res.status(400).json({ error: "Invalid Request", message: "Freelancer ID is required." });
+        }
+
+        const bids = await bidService.getBidsByFreelancer(freelancerId);
+        console.log("Bids retrieved:", bids);
+
+        if (!bids || bids.length === 0) {
+            console.error("No bids found for this freelancer.");
+            return res.status(404).json({ error: "No Bids Found", message: "No bids found for this freelancer." });
+        }
+
+        res.status(200).json(bids);
+    } catch (err) {
+        console.error("Error fetching bids by freelancer:", err.message);
+        res.status(500).json({ error: "Server Error", message: "An error occurred while fetching bids." });
+    }
+};
+
+
+
 // Create a new bid for a project
 const createBid = async (req, res) => {
     try {
         const { projectId } = req.params;
         const { freelancerId, bidAmount, deliveryTime } = req.body;
 
+        console.log("Create Bid Request:", { projectId, freelancerId, bidAmount, deliveryTime });
+
+        // Validate input
         if (!projectId || !freelancerId || !bidAmount || !deliveryTime) {
             return res.status(400).json({
                 error: "Invalid Request",
@@ -33,20 +67,54 @@ const createBid = async (req, res) => {
             });
         }
 
-        // Check if a bid already exists for this freelancer and project
+        // Ensure numeric values are properly formatted
+        if (isNaN(bidAmount) || isNaN(deliveryTime)) {
+            return res.status(400).json({
+                error: "Invalid Input",
+                message: "Bid Amount and Delivery Time must be valid numbers.",
+            });
+        }
+
+        // Check if bid already exists
         const existingBid = await bidService.getBidByFreelancerAndProject(freelancerId, projectId);
         if (existingBid) {
+            console.log("Bid already exists:", existingBid);
             return res.status(400).json({
                 error: "Bid Already Exists",
                 message: "You have already submitted a bid for this project.",
             });
         }
 
-        const newBid = await bidService.createBid({ projectId, freelancerId, bidAmount, deliveryTime });
-        res.status(201).json(newBid);
+        // Create new bid
+        const newBid = await bidService.createBid({
+            projectId,
+            freelancerId,
+            bidAmount: parseFloat(bidAmount), // Ensure numeric format
+            deliveryTime: parseInt(deliveryTime, 10), // Ensure integer format
+        });
+
+        console.log("Bid Created Successfully:", newBid);
+
+        return res.status(201).json({
+            message: "Bid created successfully.",
+            bid: newBid,
+        });
     } catch (err) {
         console.error("Error creating bid:", err.message);
-        res.status(500).json({ error: "Server Error", message: "An error occurred while creating the bid." });
+
+        // Check for MongoDB validation errors
+        if (err.name === "ValidationError") {
+            return res.status(400).json({
+                error: "Validation Error",
+                message: err.message,
+            });
+        }
+
+        // General server error
+        return res.status(500).json({
+            error: "Server Error",
+            message: "An error occurred while creating the bid. Please try again later.",
+        });
     }
 };
 
@@ -55,6 +123,15 @@ const getBidByFreelancerAndProject = async (req, res) => {
     try {
         const { freelancerId, projectId } = req.params;
 
+        // Validate input
+        if (!freelancerId || !projectId) {
+            return res.status(400).json({
+                error: "Invalid Request",
+                message: "Freelancer ID and Project ID are required.",
+            });
+        }
+
+        // Fetch bid
         const bid = await bidService.getBidByFreelancerAndProject(freelancerId, projectId);
         if (!bid) {
             return res.status(404).json({ error: "Bid Not Found", message: "No bid found for this project." });
@@ -73,6 +150,7 @@ const updateBidStatus = async (req, res) => {
         const { bidId } = req.params;
         const { status } = req.body;
 
+        // Validate status
         if (!["accepted", "rejected", "pending"].includes(status)) {
             return res.status(400).json({
                 error: "Invalid Status",
@@ -80,6 +158,7 @@ const updateBidStatus = async (req, res) => {
             });
         }
 
+        // Update bid status
         const updatedBid = await bidService.updateBidStatus(bidId, status);
         if (!updatedBid) {
             return res.status(404).json({ error: "Bid Not Found", message: "The specified bid ID does not exist." });
@@ -97,6 +176,7 @@ const deleteBid = async (req, res) => {
     try {
         const { bidId } = req.params;
 
+        // Delete bid
         const deletedBid = await bidService.deleteBid(bidId);
         if (!deletedBid) {
             return res.status(404).json({ error: "Bid Not Found", message: "The specified bid ID does not exist." });
@@ -111,6 +191,7 @@ const deleteBid = async (req, res) => {
 
 module.exports = {
     getAllBidsByProject,
+    getBidsByFreelancer,
     createBid,
     getBidByFreelancerAndProject,
     updateBidStatus,

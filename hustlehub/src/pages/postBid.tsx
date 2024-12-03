@@ -33,7 +33,7 @@ const PostBid: React.FC = () => {
                 setProjectName(projectResponse.data.title || 'Unknown Project');
 
                 const bidResponse = await axios.get(
-                    `http://localhost:5000/api/bids/${freelancerName}/projects/${projectId}`
+                    `http://localhost:5000/api/bids/${loggedInUser.id}/projects/${projectId}`
                 );
                 if (bidResponse.data) {
                     setIsBidSubmitted(true);
@@ -73,7 +73,8 @@ const PostBid: React.FC = () => {
         const { bidAmount, deliveryTime } = formData;
 
         const payload = {
-            freelancerId: freelancerName,
+
+            freelancerId: loggedInUser.id, 
             bidAmount: Number(bidAmount),
             deliveryTime: Number(deliveryTime),
         };
@@ -81,12 +82,10 @@ const PostBid: React.FC = () => {
         try {
             await axios.post(`http://localhost:5000/api/bids/projects/${projectId}`, payload);
             setIsBidSubmitted(true);
-            setSnackbar({ open: true, message: t('bid_success'), severity: 'success' });
 
-            setFormData({
-                bidAmount: '',
-                deliveryTime: '',
-            });
+            setSnackbar({ open: true, message: 'Bid submitted successfully!', severity: 'success' });
+            setFormData({ bidAmount: '', deliveryTime: '', });
+
         } catch (error) {
             console.error('Error submitting bid:', error);
             setSnackbar({ open: true, message: t('bid_error'), severity: 'error' });
@@ -106,7 +105,18 @@ const PostBid: React.FC = () => {
                 <Stack spacing={2}>
                     <TextField label={t('project_name')} value={projectName} fullWidth disabled />
                     <TextField
+
+                     label="Freelancer Name"
+                      value={loggedInUser.name} // Display the freelancer name
+                      fullWidth
+                      disabled
+                     />
+
+                    <TextField
+                       
+
                         label={t('bid_amount')}
+
                         name="bidAmount"
                         type="text"
                         value={formData.bidAmount}
