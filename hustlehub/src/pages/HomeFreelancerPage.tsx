@@ -52,8 +52,8 @@ export default function Home() {
 
     return (
         <>
-         {/* View All Profiles Section */}
-         <Box
+            {/* View All Profiles Section */}
+            <Box
                 display="flex"
                 alignItems="center"
                 justifyContent="space-between"
@@ -76,7 +76,7 @@ export default function Home() {
                         fontWeight: 'bold',
                     }}
                 >
-                    View All Profiles
+                    {t('viewfreelancerprofile')}
                 </Button>
             </Box>
             {/* Project Listings Section */}

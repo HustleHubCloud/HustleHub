@@ -255,7 +255,18 @@ const resources = {
             "editProject": "Edit Project",
             "title": "Title",
             "updateProject": "Update Project",
-            "noCategoriesAvailable": "No categories available"
+            "noCategoriesAvailable": "No categories available",
+            "viewfreelancerprofile": "View Freelancer Profile",
+            noCategories: "No categories available",
+            requiredField: "This field is required",
+            "profiles": "Profiles",
+            "create_new_profile": "Create New Profile",
+            "edit_profile": "Edit Profile",
+            "delete_profile": "Delete Profile",
+            "confirm_delete": "Are you sure you want to delete this profile?",
+            "view_details": "View Details",
+            "edit_profile_button": "Edit Profile",
+            "no_categories_available": "No categories available"
         },
 
 
@@ -510,7 +521,18 @@ const resources = {
             "editProject": "Editar Proyecto",
             "title": "Título",
             "updateProject": "Actualizar Proyecto",
-            "noCategoriesAvailable": "No hay categorías disponibles"
+            "noCategoriesAvailable": "No hay categorías disponibles",
+            "viewfreelancerprofile": "Ver perfil de freelancer",
+            noCategories: "No hay categorías disponibles",
+            requiredField: "Este campo es obligatorio",
+            "profiles": "Perfiles",
+            "create_new_profile": "Crear nuevo perfil",
+            "edit_profile": "Editar perfil",
+            "delete_profile": "Eliminar perfil",
+            "confirm_delete": "¿Estás seguro de que deseas eliminar este perfil?",
+            "view_details": "Ver detalles",
+            "edit_profile_button": "Editar perfil",
+            "no_categories_available": "No hay categorías disponibles"
         },
 
     },
@@ -765,7 +787,18 @@ const resources = {
             "editProject": "Modifier le projet",
             "title": "Titre",
             "updateProject": "Mettre à jour le projet",
-            "noCategoriesAvailable": "Aucune catégorie disponible"
+            "noCategoriesAvailable": "Aucune catégorie disponible",
+            "viewfreelancerprofile": "Voir le profil du freelance",
+            noCategories: "Aucune catégorie disponible",
+            requiredField: "Ce champ est requis",
+            "profiles": "Profils",
+            "create_new_profile": "Créer un nouveau profil",
+            "edit_profile": "Modifier le profil",
+            "delete_profile": "Supprimer le profil",
+            "confirm_delete": "Êtes-vous sûr de vouloir supprimer ce profil ?",
+            "view_details": "Voir les détails",
+            "edit_profile_button": "Modifier le profil",
+            "no_categories_available": "Aucune catégorie disponible"
         },
 
     },
