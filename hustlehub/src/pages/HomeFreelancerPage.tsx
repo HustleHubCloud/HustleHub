@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
-import { fetchAllProjects } from '../controllers/projectController'; 
+import { fetchAllProjects } from '../controllers/projectController';
 import { AppDispatch } from '../store';
 import {
     Box,
@@ -14,8 +14,10 @@ import {
     CircularProgress,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function Home() {
+    const { t } = useTranslation(); // Initialize i18next
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const { projects, loading, error } = useSelector((state: RootState) => state.project);
@@ -25,12 +27,10 @@ export default function Home() {
     }, [dispatch]);
 
     const handleViewDetails = (projectId: string) => {
-        // Redirect to the ProjectDetail page with the project ID
         navigate(`/view-project-freelancer/${projectId}`);
     };
 
     const handleSubmitBid = (projectId: string) => {
-        // Redirect to the PostBid page with the project ID
         navigate(`/postbid/${projectId}`);
     };
 
@@ -45,7 +45,7 @@ export default function Home() {
     if (error) {
         return (
             <Typography variant="h6" color="error" sx={{ textAlign: 'center', mt: 5 }}>
-                Failed to load projects: {error}
+                {t('loadingError', { error })}
             </Typography>
         );
     }
@@ -55,7 +55,7 @@ export default function Home() {
             {/* Project Listings Section */}
             <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
                 <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
-                    Project Listings
+                    {t('projectListings')}
                 </Typography>
                 <Stack spacing={3}>
                     {projects.map((project) => (
@@ -70,22 +70,18 @@ export default function Home() {
                                     {project.description}
                                 </Typography>
                                 <Typography variant="body2" sx={{ mt: 1 }}>
-                                    Budget: ${project.budget}
+                                    {t('budgets', { budget: project.budget })}
                                 </Typography>
                                 <Typography variant="body2">
-                                    Deadline: {new Date(project.deadline).toLocaleDateString()}
+                                    {t('deadlines', { deadline: new Date(project.deadline).toLocaleDateString() })}
                                 </Typography>
                             </CardContent>
                             <CardActions>
                                 <Button onClick={() => handleViewDetails(project._id)} variant="contained" size="small">
-                                    View Details
+                                    {t('viewDetails')}
                                 </Button>
-                                <Button
-                                    onClick={() => handleSubmitBid(project._id)}
-                                    variant="contained"
-                                    size="small"
-                                >
-                                    Submit Bid
+                                <Button onClick={() => handleSubmitBid(project._id)} variant="contained" size="small">
+                                    {t('submitBid')}
                                 </Button>
                             </CardActions>
                         </Card>

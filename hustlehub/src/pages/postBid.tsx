@@ -4,11 +4,14 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '../store';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
 
 const PostBid: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
     const loggedInUser = useSelector((state: RootState) => state.auth); // Fetch logged-in user details
     const freelancerName = loggedInUser.name; // Extract Freelancer Name
+
+    const { t } = useTranslation(); // Hook to get translations
 
     const [formData, setFormData] = useState({
         bidAmount: '',
@@ -70,7 +73,7 @@ const PostBid: React.FC = () => {
         if (!projectId || !freelancerName) {
             setSnackbar({
                 open: true,
-                message: 'Project ID and Freelancer Name are required.',
+                message: t('projectError'),
                 severity: 'error',
             });
             return;
@@ -87,7 +90,7 @@ const PostBid: React.FC = () => {
 
             setSnackbar({
                 open: true,
-                message: 'Bid submitted successfully!',
+                message: t('successMessage'),
                 severity: 'success',
             });
 
@@ -97,7 +100,7 @@ const PostBid: React.FC = () => {
 
             setSnackbar({
                 open: true,
-                message: 'Failed to submit bid. Please try again.',
+                message: t('errorMessage'),
                 severity: 'error',
             });
         }
@@ -114,18 +117,18 @@ const PostBid: React.FC = () => {
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                Submit Bid
+                {t('submitBid')}
             </Typography>
             <form onSubmit={handleSubmit}>
                 <Stack spacing={2}>
                     {/* Display Project Name */}
-                    <TextField label="Project Name" value={projectName} fullWidth disabled />
+                    <TextField label={t('projectName')} value={projectName} fullWidth disabled />
 
                     {/* Display Freelancer Name */}
-                    <TextField label="Freelancer Name" value={freelancerName} fullWidth disabled />
+                    <TextField label={t('freelancerName')} value={freelancerName} fullWidth disabled />
 
                     <TextField
-                        label="Bid Amount"
+                        label={t('bidAmount')}
                         name="bidAmount"
                         type="text"
                         value={formData.bidAmount}
@@ -134,7 +137,7 @@ const PostBid: React.FC = () => {
                         required
                     />
                     <TextField
-                        label="Delivery Time (Days)"
+                        label={t('deliveryTime')}
                         name="deliveryTime"
                         type="text"
                         value={formData.deliveryTime}
@@ -151,7 +154,7 @@ const PostBid: React.FC = () => {
                             fullWidth
                             onClick={handleClear}
                         >
-                            Clear
+                            {t('clear')}
                         </Button>
                         <Button
                             type="submit"
@@ -160,7 +163,7 @@ const PostBid: React.FC = () => {
                             size="large"
                             fullWidth
                         >
-                            Submit
+                            {t('submitBid')}
                         </Button>
                     </Stack>
                 </Stack>
@@ -173,7 +176,7 @@ const PostBid: React.FC = () => {
                     fullWidth
                     onClick={handleBack}
                 >
-                    Back
+                    {t('back')}
                 </Button>
             </Box>
             <Snackbar

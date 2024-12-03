@@ -1,4 +1,3 @@
-// src/components/ProjectDetail.tsx
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -13,12 +12,14 @@ import {
     CardContent,
     Button,
 } from '@mui/material';
+import { useTranslation } from 'react-i18next'; // Import useTranslation hook
 
 const ProjectDetailFreelancer: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>(); // Get the project ID from URL
     const dispatch = useDispatch<AppDispatch>();
     const { project, loading, error } = useSelector((state: RootState) => state.project);
     const navigate = useNavigate();
+    const { t } = useTranslation(); // Use the translation hook
 
     useEffect(() => {
         if (projectId) {
@@ -37,7 +38,7 @@ const ProjectDetailFreelancer: React.FC = () => {
     if (error) {
         return (
             <Typography variant="h6" color="error" sx={{ textAlign: 'center', mt: 5 }}>
-                Failed to load project details: {error}
+                {t('failedToLoad')}: {error}
             </Typography>
         );
     }
@@ -45,7 +46,7 @@ const ProjectDetailFreelancer: React.FC = () => {
     if (!project) {
         return (
             <Typography variant="h6" color="textSecondary" sx={{ textAlign: 'center', mt: 5 }}>
-                Project not found
+                {t('projectNotFound')}
             </Typography>
         );
     }
@@ -61,34 +62,25 @@ const ProjectDetailFreelancer: React.FC = () => {
                         {project.description}
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 1 }}>
-                        <strong>Budget:</strong> ${project.budget}
+                        <strong>{t('budget')}:</strong> ${project.budget}
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 1 }}>
-                        <strong>Deadline:</strong> {new Date(project.deadline).toLocaleDateString()}
+                        <strong>{t('deadline')}:</strong> {new Date(project.deadline).toLocaleDateString()}
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 1 }}>
-                        <strong>Status:</strong> {project.status}
+                        <strong>{t('status')}:</strong> {project.status}
                     </Typography>
                     <Typography variant="body2">
-                        <strong>Days To Complete:</strong> {project.daysToComplete}
+                        <strong>{t('daysToComplete')}:</strong> {project.daysToComplete}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> Tags:</strong> {project.tags}
+                        <strong>{t('tags')}:</strong> {project.tags}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> Category:</strong> {project.category}
+                        <strong>{t('category')}:</strong> {project.category}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> PostedAt:</strong> {project.postedAt}
-                    </Typography>
-                    <Typography variant="body2">
-                        <strong> Current Bid Count:</strong> {project.currentBidCount}
-                    </Typography>
-                    <Typography variant="body2">
-                        <strong> Minimum Bid:</strong> {project.minimumBid}
-                    </Typography>
-                    <Typography variant="body2">
-                        <strong> Average Bid:</strong> {project.averageBid}
+                        <strong>{t('postedAt')}:</strong> {project.postedAt}
                     </Typography>
                 </CardContent>
             </Card>

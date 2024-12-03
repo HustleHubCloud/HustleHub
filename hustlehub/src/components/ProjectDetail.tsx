@@ -5,6 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { fetchProjectById } from '../controllers/projectController'; // Thunk for fetching a single project
 import { RootState } from '../store';
 import { AppDispatch } from '../store';
+import { useTranslation } from 'react-i18next'; // Import useTranslation hook from i18n
 import {
     Box,
     Typography,
@@ -19,6 +20,7 @@ const ProjectDetail: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();
     const { project, loading, error } = useSelector((state: RootState) => state.project);
     const navigate = useNavigate();
+    const { t } = useTranslation(); // Initialize translation function
 
     useEffect(() => {
         if (projectId) {
@@ -37,7 +39,7 @@ const ProjectDetail: React.FC = () => {
     if (error) {
         return (
             <Typography variant="h6" color="error" sx={{ textAlign: 'center', mt: 5 }}>
-                Failed to load project details: {error}
+                {t('failed_to_load_project_details')}: {error}
             </Typography>
         );
     }
@@ -45,7 +47,7 @@ const ProjectDetail: React.FC = () => {
     if (!project) {
         return (
             <Typography variant="h6" color="textSecondary" sx={{ textAlign: 'center', mt: 5 }}>
-                Project not found
+                {t('project_not_found')}
             </Typography>
         );
     }
@@ -61,27 +63,26 @@ const ProjectDetail: React.FC = () => {
                         {project.description}
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 1 }}>
-                        <strong>Budget:</strong> ${project.budget}
+                        <strong>{t('budget')}:</strong> ${project.budget}
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 1 }}>
-                        <strong>Deadline:</strong> {new Date(project.deadline).toLocaleDateString()}
+                        <strong>{t('deadline')}:</strong> {new Date(project.deadline).toLocaleDateString()}
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 1 }}>
-                        <strong>Status:</strong> {project.status}
+                        <strong>{t('status')}:</strong> {project.status}
                     </Typography>
                     <Typography variant="body2">
-                        <strong>Days To Complete:</strong> {project.daysToComplete}
+                        <strong>{t('days_to_complete')}:</strong> {project.daysToComplete}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> Tags:</strong> {project.tags}
+                        <strong>{t('tags')}:</strong> {project.tags}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> Category:</strong> {project.category}
+                        <strong>{t('category')}:</strong> {project.category}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> PostedAt:</strong> {project.postedAt}
+                        <strong>{t('posted_at')}:</strong> {project.postedAt}
                     </Typography>
-
                 </CardContent>
             </Card>
         </Box>

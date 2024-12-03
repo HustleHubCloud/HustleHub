@@ -18,11 +18,13 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import PaymentIcon from '@mui/icons-material/Payment';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const ProjectListing: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();
     const { projects, loading, error } = useSelector((state: RootState) => state.project);
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     useEffect(() => {
         dispatch(fetchProjects());
@@ -33,7 +35,7 @@ const ProjectListing: React.FC = () => {
     };
 
     const handleDelete = (projectId: string) => {
-        if (window.confirm('Are you sure you want to delete this project?')) {
+        if (window.confirm(t('projectListing.confirmDelete'))) {
             dispatch(deleteProjectById(projectId));
         }
     };
@@ -61,7 +63,7 @@ const ProjectListing: React.FC = () => {
     if (error) {
         return (
             <Typography variant="h6" color="error" sx={{ textAlign: 'center', mt: 5 }}>
-                Failed to load projects: {error}
+                {t('projectListing.error')}: {error}
             </Typography>
         );
     }
@@ -69,7 +71,7 @@ const ProjectListing: React.FC = () => {
     return (
         <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
             <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
-                Project Listings
+                {t('projectListing.title')}
             </Typography>
             <Stack spacing={3}>
                 {projects.map((project) => (
@@ -92,18 +94,18 @@ const ProjectListing: React.FC = () => {
                                 {project.description}
                             </Typography>
                             <Typography variant="body2" sx={{ mt: 1 }}>
-                                Budget: ${project.budget}
+                                {t('projectListing.budget')}: ${project.budget}
                             </Typography>
                             <Typography variant="body2">
-                                Deadline: {new Date(project.deadline).toLocaleDateString()}
+                                {t('projectListing.deadline')}: {new Date(project.deadline).toLocaleDateString()}
                             </Typography>
                             <Typography variant="body2">
-                                Status: {project.status}
+                                {t('projectListing.status')}: {project.status}
                             </Typography>
                         </CardContent>
                         <CardActions>
                             <Button onClick={() => handleViewDetails(project._id)} variant="contained" size="small">
-                                View Details
+                                {t('projectListing.viewDetails')}
                             </Button>
                             <Button
                                 onClick={() => handleViewBids(project._id)}
@@ -111,7 +113,7 @@ const ProjectListing: React.FC = () => {
                                 color="primary"
                                 size="small"
                             >
-                                View Bids
+                                {t('projectListing.viewBids')}
                             </Button>
                             {project.status === 'completed' && (
                                 <Button
@@ -121,7 +123,7 @@ const ProjectListing: React.FC = () => {
                                     startIcon={<PaymentIcon />}
                                     onClick={() => handlePayment(project)}
                                 >
-                                    Make Payment
+                                    {t('projectListing.makePayment')}
                                 </Button>
                             )}
                         </CardActions>
