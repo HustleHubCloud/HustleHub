@@ -4,12 +4,14 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '../store';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
 
 const PostBid: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
     const navigate = useNavigate();
-    const loggedInUser = useSelector((state: RootState) => state.auth); // Fetch logged-in user details
-    const freelancerName = loggedInUser.name; // Extract Freelancer Name
+    const loggedInUser = useSelector((state: RootState) => state.auth);
+    const freelancerName = loggedInUser.name;
+    const { t } = useTranslation(); // Access translations
 
     const [formData, setFormData] = useState({
         bidAmount: '',
@@ -17,7 +19,7 @@ const PostBid: React.FC = () => {
     });
 
     const [projectName, setProjectName] = useState<string>('Loading...');
-    const [isBidSubmitted, setIsBidSubmitted] = useState<boolean>(false); // Track if bid is submitted
+    const [isBidSubmitted, setIsBidSubmitted] = useState<boolean>(false);
     const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({
         open: false,
         message: '',
@@ -30,21 +32,20 @@ const PostBid: React.FC = () => {
                 const projectResponse = await axios.get(`http://localhost:5000/api/projects/${projectId}`);
                 setProjectName(projectResponse.data.title || 'Unknown Project');
 
-                // Check if a bid already exists for this project by the freelancer
                 const bidResponse = await axios.get(
                     `http://localhost:5000/api/bids/${freelancerName}/projects/${projectId}`
                 );
                 if (bidResponse.data) {
-                    setIsBidSubmitted(true); // Bid already exists
+                    setIsBidSubmitted(true);
                     setSnackbar({
                         open: true,
-                        message: 'Bid already submitted for this project.',
+                        message: t('bid_already_submitted'),
                         severity: 'error',
                     });
                 }
             } catch (err: any) {
                 if (err.response?.status === 404) {
-                    setIsBidSubmitted(false); // No bid found
+                    setIsBidSubmitted(false);
                 } else {
                     console.error('Error:', err);
                 }
@@ -52,7 +53,7 @@ const PostBid: React.FC = () => {
         };
 
         fetchProjectDetails();
-    }, [projectId, freelancerName]);
+    }, [projectId, freelancerName, t]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -72,58 +73,57 @@ const PostBid: React.FC = () => {
         const { bidAmount, deliveryTime } = formData;
 
         const payload = {
-            freelancerId: freelancerName, // Post the freelancer name instead of ID
+            freelancerId: freelancerName,
             bidAmount: Number(bidAmount),
             deliveryTime: Number(deliveryTime),
         };
 
         try {
             await axios.post(`http://localhost:5000/api/bids/projects/${projectId}`, payload);
-            setIsBidSubmitted(true); // Disable the button after successful submission
-            setSnackbar({ open: true, message: 'Bid submitted successfully!', severity: 'success' });
+            setIsBidSubmitted(true);
+            setSnackbar({ open: true, message: t('bid_success'), severity: 'success' });
 
-            // Clear and disable the form fields
             setFormData({
                 bidAmount: '',
                 deliveryTime: '',
             });
         } catch (error) {
             console.error('Error submitting bid:', error);
-            setSnackbar({ open: true, message: 'Failed to submit bid. Please try again.', severity: 'error' });
+            setSnackbar({ open: true, message: t('bid_error'), severity: 'error' });
         }
     };
 
     const handleBack = () => {
-        navigate(-1); // Navigate back to the previous page
+        navigate(-1);
     };
 
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
             <Typography variant="h4" sx={{ mb: 2, textAlign: 'center' }}>
-                Submit Bid
+                {t('submit_bid')}
             </Typography>
             <form onSubmit={handleSubmit}>
                 <Stack spacing={2}>
-                    <TextField label="Project Name" value={projectName} fullWidth disabled />
+                    <TextField label={t('project_name')} value={projectName} fullWidth disabled />
                     <TextField
-                        label="Bid Amount"
+                        label={t('bid_amount')}
                         name="bidAmount"
                         type="text"
                         value={formData.bidAmount}
                         onChange={handleChange}
                         fullWidth
                         required
-                        disabled={isBidSubmitted} // Disable after bid is submitted
+                        disabled={isBidSubmitted}
                     />
                     <TextField
-                        label="Delivery Time (Days)"
+                        label={t('delivery_time')}
                         name="deliveryTime"
                         type="text"
                         value={formData.deliveryTime}
                         onChange={handleChange}
                         fullWidth
                         required
-                        disabled={isBidSubmitted} // Disable after bid is submitted
+                        disabled={isBidSubmitted}
                     />
                     <Stack direction="row" spacing={2}>
                         <Button
@@ -131,9 +131,9 @@ const PostBid: React.FC = () => {
                             variant="contained"
                             color="primary"
                             fullWidth
-                            disabled={isBidSubmitted} // Disable if bid already submitted
+                            disabled={isBidSubmitted}
                         >
-                            {isBidSubmitted ? 'Bid Submitted' : 'Submit Bid'}
+                            {isBidSubmitted ? t('bid_submitted') : t('submit_bid')}
                         </Button>
                         <Button
                             type="button"
@@ -141,19 +141,19 @@ const PostBid: React.FC = () => {
                             color="secondary"
                             fullWidth
                             onClick={handleClear}
-                            disabled={isBidSubmitted} // Disable if bid already submitted
+                            disabled={isBidSubmitted}
                         >
-                            Clear
+                            {t('clear')}
                         </Button>
                     </Stack>
                     <Button
                         type="button"
                         variant="contained"
-                        color="primary" // Match Submit button style
+                        color="primary"
                         fullWidth
                         onClick={handleBack}
                     >
-                        Back
+                        {t('back')}
                     </Button>
                 </Stack>
             </form>
@@ -161,7 +161,7 @@ const PostBid: React.FC = () => {
                 open={snackbar.open}
                 autoHideDuration={6000}
                 onClose={() => setSnackbar({ ...snackbar, open: false })}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} // Set position to bottom center
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
             >
                 <Alert severity={snackbar.severity}>{snackbar.message}</Alert>
             </Snackbar>
