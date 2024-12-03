@@ -75,6 +75,7 @@ const ListAllBids: React.FC = () => {
                     setError(t('error'));
                     setLoading(false);
                 }
+                setLoading(false);
             }
         };
 

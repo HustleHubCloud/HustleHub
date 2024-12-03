@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { TextField, Button, Box, Typography, Stack, Snackbar, Alert } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '../store';
 import axios from 'axios';
@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 const PostBid: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
+    const navigate = useNavigate();
     const loggedInUser = useSelector((state: RootState) => state.auth); // Fetch logged-in user details
     const freelancerName = loggedInUser.name; // Extract Freelancer Name
 
@@ -19,11 +20,8 @@ const PostBid: React.FC = () => {
     });
 
     const [projectName, setProjectName] = useState<string>('Loading...');
-    const [snackbar, setSnackbar] = useState<{
-        open: boolean;
-        message: string;
-        severity: 'success' | 'error';
-    }>({
+    const [isBidSubmitted, setIsBidSubmitted] = useState<boolean>(false); // Track if bid is submitted
+    const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({
         open: false,
         message: '',
         severity: 'success',
@@ -31,30 +29,36 @@ const PostBid: React.FC = () => {
 
     useEffect(() => {
         const fetchProjectDetails = async () => {
-            if (projectId) {
-                try {
-                    const response = await axios.get(`http://localhost:5000/api/projects/${projectId}`);
-                    setProjectName(response.data.title || 'Unknown Project');
-                } catch (err: any) {
-                    console.error('Error fetching project details:', {
-                        message: err.message,
-                        response: err.response?.data || 'No response from server',
+            try {
+                const projectResponse = await axios.get(`http://localhost:5000/api/projects/${projectId}`);
+                setProjectName(projectResponse.data.title || 'Unknown Project');
+
+                // Check if a bid already exists for this project by the freelancer
+                const bidResponse = await axios.get(
+                    `http://localhost:5000/api/bids/${freelancerName}/projects/${projectId}`
+                );
+                if (bidResponse.data) {
+                    setIsBidSubmitted(true); // Bid already exists
+                    setSnackbar({
+                        open: true,
+                        message: 'Bid already submitted for this project.',
+                        severity: 'error',
                     });
-                    setProjectName('Error loading project name');
+                }
+            } catch (err: any) {
+                if (err.response?.status === 404) {
+                    setIsBidSubmitted(false); // No bid found
+                } else {
+                    console.error('Error:', err);
                 }
             }
         };
 
         fetchProjectDetails();
-    }, [projectId]);
+    }, [projectId, freelancerName]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-
-        if (name === 'bidAmount' || name === 'deliveryTime') {
-            if (!/^\d*$/.test(value)) return; // Ensure only numeric input
-        }
-
         setFormData({ ...formData, [name]: value });
     };
 
@@ -80,7 +84,7 @@ const PostBid: React.FC = () => {
         }
 
         const payload = {
-            freelancerId: freelancerName, // Keep the key as "freelancerId" but send the freelancer name as its value
+            freelancerId: freelancerName, // Post the freelancer name instead of ID
             bidAmount: Number(bidAmount),
             deliveryTime: Number(deliveryTime),
         };
@@ -111,7 +115,7 @@ const PostBid: React.FC = () => {
     };
 
     const handleBack = () => {
-        window.history.back();
+        navigate(-1); // Navigate back to the previous page
     };
 
     return (
@@ -135,6 +139,7 @@ const PostBid: React.FC = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        disabled={isBidSubmitted} // Disable after bid is submitted
                     />
                     <TextField
                         label={t('deliveryTime')}
@@ -144,15 +149,25 @@ const PostBid: React.FC = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        disabled={isBidSubmitted} // Disable after bid is submitted
                     />
                     <Stack direction="row" spacing={2}>
+                        <Button
+                            type="submit"
+                            variant="contained"
+                            color="primary"
+                            fullWidth
+                            disabled={isBidSubmitted} // Disable if bid already submitted
+                        >
+                            {isBidSubmitted ? 'Bid Submitted' : 'Submit Bid'}
+                        </Button>
                         <Button
                             type="button"
                             variant="outlined"
                             color="secondary"
-                            size="large"
                             fullWidth
                             onClick={handleClear}
+                            disabled={isBidSubmitted} // Disable if bid already submitted
                         >
                             {t('clear')}
                         </Button>
@@ -182,12 +197,10 @@ const PostBid: React.FC = () => {
             <Snackbar
                 open={snackbar.open}
                 autoHideDuration={6000}
-                onClose={handleSnackbarClose}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+                onClose={() => setSnackbar({ ...snackbar, open: false })}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} // Set position to bottom center
             >
-                <Alert onClose={handleSnackbarClose} severity={snackbar.severity} sx={{ width: '100%' }}>
-                    {snackbar.message}
-                </Alert>
+                <Alert severity={snackbar.severity}>{snackbar.message}</Alert>
             </Snackbar>
         </Box>
     );

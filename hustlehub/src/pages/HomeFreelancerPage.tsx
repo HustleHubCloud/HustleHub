@@ -52,6 +52,33 @@ export default function Home() {
 
     return (
         <>
+         {/* View All Profiles Section */}
+         <Box
+                display="flex"
+                alignItems="center"
+                justifyContent="space-between"
+                padding="16px"
+                sx={{
+                    backgroundColor: 'primary.main',
+                    color: '#FFF',
+                    fontWeight: 'bold',
+                    borderRadius: '8px',
+                    padding: '12px 10px',
+                    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                }}
+            >
+                <Button
+                    variant="contained"
+                    onClick={() => navigate(`/profile-list`)}
+                    sx={{
+                        backgroundColor: '#FFF',
+                        color: 'primary.main',
+                        fontWeight: 'bold',
+                    }}
+                >
+                    View All Profiles
+                </Button>
+            </Box>
             {/* Project Listings Section */}
             <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
                 <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
