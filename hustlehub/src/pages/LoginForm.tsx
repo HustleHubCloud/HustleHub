@@ -103,6 +103,7 @@ const LoginForm: React.FC<PropsType> = ({ initialData }) => {
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(user));
             localStorage.setItem('userId', user.id);
+            localStorage.setItem('username',user.fullname);
 
             setSnackbar({
                 open: true,

@@ -12,16 +12,20 @@ import {
     Button,
     Stack,
     CircularProgress,
+    Tooltip,
 } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@mui/material/styles';
 
 export default function Home() {
+    const theme = useTheme();
     const { t } = useTranslation(); // Initialize i18next
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const { projects, loading, error } = useSelector((state: RootState) => state.project);
-
+    const { userId } = useParams();
+    const username = localStorage.getItem('username');
     useEffect(() => {
         dispatch(fetchAllProjects()); // Fetch projects when component mounts
     }, [dispatch]);
@@ -52,45 +56,56 @@ export default function Home() {
 
     return (
         <>
-            {/* View All Profiles and Submitted Bids Section */}
-            <Box
-                display="flex"
-                alignItems="center"
-                justifyContent="space-between"
-                padding="16px"
+            {/* View Name , All Profiles and Submitted Bids Section */}
+            <Card
                 sx={{
-                    backgroundColor: 'primary.main',
-                    color: '#FFF',
-                    fontWeight: 'bold',
-                    borderRadius: '8px',
-                    padding: '12px 10px',
-                    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                    maxWidth: 300,
+                    margin: 'auto',
+                    padding: 2,
+                    background: 'linear-gradient(to right, #E0C2FF, #F5EBFF)',
+                    borderRadius: 2,
+                    position: 'absolute',
+                    top: 85,
+                    right: 16
                 }}
             >
-                <Button
-                    variant="contained"
-                    onClick={() => navigate(`/profile-list`)}
-                    sx={{
-                        backgroundColor: '#FFF',
-                        color: 'primary.main',
-                        fontWeight: 'bold',
-                    }}
-                >
-                    {t('viewfreelancerprofile')}
-                </Button>
-                <Button
-                    variant="contained"
-                    onClick={() => navigate('/retrieve-freelancer-bids')}
-                    sx={{
-                        backgroundColor: '#FFF',
-                        color: 'primary.main',
-                        fontWeight: 'bold',
-                    }}
-                >
-                    Submitted Bids
-                </Button>
-            </Box>
-
+                <CardContent sx={{ display: 'flex', justifyContent: 'right' }}>
+                    <Tooltip title={t('viewfreelancerprofile')} arrow>
+                        <Button
+                            sx={{
+                                width: 80,
+                                height: 80,
+                                borderRadius: '50%',
+                                backgroundColor: 'primary.light',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                fontSize: '1.5rem',
+                                color: '#fff',
+                                fontWeight: 'bold',
+                                textTransform: 'none',
+                                padding: 0,
+                            }}
+                            onClick={() => navigate(`/profile-list`)}
+                        >
+                            {username?.split(' ').map(n => n[0]).join('') || 'NA'}
+                        </Button>
+                    </Tooltip>
+                </CardContent>
+                <CardActions>
+                    <Button
+                        variant="contained"
+                        size="small"
+                        sx={{
+                            backgroundColor: '#fff', color: 'primary.main',
+                            fontWeight: 'bold',
+                        }}
+                        onClick={() => navigate('/retrieve-freelancer-bids')}
+                    >
+                        Submitted Bids
+                    </Button>
+                </CardActions>
+            </Card>
             {/* Project Listings Section */}
             <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5 }}>
                 <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
