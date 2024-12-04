@@ -126,7 +126,18 @@ const FreelancerProfileListing: React.FC = () => {
                     </Card>
                 ))}
             </Stack>
+            <Box sx={{ textAlign: 'center', mt: 3 }}>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => window.history.back()}
+                    sx={{ width: '100px' }}  
+                >
+                    {t('backButton')}
+                </Button>
+            </Box>
         </Box>
+
     );
 };
 

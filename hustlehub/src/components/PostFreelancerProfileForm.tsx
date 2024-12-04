@@ -153,6 +153,16 @@ const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialDat
                         {t('createProfile')}
                     </Button>
                 </Stack>
+                <Box sx={{ textAlign: 'center', mt: 3 }}>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => window.history.back()}
+                    sx={{ width: '100px' }}  
+                >
+                    {t('backButton')}
+                </Button>
+            </Box>
             </form>
 
             <Snackbar

@@ -1,5 +1,6 @@
 import './LandingPage.css'; // Add your styles here
 import shriyaPhoto from '../images/Shriya.jpg';
+import priyaPhoto from '../images/priya.jpg';
 import { useTranslation } from 'react-i18next';
 
 export default function HomePage() {
@@ -66,7 +67,7 @@ export default function HomePage() {
                     </div>
                     <div className="author-card">
                         <img
-                            src="https://via.placeholder.com/150"
+                            src={priyaPhoto}
                             alt={t('landingPage.authors.priyanka.name')}
                             className="author-photo"
                         />

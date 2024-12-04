@@ -157,6 +157,16 @@ const PostProjectForm: React.FC<PropsType> = ({ categories, initialData }) => {
                     {snackbar.message}
                 </Alert>
             </Snackbar>
+            <Box sx={{ textAlign: 'center', mt: 3 }}>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => window.history.back()}
+                    sx={{ width: '100px' }}  
+                >
+                    {'BACK'}
+                </Button>
+            </Box>
         </Box>
     );
 };

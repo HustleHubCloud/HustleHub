@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { fetchFreelancerProfileById} from '../controllers/freelancerprofileController';
 import { RootState } from '../store';
 import { AppDispatch } from '../store';
@@ -12,12 +12,13 @@ import {
     CardContent,
     Button,
 } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 const FreelancerProfileDetail: React.FC = () => {
     const { profileId } = useParams<{ profileId: string }>(); // Get the project ID from URL
     const dispatch = useDispatch<AppDispatch>();
     const { freelancerprofile, loading, error } = useSelector((state: RootState) => state.freelancerprofile);
-    const navigate = useNavigate();
+    const { t } = useTranslation();  // useTranslation hook for translation
 
     useEffect(() => {
         if (profileId) {
@@ -78,6 +79,16 @@ const FreelancerProfileDetail: React.FC = () => {
                     </Typography>
                 </CardContent>
             </Card>
+            <Box sx={{ textAlign: 'center', mt: 3 }}>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => window.history.back()}
+                    sx={{ width: '100px' }}  
+                >
+                    {t('backButton')}
+                </Button>
+            </Box>
         </Box>
     );
 };
