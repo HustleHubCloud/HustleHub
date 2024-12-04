@@ -1,40 +1,41 @@
+// src/store/reviewActions.ts
 import { AppDispatch } from '../store';
-import {
-    showSuccessSnackbar,
-    showErrorSnackbar,
-    resetSnackbar,
-    setReviews,
-    fetchReviewsStart,
-    fetchReviewsFailure,
-    fetchReviewByIdStart,
-    fetchReviewByIdSuccess,
-    fetchReviewByIdFailure,
-    deleteReview,
-    editReview,
-    Review,
-} from '../reducers/reviewReducer';
+import axios from 'axios';
+import { setReviews, deleteReview, editReview, showSuccessSnackbar, showErrorSnackbar, fetchReviewByIdStart, fetchReviewByIdSuccess, fetchReviewByIdFailure } from '../reducers/reviewReducer';
+import { Review } from '../reducers/reviewReducer';
+import moment from 'moment-timezone';
 
 interface PostReviewData {
     rating: number;
-    comment: string;
+    comments: string;
+    clientId: string;
+    freelancerId: string;
 }
 
-interface EditReviewData extends PostReviewData {
+interface EditReviewData {
     _id: string;
+    rating: number;
+    comments: string;
+    
 }
+export const postReview = (formData: PostReviewData) => async (dispatch: AppDispatch) => {
+    const freelancerResponse = await axios.get(`http://localhost:5000/api/user/${formData.freelancerId}`);
+        const freelancerId = freelancerResponse.data?._id;
 
-export const postReview = (clientId: string, formData: PostReviewData) => async (dispatch: AppDispatch) => {
+        if (!freelancerId) {
+            throw new Error('Freelancer not found.');
+        }
+    const payload = {
+        ...formData,
+        rating: Number(formData.rating),
+        comments: String(formData.comments),
+        clientId: localStorage.getItem('userId'),
+        freelancerId,
+       
+    };
+
     try {
-        const response = await fetch(`http://localhost:5000/api/clients/${clientId}/review`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ ...formData, clientId }),
-        });
-
-        if (!response.ok) throw new Error(await response.text());
-
+        await axios.post('http://localhost:5000/api/reviews', payload);
         dispatch(showSuccessSnackbar('Review posted successfully!'));
     } catch (error) {
         console.error('Error posting review:', error);
@@ -43,38 +44,22 @@ export const postReview = (clientId: string, formData: PostReviewData) => async 
 };
 
 export const fetchReviews = () => async (dispatch: AppDispatch) => {
+    const clientId = localStorage.getItem('userId');
     try {
-        dispatch(fetchReviewsStart());
-        const clientId = localStorage.getItem('userId');
-        if (!clientId) throw new Error('Client ID is missing');
-
-        const response = await fetch(`http://localhost:5000/api/clients/${clientId}/reviews`, { method: 'GET' });
-
-        if (!response.ok) throw new Error(await response.text());
-        const data = await response.json();
-        if (Array.isArray(data)) {
-            dispatch(setReviews(data));
-        } else {
-            throw new Error('Invalid API response structure');
-        }
+        const response = await axios.get(`http://localhost:5000/api/reviews`); // Replace with actual API endpoint
+        dispatch(setReviews(response.data)); // Set the reviews in the store
     } catch (error) {
         console.error('Error fetching reviews:', error);
-        dispatch(fetchReviewsFailure('Failed to fetch reviews. Please try again.'));
+        dispatch(showErrorSnackbar('Failed to fetch reviews. Please try again.'));
     }
 };
 
+// Delete review
 export const deleteReviewById = (reviewId: string) => async (dispatch: AppDispatch) => {
+
     try {
-        const clientId = localStorage.getItem('userId');
-        if (!clientId) throw new Error('Client ID is missing');
-
-        const response = await fetch(`http://localhost:5000/api/clients/${clientId}/review/${reviewId}`, {
-            method: 'DELETE',
-        });
-
-        if (!response.ok) throw new Error(await response.text());
-
-        dispatch(deleteReview(reviewId));
+        await axios.delete(`http://localhost:5000/api/reviews/${reviewId}`);
+        dispatch(deleteReview(reviewId)); // Remove the review from the store
         dispatch(showSuccessSnackbar('Review deleted successfully!'));
     } catch (error) {
         console.error('Error deleting review:', error);
@@ -82,23 +67,46 @@ export const deleteReviewById = (reviewId: string) => async (dispatch: AppDispat
     }
 };
 
+// Edit review
 export const editReviewById = (updatedReview: EditReviewData) => async (dispatch: AppDispatch) => {
+    const payload = {
+        ...updatedReview,
+        rating: Number(updatedReview.rating),
+        comments: String(updatedReview.comments),
+        clientId: localStorage.getItem('userId'),
+    };
+
     try {
-        const clientId = localStorage.getItem('userId');
-        if (!clientId) throw new Error('Client ID is missing');
-
-        const response = await fetch(`http://localhost:5000/api/clients/${clientId}/review/${updatedReview._id}`, {
-            method: 'PUT',
-            body: JSON.stringify(updatedReview),
-        });
-
-        if (!response.ok) throw new Error(await response.text());
-
-        const data = await response.json();
-        dispatch(editReview(data));
+        const response = await axios.put(`http://localhost:5000/api/reviews/${updatedReview._id}`, payload);
+        dispatch(editReview(response.data)); // Use the updated review data from the API response
         dispatch(showSuccessSnackbar('Review updated successfully!'));
     } catch (error) {
-        console.error('Error updating review:', error);
+        console.error('Error editing review:', error);
         dispatch(showErrorSnackbar('Failed to update review. Please try again.'));
     }
 };
+
+export const fetchReviewById = (reviewId: string) => async (dispatch: AppDispatch) => {
+    dispatch(fetchReviewByIdStart());
+    try {
+        const response = await axios.get(`http://localhost:5000/api/reviews/${reviewId}`);
+        dispatch(fetchReviewByIdSuccess(response.data)); // Store the fetched review in the state
+        dispatch(showSuccessSnackbar('Review details loaded successfully!'));
+    } catch (error: any) {
+        console.error('Error fetching review by ID:', error);
+        const errorMessage = error.response?.data?.message || 'Failed to fetch review details. Please try again.';
+        dispatch(fetchReviewByIdFailure(errorMessage));
+        dispatch(showErrorSnackbar(errorMessage));
+    }
+};
+
+export const fetchAllReviews = () => async (dispatch: AppDispatch) => {
+    try {
+        const response = await axios.get('http://localhost:5000/api/reviews'); // Replace with actual API endpoint
+        dispatch(setReviews(response.data)); // Set the reviews in the store
+    } catch (error) {
+        console.error('Error fetching reviews:', error);
+        dispatch(showErrorSnackbar('Failed to fetch reviews. Please try again.'));
+    }
+};
+

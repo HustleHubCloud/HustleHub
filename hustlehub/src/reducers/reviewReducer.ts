@@ -1,10 +1,12 @@
+// src/reducers/reviewReducer.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export interface Review {
     _id: string;
-    clientId: string;
     rating: number;
-    comment: string;
+    comments: string;
+    clientId: string;
+    freelancerId: string;
 }
 
 interface SnackbarState {
@@ -16,7 +18,7 @@ interface SnackbarState {
 interface ReviewState {
     snackbar: SnackbarState;
     reviews: Review[];
-    review: Review | null;
+    review: Review | null; // For storing a single review
     loading: boolean;
     error: string | null;
 }
@@ -28,7 +30,7 @@ const initialState: ReviewState = {
         severity: 'success',
     },
     reviews: [],
-    review: null,
+    review: null, // Initialize with null
     loading: false,
     error: null,
 };
@@ -62,7 +64,7 @@ const reviewSlice = createSlice({
         fetchReviewByIdStart(state) {
             state.loading = true;
             state.error = null;
-            state.review = null;
+            state.review = null; // Clear any existing review data
         },
         fetchReviewByIdSuccess(state, action: PayloadAction<Review>) {
             state.loading = false;
@@ -73,16 +75,22 @@ const reviewSlice = createSlice({
             state.error = action.payload;
         },
         deleteReview(state, action: PayloadAction<string>) {
+            // Remove the review from the state by filtering out the deleted review by id
             state.reviews = state.reviews.filter((review) => review._id !== action.payload);
         },
         editReview(state, action: PayloadAction<Review>) {
-            const updatedReview = action.payload;
+            const updatedReview = action.payload; // The updated review data
             const index = state.reviews.findIndex((review) => review._id === updatedReview._id);
 
             if (index !== -1) {
-                state.reviews[index] = { ...state.reviews[index], ...updatedReview };
+                // Update the review data in the array immutably
+                state.reviews[index] = {
+                    ...state.reviews[index],
+                    ...updatedReview, // Merge existing review with updated data
+                };
             }
         },
+
     },
 });
 
