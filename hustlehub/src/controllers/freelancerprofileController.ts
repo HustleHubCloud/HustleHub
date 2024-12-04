@@ -88,6 +88,30 @@ export const fetchFreelancerProfiles = ()=>async(dispatch: AppDispatch) => {
     }
 };
 
+export const fetchFreelancerProfilesByFreelancerId = (freelancerId: string) => async (dispatch: AppDispatch) => {
+    try {
+        dispatch(fetchFreelancerProfilesStart());
+
+        const response = await fetch(`http://localhost:5000/api/freelancers/${encodeURIComponent(freelancerId)}/profiles`, {
+            method: 'GET',
+            headers: getAuthHeaders(),
+        });
+
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+        if (data.profiles && Array.isArray(data.profiles)) {
+            dispatch(setFreelancerProfiles(data.profiles));
+        } else {
+            throw new Error('Invalid API response structure');
+        }
+    } catch (error) {
+        console.error('Error fetching profiles:', error);
+        dispatch(fetchFreelancerProfilesFailure('Failed to fetch profiles. Please try again.'));
+    }
+};
+
+
 export const fetchFreelancerProfileById = (profileId:string)=>async(dispatch: AppDispatch) => {
     try {
         dispatch(fetchFreelancerProfileByIdStart());
