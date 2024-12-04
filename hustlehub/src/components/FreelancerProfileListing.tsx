@@ -18,8 +18,12 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
+
 
 const FreelancerProfileListing: React.FC = () => {
+    const { freelancerId } = useParams<{ freelancerId: string }>() || { freelancerId: 'defaultId' }; // Fallback value
+    console.log(freelancerId);
     const { t } = useTranslation();  // useTranslation hook for translation
     const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user') as string) : null;
     const dispatch = useDispatch<AppDispatch>();

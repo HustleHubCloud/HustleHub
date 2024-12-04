@@ -1,4 +1,3 @@
-// src/pages/Home.js
 import { Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import ProjectListing from "../components/ProjectListing";

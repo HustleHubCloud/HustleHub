@@ -72,8 +72,8 @@ paths:
       description: API for retrieving all profiles of freelancer.
       tags:
         - freelancer
-      security:
-        - bearerAuth: []
+      # security:
+      #   - bearerAuth: []
       parameters:
         - name: userId
           in: path

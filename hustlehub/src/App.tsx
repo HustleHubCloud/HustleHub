@@ -31,6 +31,7 @@ import PrivatePolicyPage from './pages/PrivatePolicyPage';
 import PaymentForm from './components/Payment';
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
+import FreelancerProfilesByFreelancerId from './components/FreelancerProfileByFreelancerId';
 
 const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY as string;
 const stripePromise = loadStripe(stripePublicKey);
@@ -166,6 +167,9 @@ function App() {
               }
             />
             <Route path="/retrieve-freelancer-bids" element={<RetrieveFreelancerBids />} />
+            <Route path="/freelancer-profiles/:freelancerId" element={<FreelancerProfilesByFreelancerId />} />
+
+
           </Routes>
         </Container>
         <Footer />
