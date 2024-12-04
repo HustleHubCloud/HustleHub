@@ -16,8 +16,10 @@ import {
     Snackbar,
     Alert,
     Button,
+    Tooltip
 } from '@mui/material';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 type Bid = {
@@ -40,6 +42,8 @@ const ListAllBids: React.FC = () => {
         message: '',
         severity: 'success',
     });
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchProjectDetails = async () => {
@@ -130,6 +134,11 @@ const ListAllBids: React.FC = () => {
             </Box>
         );
     }
+    const handleFreelancerClick = (freelancerId: string) => {
+        // Navigate to the freelancer profile list page
+        navigate(`/freelancer-profiles/${freelancerId}`);
+        console.log(freelancerId);
+    };
 
     return (
         <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5, p: 3 }}>
@@ -151,7 +160,24 @@ const ListAllBids: React.FC = () => {
                         <TableBody>
                             {bids.map((bid) => (
                                 <TableRow key={bid.bidId}>
-                                    <TableCell>{bid.freelancerId}</TableCell>
+                                    <TableCell>
+                             <Tooltip title="View Profile" arrow>
+                                            <button
+                                                onClick={() => handleFreelancerClick(bid.freelancerId)}
+                                                style={{
+                                                    background: 'none',
+                                                    border: 'none',
+                                                    color: 'blue',
+                                                    cursor: 'pointer',
+                                                    textDecoration: 'underline',
+                                                    fontWeight: 'bold',
+                                                }}
+                                            >
+                                                {bid.freelancerId} {/* Display freelancer name */}
+                                            </button>
+                                        </Tooltip>
+                                        {/* {bid.freelancerId} */}
+                                    </TableCell>
                                     <TableCell align="right">{bid.bidAmount}</TableCell>
                                     <TableCell align="right">{bid.deliveryTime}</TableCell>
                                     <TableCell align="center">

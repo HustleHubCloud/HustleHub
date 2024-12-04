@@ -13,7 +13,9 @@ import {
     Box,
     CircularProgress,
     Alert,
+    Button
 } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 
 type Bid = {
@@ -29,6 +31,7 @@ const RetrieveFreelancerBids: React.FC = () => {
     const loggedInUser = useSelector((state: RootState) => state.auth);
     const freelancerId = loggedInUser.id; // Ensure freelancerId is correctly set in Redux.
 
+    const { t } = useTranslation();  // useTranslation hook for translation
     const [bids, setBids] = useState<Bid[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -122,7 +125,18 @@ const RetrieveFreelancerBids: React.FC = () => {
                     </Table>
                 </TableContainer>
             )}
+             <Box sx={{ textAlign: 'center', mt: 3 }}>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => window.history.back()}
+                    sx={{ width: '100px' }}  
+                >
+                    {t('backButton')}
+                </Button>
+            </Box>
         </Box>
+        
     );
 };
 
