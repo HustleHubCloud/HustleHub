@@ -13,7 +13,8 @@ router.post('/user/:userId/profile', authenticateToken, userCheck, freelancerCon
 router.put('/user/:userId/profile/:profileId', authenticateToken, userCheck, sanitizeInput, freelancerController.updateProfile);
 
 // Route for getting all freelancers profile
-router.get('/user/:userId/profile/', authenticateToken, userCheck, freelancerController.getProfiles);
+// router.get('/user/:userId/profile/', authenticateToken, userCheck, freelancerController.getProfiles);
+router.get('/user/:userId/profile/', freelancerController.getProfiles);
 
 // Route for getting single freelancer profile by profile id
 router.get('/user/:userId/profile/:profileId', authenticateToken, userCheck, freelancerController.getProfile);
