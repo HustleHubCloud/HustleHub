@@ -13,18 +13,22 @@ import {
     Button,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import ReviewListing from './ReviewListing';
+import { fetchReviewsByFreelancerId } from '../controllers/reviewController';
+import FreelancerReviewListing from './FreelancerReviewListing';
 
 const FreelancerProfileDetail: React.FC = () => {
     const { profileId } = useParams<{ profileId: string }>(); // Get the project ID from URL
     const dispatch = useDispatch<AppDispatch>();
     const { freelancerprofile, loading, error } = useSelector((state: RootState) => state.freelancerprofile);
     const { t } = useTranslation();  // useTranslation hook for translation
-
+    const freelancerId = localStorage.getItem('userId') || '';
     useEffect(() => {
         if (profileId) {
-            dispatch(fetchFreelancerProfileById(profileId)); // Fetch project by ID
+            dispatch(fetchFreelancerProfileById(profileId)); // Fetch freelancer profile by ID
+            dispatch(fetchReviewsByFreelancerId(freelancerId));
         }
-    }, [dispatch, profileId]);
+    }, [dispatch, profileId, freelancerId]);
 
     if (loading) {
         return (
@@ -77,6 +81,7 @@ const FreelancerProfileDetail: React.FC = () => {
                     <Typography variant="body2">
                         <strong> Portfolio:</strong> {freelancerprofile.portfolio}
                     </Typography>
+                    <FreelancerReviewListing freelancerId={freelancerId}/>
                 </CardContent>
             </Card>
             <Box sx={{ textAlign: 'center', mt: 3 }}>

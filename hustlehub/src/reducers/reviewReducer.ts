@@ -90,6 +90,19 @@ const reviewSlice = createSlice({
                 };
             }
         },
+         /// New actions for fetching reviews by freelancerId
+        getReviewsByFreelancerIdStart(state) {
+            state.loading = true;
+            state.error = null;
+        },
+        getReviewsByFreelancerIdSuccess(state, action: PayloadAction<Review[]>) {
+            state.loading = false;
+            state.reviews = action.payload;
+        },
+        getReviewsByFreelancerIdFailure(state, action: PayloadAction<string>) {
+            state.loading = false;
+            state.error = action.payload;
+        },
 
     },
 });
@@ -106,6 +119,9 @@ export const {
     fetchReviewByIdFailure,
     deleteReview,
     editReview,
+    getReviewsByFreelancerIdStart,
+    getReviewsByFreelancerIdFailure,
+    getReviewsByFreelancerIdSuccess
 } = reviewSlice.actions;
 
 export default reviewSlice.reducer;

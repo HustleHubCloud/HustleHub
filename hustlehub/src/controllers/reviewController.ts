@@ -1,7 +1,7 @@
 // src/store/reviewActions.ts
 import { AppDispatch } from '../store';
 import axios from 'axios';
-import { setReviews, deleteReview, editReview, showSuccessSnackbar, showErrorSnackbar, fetchReviewByIdStart, fetchReviewByIdSuccess, fetchReviewByIdFailure } from '../reducers/reviewReducer';
+import { setReviews, deleteReview, editReview, showSuccessSnackbar, showErrorSnackbar, fetchReviewByIdStart, fetchReviewByIdSuccess, fetchReviewByIdFailure, getReviewsByFreelancerIdStart, getReviewsByFreelancerIdSuccess, getReviewsByFreelancerIdFailure } from '../reducers/reviewReducer';
 import { Review } from '../reducers/reviewReducer';
 import moment from 'moment-timezone';
 
@@ -19,34 +19,51 @@ interface EditReviewData {
     
 }
 export const postReview = (formData: PostReviewData) => async (dispatch: AppDispatch) => {
-    const freelancerResponse = await axios.get(`http://localhost:5000/api/user/${formData.freelancerId}`);
-        const freelancerId = freelancerResponse.data?._id;
-
-        if (!freelancerId) {
-            throw new Error('Freelancer not found.');
-        }
+    const clientId = localStorage.getItem('userId'); // Assign clientId to a variable
     const payload = {
         ...formData,
         rating: Number(formData.rating),
         comments: String(formData.comments),
-        clientId: localStorage.getItem('userId'),
-        freelancerId,
-       
+        clientId,
+        // freelancerId: String(formData.freelancerId),
+        freelancerId: formData.freelancerId,   
     };
 
+        // Logging to verify data before sending it
+        console.log('Payload being sent:', payload); // Log payload before API call
+        console.log("Client Id is:", clientId);
+        console.log("Freelancer Id is:", formData.freelancerId); // Ensure freelancerId is available in formData
+
     try {
+        console.log("Freelancer Id before post is:", formData.freelancerId);
         await axios.post('http://localhost:5000/api/reviews', payload);
+        console.log("Client Id is:", clientId);
+        console.log("Freelancer Id is:", formData.freelancerId);
         dispatch(showSuccessSnackbar('Review posted successfully!'));
+        console.log("Client Id is:", clientId);
+        console.log("Freelancer Id is:", formData.freelancerId);
     } catch (error) {
         console.error('Error posting review:', error);
         dispatch(showErrorSnackbar('Failed to post review. Please try again.'));
     }
 };
 
-export const fetchReviews = () => async (dispatch: AppDispatch) => {
-    const clientId = localStorage.getItem('userId');
+// Fetch all reviews for a freelancer by freelancerId
+export const fetchReviewsByFreelancerId = (freelancerId: string) => async (dispatch: AppDispatch) => {
+    dispatch(getReviewsByFreelancerIdStart()); // Start the loading state
+
     try {
-        const response = await axios.get(`http://localhost:5000/api/reviews`); // Replace with actual API endpoint
+        const response = await axios.get(`http://localhost:5000/api/reviews/${freelancerId}`);
+        dispatch(getReviewsByFreelancerIdSuccess(response.data)); // Set the reviews for the specific freelancer
+    } catch (error) {
+        console.error('Error fetching reviews:', error);
+        dispatch(getReviewsByFreelancerIdFailure('Failed to fetch reviews. Please try again.'));
+    }
+};
+
+export const fetchReviews = (freelancerId: string) => async (dispatch: AppDispatch) => {
+    try {
+        const response = await axios.get(`http://localhost:5000/api/reviews/${freelancerId}`); // Replace with actual API endpoint
         dispatch(setReviews(response.data)); // Set the reviews in the store
     } catch (error) {
         console.error('Error fetching reviews:', error);

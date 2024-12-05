@@ -46,7 +46,8 @@ const EditReviewForm: React.FC<PropsType> = ({ categories }) => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         dispatch(editReviewById(formData)); // Dispatching the thunk to update review
-        navigate('/Home-Review');
+        window.history.back();
+
     };
 
     const handleSnackbarClose = () => {

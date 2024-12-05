@@ -1,5 +1,5 @@
 // Import necessary libraries and components
-import React, { useState } from 'react'; // Import React and useState hook for managing component state
+import React, { useEffect, useState } from 'react'; // Import React and useState hook for managing component state
 import { TextField, Button, Box, Typography, Stack, Snackbar, Alert, AlertColor } from '@mui/material'; // Import Material UI components for UI design
 import Rating from '@mui/material/Rating'; // Import Rating component from Material UI for user ratings
 import { useDispatch, useSelector } from 'react-redux';
@@ -7,7 +7,7 @@ import { RootState } from '../store';
 import { postReview } from '../controllers/reviewController';
 import { resetSnackbar } from '../reducers/reviewReducer'; // Correct path to resetSnackbar
 import { AppDispatch } from '../store';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios'; // Import Axios for making HTTP requests to the server
 import moment from 'moment-timezone'; // Import Moment.js for handling and formatting dates
 
@@ -23,12 +23,35 @@ type PropsType = {
 };
 
 const PostReviewForm: React.FC<PropsType> = ({ categories, initialData }) => {
+    // const { freelancerId } = useParams<{ freelancerId: string }>(); // Fetch freelancerId from URL
+    // console.log("Freelancer id from URL is :", freelancerId);
+
+    // const location = useLocation();
+    // const freelancerId = location.pathname.split('/')[2]; // Extract freelancerId from the URL
+    // console.log("Freelancer id from URL is :", freelancerId);
+
+    // const match = useMatch("/post-review/:freelancerId");
+
+    // // You can access route params via match.params
+    // const freelancerId = match?.params.freelancerId;
+  
+    // console.log(freelancerId); // Logs the freelancerId from the URL
+
+    // const location = useLocation();
+    // const freelancerId = location.pathname.split('/')[2]; // Adjust index based on URL structure
+    // console.log('Freelancer ID from location:', freelancerId);
+  
+    // Extract freelancerId from the URL
+    const freelancerIdFromURL = location.pathname.split('/')[2];
+
+
     const [formData, setFormData] = useState(
         initialData || {
             rating: 0,
             comments: '',
             clientId: localStorage.getItem('userId') || '',
-            freelancerId: '',
+            // freelancerId: freelancerId || '',
+            freelancerId: freelancerIdFromURL || '',
 
         }
     );
@@ -36,6 +59,17 @@ const PostReviewForm: React.FC<PropsType> = ({ categories, initialData }) => {
     const dispatch = useDispatch<AppDispatch>();
     const snackbar = useSelector((state: RootState) => state.review.snackbar);
     const navigate = useNavigate();
+
+     // Update freelancerId dynamically
+     useEffect(() => {
+        const freelancerIdFromURL = location.pathname.split('/')[2]; // Adjust index
+        if (freelancerIdFromURL) {
+            setFormData((prevFormData) => ({
+                ...prevFormData,
+                freelancerId: freelancerIdFromURL,
+            }));
+        }
+    }, [location]);
 
 
     // Function to handle changes in the text fields
@@ -53,7 +87,15 @@ const PostReviewForm: React.FC<PropsType> = ({ categories, initialData }) => {
     // Function to handle form submission
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault(); // Prevent the default form submission behavior (page refresh)
+        // Check if freelancerId exists
+    if (!formData.freelancerId) {
+        console.error('Freelancer ID is missing!');
+        return;
+    }
+
+    console.log('Form Data before dispatch:', formData);
         dispatch(postReview(formData)); // Dispatching the thunk to post review
+        navigate(`/freelancer-profiles/{freelancerIdFromURL}`)
     };
 
     const handleSnackbarClose = () => {

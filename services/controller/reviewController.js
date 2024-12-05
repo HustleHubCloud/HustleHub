@@ -23,6 +23,17 @@ const createReview = async (req, res) => {
       res.status(500).json({ error: error.message }); // Responds with an error message if retrieval fails
     }
   };
+
+  const getReviewByFreelancerId = async (req, res) => {
+    try {
+      const { freelancerId } = req.params;
+      const review = await Service.getReviewByFreelancerId(freelancerId); // Calls the service to get a review by ID
+      if (!review) return res.status(404).json({ error: 'Review not found' }); // Responds with a 404 if not found
+      res.status(200).json(review); // Responds with the found review and a 200 status
+    } catch (error) {
+      res.status(400).json({ error: error.message }); // Responds with an error message if retrieval fails
+    }
+  };
   
   // Get Review By Id
   // This function retrieves a specific review by its ID.
@@ -66,6 +77,7 @@ const createReview = async (req, res) => {
 module.exports = {
   createReview,
   getAllReviews,
+  getReviewByFreelancerId,
   getReviewById,
   updateReview,
   deleteReview

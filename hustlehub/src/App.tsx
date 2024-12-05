@@ -33,6 +33,7 @@ import { loadStripe } from '@stripe/stripe-js';
 import PostReviewForm from './components/PostReviewForm';
 import ReviewListing from './components/ReviewListing';
 import EditReview from './components/EditReview';
+import FreelancerProfilesByFreelancerId from './components/FreelancerProfileByFreelancerId';
 
 const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY as string;
 const stripePromise = loadStripe(stripePublicKey);
@@ -56,6 +57,9 @@ function App() {
     clientId: '',
     freelancerId: '',
   }
+
+  
+  
 
   const initialProfileData = {
     description: 'Experienced web developer specializing in full-stack development.',
@@ -94,7 +98,7 @@ function App() {
                 />
               }
             />
-            <Route path="/post-review" 
+            <Route path="/post-review/:freelancerId" 
             element={
               <PostReviewForm
               initialData={initialReviewData}
@@ -166,7 +170,7 @@ function App() {
                 />
               }
             />
-            <Route path="/view-review/:reviewId" element={<ReviewListing />} />
+           
 
             <Route
               path="/view-project-freelancer/:projectId"
@@ -203,6 +207,7 @@ function App() {
       </Router>
     </Provider>
   );
+
 }
 
 export default App;
