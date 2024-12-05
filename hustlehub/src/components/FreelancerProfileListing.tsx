@@ -19,13 +19,15 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
+import FreelancerReviewListing from './FreelancerReviewListing';
 
 
 const FreelancerProfileListing: React.FC = () => {
-    const { freelancerId } = useParams<{ freelancerId: string }>() || { freelancerId: 'defaultId' }; // Fallback value
+    const { freelancerId } = useParams<{ freelancerId: string }>() || { freelancerId: '' }; // Fallback value
     console.log(freelancerId);
     const { t } = useTranslation();  // useTranslation hook for translation
     const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user') as string) : null;
+    const userId = localStorage.getItem('userId') || "";
     const dispatch = useDispatch<AppDispatch>();
     const { freelancerprofiles, loading, error } = useSelector((state: RootState) => state.freelancerprofile);
     const navigate = useNavigate(); // Initialize navigate hook
@@ -136,6 +138,7 @@ const FreelancerProfileListing: React.FC = () => {
                     {t('backButton')}
                 </Button>
             </Box>
+            <FreelancerReviewListing freelancerId={userId}/>
         </Box>
 
     );

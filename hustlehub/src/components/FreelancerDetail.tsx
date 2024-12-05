@@ -81,7 +81,6 @@ const FreelancerProfileDetail: React.FC = () => {
                     <Typography variant="body2">
                         <strong> Portfolio:</strong> {freelancerprofile.portfolio}
                     </Typography>
-                    <FreelancerReviewListing freelancerId={freelancerId}/>
                 </CardContent>
             </Card>
             <Box sx={{ textAlign: 'center', mt: 3 }}>
