@@ -1,28 +1,76 @@
 // Import necessary libraries and components
-import React, { useState } from 'react'; // Import React and useState hook for managing component state
+import React, { useEffect, useState } from 'react'; // Import React and useState hook for managing component state
 import { TextField, Button, Box, Typography, Stack, Snackbar, Alert, AlertColor } from '@mui/material'; // Import Material UI components for UI design
 import Rating from '@mui/material/Rating'; // Import Rating component from Material UI for user ratings
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../store';
+import { postReview } from '../controllers/reviewController';
+import { resetSnackbar } from '../reducers/reviewReducer'; // Correct path to resetSnackbar
+import { AppDispatch } from '../store';
+import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios'; // Import Axios for making HTTP requests to the server
 import moment from 'moment-timezone'; // Import Moment.js for handling and formatting dates
 
-// Define the ReviewForm functional component
-const ReviewForm: React.FC = () => {
-    // State to hold form data, initialized with default values
-    const [formData, setFormData] = useState({
-        rating: 0, // Initial rating set to 0
-        comments: '', // Initial comments set to an empty string
-    });
+type PropsType = {
+    categories: string[];
+    initialData?: {
+        rating: number;
+        comments: string; 
+        clientId: string;
+        freelancerId: string;
 
-    // State to manage Snackbar notifications, initialized with default values
-    const [snackbar, setSnackbar] = useState<{
-        open: boolean; // Boolean to control Snackbar visibility
-        message: string; // Message to display in the Snackbar
-        severity: AlertColor; // Severity level of the Snackbar (success, error, etc.)
-    }>({
-        open: false, // Snackbar starts closed
-        message: '', // Initial message is empty
-        severity: 'success', // Default severity is set to 'success'
-    });
+    };
+};
+
+const PostReviewForm: React.FC<PropsType> = ({ categories, initialData }) => {
+    // const { freelancerId } = useParams<{ freelancerId: string }>(); // Fetch freelancerId from URL
+    // console.log("Freelancer id from URL is :", freelancerId);
+
+    // const location = useLocation();
+    // const freelancerId = location.pathname.split('/')[2]; // Extract freelancerId from the URL
+    // console.log("Freelancer id from URL is :", freelancerId);
+
+    // const match = useMatch("/post-review/:freelancerId");
+
+    // // You can access route params via match.params
+    // const freelancerId = match?.params.freelancerId;
+  
+    // console.log(freelancerId); // Logs the freelancerId from the URL
+
+    // const location = useLocation();
+    // const freelancerId = location.pathname.split('/')[2]; // Adjust index based on URL structure
+    // console.log('Freelancer ID from location:', freelancerId);
+  
+    // Extract freelancerId from the URL
+    const freelancerIdFromURL = location.pathname.split('/')[2];
+
+
+    const [formData, setFormData] = useState(
+        initialData || {
+            rating: 0,
+            comments: '',
+            clientId: localStorage.getItem('userId') || '',
+            // freelancerId: freelancerId || '',
+            freelancerId: freelancerIdFromURL || '',
+
+        }
+    );
+
+    const dispatch = useDispatch<AppDispatch>();
+    const snackbar = useSelector((state: RootState) => state.review.snackbar);
+    const navigate = useNavigate();
+
+     // Update freelancerId dynamically
+     useEffect(() => {
+        const freelancerIdFromURL = location.pathname.split('/')[2]; // Adjust index
+        if (freelancerIdFromURL) {
+            setFormData((prevFormData) => ({
+                ...prevFormData,
+                freelancerId: freelancerIdFromURL,
+            }));
+        }
+    }, [location]);
+
 
     // Function to handle changes in the text fields
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -33,57 +81,27 @@ const ReviewForm: React.FC = () => {
 
     // Function to handle changes in the rating component
     const handleRatingChange = (event: React.ChangeEvent<{}>, value: number | null) => {
-        // Update the rating in formData, defaulting to 0 if value is null
-        setFormData({ ...formData, rating: value || 0 }); // Ensure rating is always a number
-    };
+        setFormData({ ...formData, rating: value ?? 0 }); // Use 0 as fallback for null
+      };
 
     // Function to handle form submission
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault(); // Prevent the default form submission behavior (page refresh)
+        // Check if freelancerId exists
+    if (!formData.freelancerId) {
+        console.error('Freelancer ID is missing!');
+        return;
+    }
 
-        // Prepare the payload for submission to the server
-        const payload = {
-            ...formData, // Spread existing form data (rating and comments)
-            rating: Math.floor(formData.rating), // Ensure rating is an integer by flooring the value
-            postedAt: moment(new Date()).format('MMM-DD-YYYY hh:mm A'), // Format the current date and time
-        };
-
-        console.log('Payload being sent:', payload); // Log the payload for debugging purposes
-
-        try {
-            // Send the review data to the server using a POST request
-            await axios.post('http://localhost:5000/api/reviews', payload);
-
-            // If the request is successful, show a success Snackbar
-            setSnackbar({
-                open: true, // Set Snackbar to open
-                message: 'Review submitted successfully!', // Success message
-                severity: 'success', // Set severity to success
-            });
-
-            // Reset form data after successful submission
-            setFormData({
-                rating: 0, // Reset rating to 0
-                comments: '', // Reset comments to an empty string
-            });
-        } catch (error) {
-            console.error('Error submitting review:', error); // Log any errors that occur during submission
-
-            // If an error occurs, show an error Snackbar
-            setSnackbar({
-                open: true, // Set Snackbar to open
-                message: 'Failed to submit review. Please try again.', // Error message
-                severity: 'error', // Set severity to error
-            });
-        }
+    console.log('Form Data before dispatch:', formData);
+        dispatch(postReview(formData)); // Dispatching the thunk to post review
+     //   navigate(`/freelancer-profiles/{freelancerIdFromURL}`)
     };
 
-    // Function to handle closing of the Snackbar
     const handleSnackbarClose = () => {
-        // Update Snackbar state to close it
-        setSnackbar({ ...snackbar, open: false }); // Set open to false to hide the Snackbar
+        dispatch(resetSnackbar()); // Reset snackbar state when closed
     };
-
+        
     // Render the form component
     return (
         <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
@@ -133,7 +151,6 @@ const ReviewForm: React.FC = () => {
             {/* Snackbar component for notifications */}
             <Snackbar
                 open={snackbar.open} // Control Snackbar visibility based on state
-                autoHideDuration={6000} // Duration before the Snackbar auto-hides
                 onClose={handleSnackbarClose} // Handler for closing the Snackbar
                 anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} // Position of the Snackbar
             >
@@ -141,9 +158,19 @@ const ReviewForm: React.FC = () => {
                     {snackbar.message}  
                 </Alert>
             </Snackbar>
+            <Box sx={{ textAlign: 'center', mt: 3 }}>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => window.history.back()}
+                    sx={{ width: '100px' }}  
+                >
+                    {('BACK')}
+                </Button>
+            </Box>
         </Box>
     );
 };
 
 // Export the ReviewForm component for use in other parts of the application
-export default ReviewForm;
+export default PostReviewForm;

@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PostProjectForm from './components/PostProjectForm';
-import PostReviewForm from './components/PostReviewForm';
 import PostBid from './pages/postBid';
 import ListAllBids from './pages/listAllBids';
 import RetrieveFreelancerBids from './pages/retrieveFreelancerBids';
@@ -29,6 +28,9 @@ import PrivatePolicyPage from './pages/PrivatePolicyPage';
 import PaymentForm from './components/Payment';
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
+import PostReviewForm from './components/PostReviewForm';
+import ReviewListing from './components/ReviewListing';
+import EditReview from './components/EditReview';
 import FreelancerProfilesByFreelancerId from './components/FreelancerProfileByFreelancerId';
 
 const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY as string;
@@ -46,6 +48,16 @@ function App() {
     tags: ['React', 'Portfolio', 'Developer'],
     category: 'Web Development',
   };
+
+  const initialReviewData = {
+    rating: 4,
+    comments : 'Great Work!',
+    clientId: '',
+    freelancerId: '',
+  }
+
+  
+  
 
   const initialProfileData = {
     description: 'Experienced web developer specializing in full-stack development.',
@@ -84,7 +96,15 @@ function App() {
                 />
               }
             />
-            <Route path="/post-review" element={<PostReviewForm />} />
+            <Route path="/post-review/:freelancerId" 
+            element={
+              <PostReviewForm
+              initialData={initialReviewData}
+              categories={categories}
+               />
+             } 
+             />
+
             <Route
               path="/register"
               element={<SignUp initialData={initialRegisterData} roles={roles} />}
@@ -139,6 +159,17 @@ function App() {
               }
             />
             <Route path="/view-project/:projectId" element={<ProjectDetail />} />
+
+            <Route
+              path="/edit-review/:reviewId"
+              element={
+                <EditReview
+                  categories={categories}
+                />
+              }
+            />
+           
+
             <Route
               path="/view-project-freelancer/:projectId"
               element={<ProjectDetailFreelancer />}
@@ -174,6 +205,7 @@ function App() {
       </Router>
     </Provider>
   );
+
 }
 
 export default App;

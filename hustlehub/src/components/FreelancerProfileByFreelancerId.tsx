@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Box, Typography, CircularProgress, Card, CardContent, Stack, Button, Tooltip } from '@mui/material';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '@mui/material';
+import FeedbackIcon from '@mui/icons-material/Feedback';
 import EditIcon from '@mui/icons-material/Edit';
+import RateReviewIcon from '@mui/icons-material/RateReview';
+import ReviewListing from './ReviewListing';
 
 //type for freelancer profile
 type FreelancerProfile = {
@@ -25,6 +28,7 @@ const FreelancerProfilesByFreelancerId: React.FC = () => {
     const [profiles, setProfiles] = useState<FreelancerProfile[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const navigate = useNavigate(); 
 
     useEffect(() => {
         const fetchProfiles = async () => {
@@ -64,6 +68,12 @@ const FreelancerProfilesByFreelancerId: React.FC = () => {
 
         fetchProfiles();
     }, [freelancerId, t]);
+
+    const handleReviewClick = () => {
+        navigate(`/post-review/${freelancerId}`); // Navigate to the PostReviewForm route
+        // navigate(`/freelancer/${id}/review`); // Navigate to the PostReviewForm route
+
+    };
 
     // Handle loading state
     if (loading) {
@@ -116,15 +126,7 @@ const FreelancerProfilesByFreelancerId: React.FC = () => {
                                     </Typography>
                                 )}
 
-                                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
-                                    <IconButton
-                                        color="primary"
-                                        onClick={() => alert(`Review feature for ${profile._id} not implemented yet.`)}>
-                                        <Tooltip title="Write a review" arrow>
-                                            <EditIcon />
-                                        </Tooltip>
-                                    </IconButton>
-                                </Box>
+                                
                             </CardContent>
                         </Card>
                     ))}
@@ -134,6 +136,26 @@ const FreelancerProfilesByFreelancerId: React.FC = () => {
                     {t('noProfilesFound')}
                 </Typography>
             )}
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
+                    <Button
+                            variant="contained"
+                            color="primary"
+                            startIcon={<RateReviewIcon />}
+                            onClick={handleReviewClick}
+                            sx={{
+                                textTransform: 'none',
+                                fontWeight: 'bold',
+                                borderRadius: '8px',
+                                backgroundColor: 'primary.main', // Customize color
+                                '&:hover': {
+                                backgroundColor: 'inherit', // Darker shade
+                                },
+                            }}
+                            >
+                            Write a Review
+                            </Button>
+                                </Box>
+                                <ReviewListing  freelancerId={ freelancerId || ''}/>
             <Box sx={{ textAlign: 'center', mt: 3  }}>
                 <Button variant="contained" color="primary" onClick={() => window.history.back()}>
                     {t('backButton')}
