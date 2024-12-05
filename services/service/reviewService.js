@@ -16,6 +16,10 @@ const getAllReviews = async () => {
     return await Review.find(); // Fetching all reviews using the find method
 };
 
+const getReviewByFreelancerId = async (freelancerId) => {
+    return await Review.find({ freelancerId }); // Fetching all reviews using the find method
+};
+
 // Function to retrieve a specific review by its ID
 // Parameters:
 //   id: The unique identifier of the review to be fetched
@@ -45,6 +49,7 @@ const deleteReview = async (id) => {
 module.exports = {
   createReview,
   getAllReviews,
+  getReviewByFreelancerId,
   getReviewById,
   updateReview,
   deleteReview

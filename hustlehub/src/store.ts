@@ -2,6 +2,7 @@ import { configureStore, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import projectReducer from './reducers/projectReducer';
 import freelancerReducer from './reducers/freelancerReducer';
 import authReducer from './reducers/authReducer'; 
+import reviewReducer from './reducers/reviewReducer';
 
 interface AuthState {
     id: string;
@@ -33,6 +34,7 @@ const store = configureStore({
         project: projectReducer,
         freelancerprofile: freelancerReducer,
         auth: authSlice.reducer,
+        review: reviewReducer,
     },
 });
 
