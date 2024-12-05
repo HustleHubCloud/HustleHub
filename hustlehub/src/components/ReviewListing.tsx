@@ -42,25 +42,29 @@ const ReviewListing: React.FC<ReviewListingProps> = ({ freelancerId }) => {
 
     return (
         <Box padding="16px">
-            <Typography variant="h4" gutterBottom>
-                Your Reviews
+            <Typography variant="h5" gutterBottom>
+                Reviews
             </Typography>
             {reviews.length > 0 ? (
                 reviews.map((review) => (
-                    <Card key={review._id} sx={{ marginBottom: '16px' }}>
-                        <CardContent>
-                            <Typography variant="h6">Rating: {review.rating}</Typography>
-                            <Typography variant="body1">{review.comments}</Typography>
-                            <Box>
-                                <IconButton onClick={() => handleEdit(review)} color="primary" sx={{ mr: 1 }}>
-                                    <EditIcon />
-                                </IconButton>
-                                <IconButton onClick={() => handleDelete(review._id)} color="error">
-                                    <DeleteIcon />
-                                </IconButton>
-                            </Box>
-                        </CardContent>
-                    </Card>
+                    <Card key={review._id} sx={{ marginBottom: '16px', display: 'flex', alignItems: 'center' }}>
+                    <CardContent sx={{ flex: 1 }}>
+                      {/* Rating and Comments Section */}
+                      <Typography variant="h6" sx={{ marginBottom: 1 }}>Rating: {review.rating}</Typography>
+                      <Typography variant="body1">{review.comments}</Typography>
+                    </CardContent>
+                  
+                    {/* Icons Section */}
+                    <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
+                      <IconButton onClick={() => handleEdit(review)} color="primary" sx={{ mr: 1 }}>
+                        <EditIcon />
+                      </IconButton>
+                      <IconButton onClick={() => handleDelete(review._id)} color="error">
+                        <DeleteIcon />
+                      </IconButton>
+                    </Box>
+                  </Card>
+                  
                 ))
             ) : (
                 <Typography>No reviews found.</Typography>

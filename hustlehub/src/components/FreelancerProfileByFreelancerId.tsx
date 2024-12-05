@@ -4,7 +4,9 @@ import { Box, Typography, CircularProgress, Card, CardContent, Stack, Button, To
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '@mui/material';
+import FeedbackIcon from '@mui/icons-material/Feedback';
 import EditIcon from '@mui/icons-material/Edit';
+import RateReviewIcon from '@mui/icons-material/RateReview';
 import ReviewListing from './ReviewListing';
 
 //type for freelancer profile
@@ -124,16 +126,7 @@ const FreelancerProfilesByFreelancerId: React.FC = () => {
                                     </Typography>
                                 )}
 
-                                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
-                                    <IconButton
-                                        color="primary"
-                                        onClick = {() => handleReviewClick()}>
-                                        <Tooltip title="Write a review" arrow>
-                                            <EditIcon />
-                                        </Tooltip>
-                                    </IconButton>
-                                </Box>
-                                <ReviewListing  freelancerId={ freelancerId || ''}/>
+                                
                             </CardContent>
                         </Card>
                     ))}
@@ -143,6 +136,26 @@ const FreelancerProfilesByFreelancerId: React.FC = () => {
                     {t('noProfilesFound')}
                 </Typography>
             )}
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
+                    <Button
+                            variant="contained"
+                            color="primary"
+                            startIcon={<RateReviewIcon />}
+                            onClick={handleReviewClick}
+                            sx={{
+                                textTransform: 'none',
+                                fontWeight: 'bold',
+                                borderRadius: '8px',
+                                backgroundColor: 'primary.main', // Customize color
+                                '&:hover': {
+                                backgroundColor: 'inherit', // Darker shade
+                                },
+                            }}
+                            >
+                            Write a Review
+                            </Button>
+                                </Box>
+                                <ReviewListing  freelancerId={ freelancerId || ''}/>
             <Box sx={{ textAlign: 'center', mt: 3  }}>
                 <Button variant="contained" color="primary" onClick={() => window.history.back()}>
                     {t('backButton')}
