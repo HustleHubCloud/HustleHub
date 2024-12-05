@@ -95,7 +95,7 @@ const PostReviewForm: React.FC<PropsType> = ({ categories, initialData }) => {
 
     console.log('Form Data before dispatch:', formData);
         dispatch(postReview(formData)); // Dispatching the thunk to post review
-        navigate(`/freelancer-profiles/{freelancerIdFromURL}`)
+     //   navigate(`/freelancer-profiles/{freelancerIdFromURL}`)
     };
 
     const handleSnackbarClose = () => {
@@ -158,6 +158,16 @@ const PostReviewForm: React.FC<PropsType> = ({ categories, initialData }) => {
                     {snackbar.message}  
                 </Alert>
             </Snackbar>
+            <Box sx={{ textAlign: 'center', mt: 3 }}>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => window.history.back()}
+                    sx={{ width: '100px' }}  
+                >
+                    {('BACK')}
+                </Button>
+            </Box>
         </Box>
     );
 };
