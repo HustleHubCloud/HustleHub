@@ -39,7 +39,6 @@ const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialDat
 
     const dispatch = useDispatch<AppDispatch>();
     const snackbar = useSelector((state: RootState) => state.freelancerprofile.snackbar);
-    const navigate = useNavigate();
     const { t } = useTranslation(); // Hook to get translation function
 
     // Form handling functions...
@@ -154,15 +153,15 @@ const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialDat
                     </Button>
                 </Stack>
                 <Box sx={{ textAlign: 'center', mt: 3 }}>
-                <Button
-                    variant="contained"
-                    color="primary"
-                    onClick={() => window.history.back()}
-                    sx={{ width: '100px' }}  
-                >
-                    {t('backButton')}
-                </Button>
-            </Box>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        onClick={() => window.history.back()}
+                        sx={{ width: '100px' }}
+                    >
+                        {t('backButton')}
+                    </Button>
+                </Box>
             </form>
 
             <Snackbar

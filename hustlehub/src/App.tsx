@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -18,7 +17,6 @@ import AuthenticatedRoute from './components/AuthenticatedRoute';
 import ContactForm from './pages/ContactUsForm';
 import store from './store';
 import { Provider } from 'react-redux';
-import ProjectListing from './components/ProjectListing';
 import EditProjectForm from './components/EditProject';
 import ProjectDetail from './components/ProjectDetail';
 import PostFreelancerProfileForm from './components/PostFreelancerProfileForm';
