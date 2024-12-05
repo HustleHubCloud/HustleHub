@@ -48,9 +48,10 @@ const PaymentPage: React.FC = () => {
             const { data } = await axios.post('http://localhost:5000/api/payment/create-payment-intent', { amount: project.budget * 100 });
 
             const clientSecret = data.clientSecret;
+            const cardEle = elements.getElement(CardElement);
             const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
                 payment_method: {
-                    card: elements.getElement(CardElement)!,
+                    card: cardEle!,
                 },
             });
 
