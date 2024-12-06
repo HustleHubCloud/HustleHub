@@ -76,11 +76,13 @@ export const deleteReviewById = (reviewId: string) => async (dispatch: AppDispat
 
     try {
         await axios.delete(`http://localhost:5000/api/reviews/${reviewId}`);
+        console.log('Review deleted successfully.'); // Log success
         dispatch(deleteReview(reviewId)); // Remove the review from the store
-        dispatch(showSuccessSnackbar('Review deleted successfully!'));
+        // dispatch(showSuccessSnackbar('Review deleted successfully!'));
+       
     } catch (error) {
         console.error('Error deleting review:', error);
-        dispatch(showErrorSnackbar('Failed to delete review. Please try again.'));
+        // dispatch(showErrorSnackbar('Failed to delete review. Please try again.'));
     }
 };
 
@@ -92,11 +94,14 @@ export const editReviewById = (updatedReview: EditReviewData) => async (dispatch
         comments: String(updatedReview.comments),
         clientId: localStorage.getItem('userId'),
     };
+    console.log('Edit payload being sent:', payload); // Log the payload
 
     try {
         const response = await axios.put(`http://localhost:5000/api/reviews/${updatedReview._id}`, payload);
+        console.log('Edit review successful, response:', response.data); // Log successful response
         dispatch(editReview(response.data)); // Use the updated review data from the API response
         dispatch(showSuccessSnackbar('Review updated successfully!'));
+       
     } catch (error) {
         console.error('Error editing review:', error);
         dispatch(showErrorSnackbar('Failed to update review. Please try again.'));
@@ -126,4 +131,6 @@ export const fetchAllReviews = () => async (dispatch: AppDispatch) => {
         dispatch(showErrorSnackbar('Failed to fetch reviews. Please try again.'));
     }
 };
+
+
 
