@@ -4,6 +4,7 @@ import axios from 'axios';
 import contactImage from '../assets/Connected world-pana.svg';
 import Grid from '@mui/material/Grid';
 import { useTranslation } from 'react-i18next';
+import { Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 
 // Define Props Type
 type PropsType = {
@@ -148,16 +149,15 @@ const ContactForm: React.FC<PropsType> = ({ initialData }) => {
 
     return (
         <>
-            <Grid container spacing={2}>
-                <Grid item xs={12}>
-                    <Typography variant="h2" align="center">
-                        {t('contact.title')}
-                    </Typography>
-                    <Typography variant="h2" align="center">
-                        {t('contact.subTitle')}
-                    </Typography>
-                </Grid>
-            </Grid>
+            <Box sx={{ padding: '20px', marginBottom: '20px' }}>
+                <Typography variant="h3" align="center" sx={{ fontWeight: 'bold' }}>
+                    {t('contact.welcomeMessage')}
+                </Typography>
+                <Typography variant="body1" align="center" sx={{ marginTop: 2 }}>
+                    {t('contact.detailsMessage')}
+                </Typography>
+            </Box>
+
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px' }}>
                 <Box sx={{ maxWidth: 600, mx: 'auto', mt: 5, p: 3, boxShadow: 3, borderRadius: 2 }}>
                     <form onSubmit={handleSubmit}>
@@ -236,6 +236,8 @@ const ContactForm: React.FC<PropsType> = ({ initialData }) => {
                     }}
                 />
             </div>
+
+
         </>
     );
 };
