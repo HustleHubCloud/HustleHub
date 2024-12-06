@@ -15,6 +15,21 @@ type PropsType = {
     };
 };
 
+/**
+ * LoginForm Component
+ *
+ * This component provides a login form for users to sign in to the application.
+ * It includes the following features:
+ * - Email and password input fields with validation for proper email format and minimum password length.
+ * - Password visibility toggle to show or hide the password.
+ * - Form submission that triggers an API request to authenticate the user.
+ * - Success or error messages displayed using a Snackbar component.
+ * - On successful login, the user is redirected to their respective dashboard based on their role (admin, client, freelancer).
+ * - User credentials and authentication token are stored in localStorage for session persistence.
+ * 
+ * Translations are handled using the 'i18next' library for multi-language support.
+ */
+
 const LoginForm: React.FC<PropsType> = ({ initialData }) => {
     const { t } = useTranslation();
     const dispatch = useDispatch();

@@ -22,6 +22,17 @@ type FreelancerProfile = {
     reviews?: any[];
 };
 
+/**
+ * FreelancerProfilesByFreelancerId Component
+ * 
+ * Functionality:
+ * - Fetches and displays all freelancer profiles associated with a specific freelancer ID from the API.
+ * - Handles loading and error states, showing appropriate messages.
+ * - Displays profiles with details such as description, pricing, days to complete, portfolio, skills, and previous companies.
+ * - Includes a "Write a Review" button that navigates to the review submission page.
+ * - Integrates a `ReviewListing` component to show reviews related to the freelancer.
+ * - Provides a "Back" button to navigate to the previous page.
+ */
 const FreelancerProfilesByFreelancerId: React.FC = () => {
     const { freelancerId } = useParams<{ freelancerId: string }>();
     const { t } = useTranslation();

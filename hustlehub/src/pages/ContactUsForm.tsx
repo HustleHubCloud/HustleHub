@@ -14,6 +14,22 @@ type PropsType = {
     };
 };
 
+/**
+ * ContactForm Component
+ * 
+ * Functionality:
+ * - Allows users to send messages via a contact form.
+ * - Form includes fields for name, email, and message with validation for proper input:
+ *   - Name must be at least 5 characters.
+ *   - Email must be in a valid format.
+ *   - Message must be at least 20 characters.
+ * - Uses `EmailJS` API for sending messages.
+ * - Handles submission success and failure with a `Snackbar` for feedback.
+ * - Displays error messages for invalid input fields.
+ * - Dynamically updates validation as the user interacts with the form.
+ * - Provides a visual design with responsive layout, including an illustration alongside the form.
+ */
+
 const ContactForm: React.FC<PropsType> = ({ initialData }) => {
     const { t } = useTranslation();
 

@@ -17,6 +17,20 @@ type PropsType = {
     };
 };
 
+/**
+ * CreateFreelancerProfileForm Component
+ *
+ * This component allows freelancers to create or edit their profiles by providing details such as:
+ * - Description of their services
+ * - Skills and previous work experience
+ * - Pricing, completion time, and portfolio links
+ *
+ * It also includes form validation, error handling, and displays success/error messages through a Snackbar.
+ * The form data is submitted to an API endpoint where the freelancer's profile is stored.
+ *
+ * The form is pre-populated with initial data if available (e.g., when editing an existing profile).
+ * 
+ */
 const CreateFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialData }) => {
     const { t } = useTranslation(); // Initialize the translation hook
     const { userId } = useParams();
