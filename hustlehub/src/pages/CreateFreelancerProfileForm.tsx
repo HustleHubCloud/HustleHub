@@ -185,7 +185,7 @@ const CreateFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialD
                         onChange={handleSkillsChange}
                         fullWidth
                     />
-                    <TextField
+                    {/* <TextField
                         label={t('category')}
                         name="category"
                         value={formData.category}
@@ -203,7 +203,7 @@ const CreateFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialD
                         ) : (
                             <MenuItem disabled>No categories available</MenuItem>
                         )}
-                    </TextField>
+                    </TextField> */}
                     <TextField
                         label={t('pricing')}
                         name="pricing"
