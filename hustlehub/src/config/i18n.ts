@@ -194,6 +194,8 @@ const resources = {
         name: "Name",
         email: "Email",
         message: "Message",
+        "welcomeMessage": "We’re thrilled to connect with you!",
+        "detailsMessage": "Our website is dedicated to bridging the gap between talent and opportunity, providing a platform where skilled professionals and businesses can collaborate to achieve amazing results. Whether you’re looking to hire the perfect freelancer or showcase your expertise to a global audience, we’re here to make the process seamless, secure, and successful. If you have any questions, suggestions, or just want to say hello, feel free to reach out—we’d love to hear from you.",
         send: "Send",
         validation: {
           name: "Name must be at least 5 characters long",
@@ -539,6 +541,8 @@ const resources = {
         name: "Nombre",
         email: "Correo electrónico",
         message: "Mensaje",
+        welcomeMessage: "¡Estamos encantados de conectar contigo!",
+        detailsMessage: "Nuestro sitio web está dedicado a cerrar la brecha entre el talento y las oportunidades, proporcionando una plataforma donde los profesionales cualificados y las empresas pueden colaborar para lograr resultados asombrosos. Ya sea que busques contratar al freelancer perfecto o mostrar tu experiencia a una audiencia global, estamos aquí para hacer que el proceso sea fácil, seguro y exitoso. Si tienes alguna pregunta, sugerencia o simplemente quieres saludar, no dudes en ponerte en contacto con nosotros. ¡Nos encantaría saber de ti!",
         send: "Enviar",
         validation: {
           name: "El nombre debe tener al menos 5 caracteres",
@@ -689,8 +693,7 @@ const resources = {
             "rating": "Calificación",
             "comments": "Comentarios",
             "noReviews": "No se encontraron reseñas."
-        }
-      
+        },
     },
   },
   fr: {
@@ -885,6 +888,8 @@ const resources = {
         name: "Nom",
         email: "Email",
         message: "Message",
+        welcomeMessage: "Nous sommes ravis de vous connecter!",
+        detailsMessage: "Notre site web est dédié à combler le fossé entre le talent et l'opportunité, offrant une plateforme où des professionnels qualifiés et des entreprises peuvent collaborer pour obtenir des résultats impressionnants. Que vous cherchiez à embaucher le freelance idéal ou à mettre en valeur votre expertise auprès d'un public mondial, nous sommes ici pour rendre le processus fluide, sécurisé et réussi. Si vous avez des questions, des suggestions ou si vous souhaitez simplement dire bonjour, n'hésitez pas à nous contacter, nous serions ravis d'avoir de vos nouvelles!",
         send: "Envoyer",
         validation: {
           name: "Le nom doit comporter au moins 5 caractères",

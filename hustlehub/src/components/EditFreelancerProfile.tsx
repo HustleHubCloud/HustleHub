@@ -12,6 +12,22 @@ type PropsType = {
     categories: string[];
 };
 
+/**
+ * EditFreelancerProfileForm Component
+ * 
+ * A form for editing a freelancer's profile. It pre-fills the form with existing profile data,
+ * allows the user to update fields like description, skills, category, pricing, and more, 
+ * and submits the updated data to the backend.
+ * 
+ * Features:
+ * - Pre-filled form with data from location state.
+ * - Input validation and handling for multiple field types (text, select, numbers).
+ * - Integration with Redux for managing state and showing notifications.
+ * - Navigation upon successful submission.
+ * 
+ * Props:
+ * - `categories`: An array of category options for the category select input.
+ */
 const EditFreelancerProfileForm: React.FC<PropsType> = ({ categories }) => {
     const { t } = useTranslation(); // Initialize translation
     const location = useLocation();
@@ -22,29 +38,47 @@ const EditFreelancerProfileForm: React.FC<PropsType> = ({ categories }) => {
     const snackbar = useSelector((state: RootState) => state.project.snackbar);
     const navigate = useNavigate();
 
+    /**
+    * Initializes form data and updates it when FreelancerProfileData changes.
+    */
     useEffect(() => {
         setFormData(FreelancerProfileData);
     }, [FreelancerProfileData]);
 
+    /**
+    * Handles changes to text inputs and updates the corresponding field in the form data.
+    */
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value });
     };
 
+    /**
+    * Handles changes to the skills input, splitting the input value into an array.
+    */
     const handleSkillsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData({ ...formData, skills: e.target.value.split(',') });
     };
 
+    /**
+    * Handles changes to the previous companies input, splitting the input value into an array.
+    */
     const handleCompaniesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData({ ...formData, previousCompanies: e.target.value.split(',') });
     };
 
+    /**
+    * Handles form submission by dispatching the profile update action and navigating back to the profile list.
+    */
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         dispatch(editFreelancerProfileById(formData));
         navigate('/profile-list');
     };
 
+    /**
+    * Closes the snackbar notification.
+    */
     const handleSnackbarClose = () => {
         dispatch(resetSnackbar());
     };

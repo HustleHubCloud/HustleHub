@@ -17,6 +17,15 @@ import ReviewListing from './ReviewListing';
 import { fetchReviewsByFreelancerId } from '../controllers/reviewController';
 import FreelancerReviewListing from './FreelancerReviewListing';
 
+/**
+ * FreelancerProfileDetail Component
+ * 
+ * Functionality:
+ * - Fetches and displays detailed information about a freelancer's profile using the profile ID from the URL.
+ * - Fetches reviews related to the freelancer and integrates review listing.
+ * - Handles loading and error states gracefully.
+ * - Provides a "Back" button to navigate to the previous page.
+ */
 const FreelancerProfileDetail: React.FC = () => {
     const { profileId } = useParams<{ profileId: string }>(); // Get the project ID from URL
     const dispatch = useDispatch<AppDispatch>();
