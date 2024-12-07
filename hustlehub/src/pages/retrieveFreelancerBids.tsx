@@ -13,9 +13,10 @@ import {
     Box,
     CircularProgress,
     Alert,
-    Button
+    Button,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 
 type Bid = {
@@ -29,18 +30,42 @@ type Bid = {
 
 const RetrieveFreelancerBids: React.FC = () => {
     const loggedInUser = useSelector((state: RootState) => state.auth);
-    const freelancerId = loggedInUser.id; // Ensure freelancerId is correctly set in Redux.
+    const freelancerId = loggedInUser?.id;
 
-    const { t } = useTranslation();  // useTranslation hook for translation
+    const { t } = useTranslation();
+    const navigate = useNavigate();
+    const location = useLocation();
+
     const [bids, setBids] = useState<Bid[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const [signedContracts, setSignedContracts] = useState<string[]>([]); // Track signed contracts
+
+    // Load signed contracts from local storage on initial render
+    useEffect(() => {
+        const savedContracts = localStorage.getItem('signedContracts');
+        if (savedContracts) {
+            setSignedContracts(JSON.parse(savedContracts));
+        }
+    }, []);
+
+    // Save signed contracts to local storage whenever they change
+    useEffect(() => {
+        localStorage.setItem('signedContracts', JSON.stringify(signedContracts));
+    }, [signedContracts]);
+
+    // Handle signed contract from navigation state
+    useEffect(() => {
+        const signedBidId = location.state?.signedBidId;
+        if (signedBidId && !signedContracts.includes(signedBidId)) {
+            setSignedContracts((prev) => [...prev, signedBidId]);
+        }
+    }, [location.state, signedContracts]);
 
     const fetchBids = async () => {
         try {
-            console.log("Fetching bids for freelancer ID:", freelancerId);
             if (!freelancerId) {
-                setError("Freelancer ID is missing. Please log in again.");
+                setError('Freelancer ID is missing. Please log in again.');
                 return;
             }
 
@@ -48,12 +73,12 @@ const RetrieveFreelancerBids: React.FC = () => {
             const bidResponse = await axios.get(
                 `http://localhost:5000/api/bids/freelancers/${freelancerId}`
             );
-            console.log("Bids fetched:", bidResponse.data);
 
             const bids: Bid[] = bidResponse.data;
 
             if (!bids.length) {
-                setError("No bids found for this freelancer.");
+                setError('No bids found for this freelancer.');
+                setLoading(false);
                 return;
             }
 
@@ -64,8 +89,7 @@ const RetrieveFreelancerBids: React.FC = () => {
                     );
                     return { ...bid, projectName: projectResponse.data.title };
                 } catch {
-                    console.error(`Error fetching project name for ID: ${bid.projectId}`);
-                    return { ...bid, projectName: "Unknown Project" };
+                    return { ...bid, projectName: 'Unknown Project' };
                 }
             });
 
@@ -73,8 +97,7 @@ const RetrieveFreelancerBids: React.FC = () => {
             setBids(bidsWithNames);
             setError(null);
         } catch (err) {
-            console.error("Error fetching bids or project details:", err);
-            setError("Failed to fetch bids or project details. Please try again later.");
+            setError('Failed to fetch bids or project details. Please try again later.');
         } finally {
             setLoading(false);
         }
@@ -110,33 +133,89 @@ const RetrieveFreelancerBids: React.FC = () => {
                                 <TableCell align="right">Bid Amount ($)</TableCell>
                                 <TableCell align="right">Delivery Time (Days)</TableCell>
                                 <TableCell align="center">Status</TableCell>
+                                <TableCell align="center">Actions</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
                             {bids.map((bid) => (
                                 <TableRow key={bid.bidId}>
-                                    <TableCell>{bid.projectName || "Unknown Project"}</TableCell>
+                                    <TableCell>{bid.projectName || 'Unknown Project'}</TableCell>
                                     <TableCell align="right">{bid.bidAmount}</TableCell>
                                     <TableCell align="right">{bid.deliveryTime}</TableCell>
                                     <TableCell align="center">{bid.status}</TableCell>
+                                    <TableCell align="center">
+                                        {signedContracts.includes(bid.bidId) ? (
+                                            <Box
+                                                sx={{
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                }}
+                                            >
+                                                <Button
+                                                    variant="contained"
+                                                    color="primary"
+                                                    sx={{
+                                                        fontSize: '0.8rem',
+                                                        padding: '4px 8px',
+                                                        minWidth: '80px',
+                                                        height: '30px',
+                                                        textTransform: 'none',
+                                                        whiteSpace: 'nowrap',
+                                                    }}
+                                                    disabled
+                                                >
+                                                    Sign Contract
+                                                </Button>
+                                                <Typography
+                                                    variant="body2"
+                                                    sx={{
+                                                        color: 'green',
+                                                        fontSize: '0.9rem',
+                                                        marginLeft: '8px',
+                                                        display: 'inline-block',
+                                                    }}
+                                                >
+                                                    Contract Signed!
+                                                </Typography>
+                                            </Box>
+                                        ) : bid.status.toLowerCase() === 'accepted' ? (
+                                            <Button
+                                                variant="contained"
+                                                color="primary"
+                                                sx={{
+                                                    fontSize: '0.8rem',
+                                                    padding: '4px 8px',
+                                                    minWidth: '80px',
+                                                    height: '30px',
+                                                    textTransform: 'none',
+                                                    whiteSpace: 'nowrap',
+                                                }}
+                                                onClick={() =>
+                                                    navigate('/contractDetails', { state: { bid } })
+                                                }
+                                            >
+                                                Sign Contract
+                                            </Button>
+                                        ) : null}
+                                    </TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
                     </Table>
                 </TableContainer>
             )}
-             <Box sx={{ textAlign: 'center', mt: 3 }}>
+            {/* Back Button */}
+            <Box sx={{ textAlign: 'center', mt: 3 }}>
                 <Button
                     variant="contained"
-                    color="primary"
-                    onClick={() => window.history.back()}
-                    sx={{ width: '100px' }}  
+                    color="primary" // Same color as Sign Contract button
+                    onClick={() => navigate('/HomeFreelancer')} // Navigate to HomefreelancerPage
                 >
-                    {t('backButton')}
+                    Back
                 </Button>
             </Box>
         </Box>
-        
     );
 };
 

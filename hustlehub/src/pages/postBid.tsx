@@ -57,6 +57,12 @@ const PostBid: React.FC = () => {
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
+
+        // Allow only numbers for bidAmount and deliveryTime
+        if (name === 'bidAmount' || name === 'deliveryTime') {
+            if (!/^\d*$/.test(value)) return; // Reject non-numeric input
+        }
+
         setFormData({ ...formData, [name]: value });
     };
 
@@ -73,8 +79,7 @@ const PostBid: React.FC = () => {
         const { bidAmount, deliveryTime } = formData;
 
         const payload = {
-
-            freelancerId: loggedInUser.id, 
+            freelancerId: loggedInUser.id,
             bidAmount: Number(bidAmount),
             deliveryTime: Number(deliveryTime),
         };
@@ -84,8 +89,7 @@ const PostBid: React.FC = () => {
             setIsBidSubmitted(true);
 
             setSnackbar({ open: true, message: 'Bid submitted successfully!', severity: 'success' });
-            setFormData({ bidAmount: '', deliveryTime: '', });
-
+            setFormData({ bidAmount: '', deliveryTime: '' });
         } catch (error) {
             console.error('Error submitting bid:', error);
             setSnackbar({ open: true, message: t('bid_error'), severity: 'error' });
@@ -105,18 +109,14 @@ const PostBid: React.FC = () => {
                 <Stack spacing={2}>
                     <TextField label={t('project_name')} value={projectName} fullWidth disabled />
                     <TextField
-
-                     label="Freelancer Name"
-                      value={loggedInUser.name} // Display the freelancer name
-                      fullWidth
-                      disabled
-                     />
+                        label="Freelancer Name"
+                        value={loggedInUser.name} // Display the freelancer name
+                        fullWidth
+                        disabled
+                    />
 
                     <TextField
-                       
-
                         label={t('bid_amount')}
-
                         name="bidAmount"
                         type="text"
                         value={formData.bidAmount}
