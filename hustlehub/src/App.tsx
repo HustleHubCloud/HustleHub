@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import PostProjectForm from './components/PostProjectForm';
 import PostBid from './pages/postBid';
 import ListAllBids from './pages/listAllBids';
+import ContractDetails from './pages/contractDetails';
 import RetrieveFreelancerBids from './pages/retrieveFreelancerBids';
 import { Container } from '@mui/material';
 import SignUp from './pages/SignUpForm';
@@ -150,6 +151,7 @@ function App() {
             <Route path="/ContactUs" element={<ContactForm />} />
             <Route path="/postbid/:projectId" element={<PostBid />} />
             <Route path="/bids/projects/:projectId" element={<ListAllBids />} />
+            <Route path="/contractDetails" element={<ContractDetails />} />
             <Route
               path="/edit-project/:projectId"
               element={
