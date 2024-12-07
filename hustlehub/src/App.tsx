@@ -41,12 +41,12 @@ function App() {
   const categories = ['Web Development', 'Design', 'AI/ML', 'Content Writing', 'Other'];
   const roles = ['client', 'freelancer', 'admin'];
   const initialData = {
-    title: 'Build a Personal Portfolio Website',
-    description: 'Looking for a freelance developer to build a personal portfolio.',
-    budget: '500',
-    daysToComplete: '30',
+    title: ' Develop a Collaborative Team Management Web App',
+    description: 'We need a skilled full-stack developer to create a team management web application to improve collaboration and task tracking. The app should include features like task assignment, progress tracking, a shared calendar, and a messaging system. The project requires integration with Google Calendar and Slack for seamless workflows. The front-end should be built using React or Vue.js, and the back-end should use Node.js and MongoDB. Deliverables include a fully functional app, documentation, and a user guide.',
+    budget: '2500',
+    daysToComplete: '25',
     deadline: '2024-12-15',
-    tags: ['React', 'Portfolio', 'Developer'],
+    tags: ['Team Collaboration', 'React', 'Node.js', 'MongoDB', 'API Integration'],
     category: 'Web Development',
   };
 
@@ -61,24 +61,24 @@ function App() {
   
 
   const initialProfileData = {
-    description: 'Experienced web developer specializing in full-stack development.',
-    skills: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Full-stack developer with over 5 years of experience building scalable and efficient web solutions. Proficient in technologies like Node.js, Express.js, MongoDB, React, and Vue.js. Skilled in developing RESTful APIs, integrating third-party services, and ensuring optimal performance for web applications. Passionate about writing clean, maintainable code and collaborating with clients to deliver exceptional results',
+    skills: ['Node.js', 'Express.js', 'MongoDB', 'React', 'Vue.js','JavaScript', 'API Integration', 'RESTful API'],
     category: 'Web Development',
-    pricing: '50',
-    noOfDaysToComplete: '30',
-    previousCompanies: ['TechCorp', 'WebDev Studios'],
-    portfolio: 'https://www.freelancerportfolio.com/johndoe',
+    pricing: '2000',
+    noOfDaysToComplete: '15',
+    previousCompanies: ['CodeCraft Solutions', 'Webify Systems'],
+    portfolio: 'https://www.freelancerportfolio.com/codewhizkevin',
   };
 
   const initialRegisterData = {
-    fullName: 'John Doe',
-    email: 'john@gmail.com',
+    fullName: 'Lisa Doe',
+    email: 'lisa@gmail.com',
     password: '12341234',
     role: 'admin',
   };
 
   const initialLoginData = {
-    email: 'john@gmail.com',
+    email: 'lisa@gmail.com',
     password: '12341234',
   };
 

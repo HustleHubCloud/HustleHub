@@ -105,7 +105,7 @@ const EditFreelancerProfileForm: React.FC<PropsType> = ({ categories }) => {
                         onChange={handleSkillsChange}
                         fullWidth
                     />
-                    <TextField
+                    {/* <TextField
                         label={t('category')}
                         name="category"
                         value={formData.category}
@@ -123,7 +123,7 @@ const EditFreelancerProfileForm: React.FC<PropsType> = ({ categories }) => {
                         ) : (
                             <MenuItem disabled>{t('no_categories_available')}</MenuItem>
                         )}
-                    </TextField>
+                    </TextField> */}
                     <TextField
                         label={t('pricing')}
                         name="pricing"
@@ -175,6 +175,16 @@ const EditFreelancerProfileForm: React.FC<PropsType> = ({ categories }) => {
                     >
                         {t('edit_profile_button')}
                     </Button>
+                    <Box sx={{ textAlign: 'center', mt: 3 }}>
+                        <Button
+                        variant="contained"
+                        color="primary"
+                        onClick={() => window.history.back()} // Navigate back
+                        sx={{ width: '100px' }}
+                        >
+                        {t('backButton')} {/* Internationalized back button text */}
+                        </Button>
+                    </Box>
                 </Stack>
             </form>
             <Snackbar
