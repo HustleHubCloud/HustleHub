@@ -118,7 +118,7 @@ const RetrieveFreelancerBids: React.FC = () => {
     return (
         <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5, p: 3 }}>
             <Typography variant="h4" sx={{ mb: 3, textAlign: 'center' }}>
-                My Submitted Bids
+                {t('my-submitted-bid')}
             </Typography>
             {error ? (
                 <Alert severity="error" sx={{ mb: 3 }}>
@@ -129,11 +129,11 @@ const RetrieveFreelancerBids: React.FC = () => {
                     <Table>
                         <TableHead>
                             <TableRow>
-                                <TableCell>Project Name</TableCell>
-                                <TableCell align="right">Bid Amount ($)</TableCell>
-                                <TableCell align="right">Delivery Time (Days)</TableCell>
-                                <TableCell align="center">Status</TableCell>
-                                <TableCell align="center">Actions</TableCell>
+                                <TableCell>{t('project-name')}</TableCell>
+                                <TableCell align="right">{t('bid-amount')}</TableCell>
+                                <TableCell align="right">{t('delivery-time')}</TableCell>
+                                <TableCell align="center">{t('status')}</TableCell>
+                                <TableCell align="center">{t('actions')}</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -165,7 +165,7 @@ const RetrieveFreelancerBids: React.FC = () => {
                                                     }}
                                                     disabled
                                                 >
-                                                    Sign Contract
+                                                    {t('sign-contract')}
                                                 </Button>
                                                 <Typography
                                                     variant="body2"
@@ -176,7 +176,7 @@ const RetrieveFreelancerBids: React.FC = () => {
                                                         display: 'inline-block',
                                                     }}
                                                 >
-                                                    Contract Signed!
+                                                    {t('contract-signed')}
                                                 </Typography>
                                             </Box>
                                         ) : bid.status.toLowerCase() === 'accepted' ? (
@@ -195,7 +195,7 @@ const RetrieveFreelancerBids: React.FC = () => {
                                                     navigate('/contractDetails', { state: { bid } })
                                                 }
                                             >
-                                                Sign Contract
+                                                {t('sign-contract')}
                                             </Button>
                                         ) : null}
                                     </TableCell>
@@ -212,7 +212,7 @@ const RetrieveFreelancerBids: React.FC = () => {
                     color="primary" // Same color as Sign Contract button
                     onClick={() => navigate('/HomeFreelancer')} // Navigate to HomefreelancerPage
                 >
-                    Back
+                    {t('back')}
                 </Button>
             </Box>
         </Box>
