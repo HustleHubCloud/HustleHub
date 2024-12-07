@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { TextField, Button, MenuItem, Box, Typography, Stack, Snackbar, Alert, AlertColor, IconButton, InputAdornment } from '@mui/material';
 import axios from 'axios';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import signupimage from './../assets/Creative team-pana.svg';
 import { useTranslation } from 'react-i18next';
 
@@ -36,6 +36,7 @@ type PropsType = {
  */
 const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
     const { t } = useTranslation(); // Use translations from 'common' namespace
+    const navigate = useNavigate();
     const [formData, setFormData] = useState(
         initialData || {
             fullName: '',
@@ -93,6 +94,10 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
             ...prevData,
             [name]: value,
         }));
+    };
+    const handleButtonClick = () => {
+        navigate("/login");
+        window.location.reload(); // Force reload the new page
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -268,7 +273,7 @@ const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
                                 padding: '12px 16px',
                                 boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
                             }}
-                            component={Link} to="/login"
+                            onClick={handleButtonClick}
                         >
                             {t('loginss')}
                         </Button>

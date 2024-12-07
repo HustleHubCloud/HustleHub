@@ -20,6 +20,10 @@ const Navbar: React.FC = () => {
         localStorage.removeItem('token');
         navigate('/');
     };
+    const handleButtonClick = () => {
+        navigate("/login");
+        window.location.reload(); // Force reload the new page
+    };
 
     return (
         <AppBar position="static" color="primary">
@@ -38,7 +42,7 @@ const Navbar: React.FC = () => {
                     </Button>
                 ) : (
                     <>
-                        <Button color="inherit" component={Link} to="/login">
+                        <Button color="inherit" onClick={handleButtonClick}>
                             {t('login')}
                         </Button>
                         <Button color="inherit" component={Link} to="/register">
