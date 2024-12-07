@@ -73,7 +73,7 @@ const ContractDetails: React.FC = () => {
     return (
         <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5, p: 3 }}>
             <Typography variant="h4" sx={{ mb: 4, textAlign: 'left' }}>
-                {t('contractDetails')}
+                {t('contract_details')}
             </Typography>
 
             {/* Contract Details Section */}
@@ -87,12 +87,9 @@ const ContractDetails: React.FC = () => {
             {/* Terms and Conditions Section */}
             <Box sx={{ mt: 5 }}>
                 <Typography variant="h5" sx={{ mb: 3, textAlign: 'left' }}>
-                    {t('termsAndConditions')}
+                    {t('terms_and_conditions')}
                 </Typography>
                 <Box sx={{ mt: 5 }}>
-                    <Typography variant="h5" sx={{ mb: 3, textAlign: 'left' }}>
-                        Terms and Conditions
-                    </Typography>
                     <Typography variant="body1" sx={{ mb: 2, textAlign: 'justify' }}>
                         1. The freelancer agrees to deliver the project within the agreed delivery time of {bid.deliveryTime} days. Any delay must be communicated and approved by the client in advance.
                     </Typography>
