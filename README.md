@@ -3,7 +3,7 @@
 # HustleHub
 ## Overview:
 
-<img src="https://github.com/info-6150-fall-2024/final-project-devmates/tree/main/hustlehub/src/images/HustleHub_HomePage.jpeg" style="border: solid black;" alt="LandingPage">
+<img src="https://github.com/info-6150-fall-2024/final-project-devmates/blob/main/hustlehub/src/images/HustleHub_HomePage.jpeg" style="border: solid black;" alt="LandingPage">
 
 ## Project Description: 
 HustleHub application is a digital platform where clients can post their projects, detailing required skills, timelines, and budgets. Freelancers then browse these listings and communicate with client  to showcase their qualifications for consideration , then freelancers are selected by clients to work on their project. Following project completion, clients  will review and provide feedback to the freelancer.By offering tools for handling contracts and payments, the platform facilitates collaboration.
