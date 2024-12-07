@@ -21,7 +21,17 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import FreelancerReviewListing from './FreelancerReviewListing';
 
-
+/**
+ * FreelancerProfileListing Component
+ * 
+ * Functionality:
+ * - Fetches and displays a list of freelancer profiles.
+ * - Provides options to edit, delete, or view detailed information for each profile.
+ * - Allows users to create a new profile using a "Create New Profile" button.
+ * - Integrates a `FreelancerReviewListing` component to display reviews for the logged-in freelancer.
+ * - Handles loading and error states with appropriate feedback to the user.
+ * - Includes a "Back" button to navigate to the previous page.
+ */
 const FreelancerProfileListing: React.FC = () => {
     const { freelancerId } = useParams<{ freelancerId: string }>() || { freelancerId: '' }; // Fallback value
     console.log(freelancerId);

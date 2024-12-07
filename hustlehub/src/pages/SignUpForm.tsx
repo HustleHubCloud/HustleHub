@@ -17,6 +17,23 @@ type PropsType = {
     };
 };
 
+/**
+ * SignUpForm Component
+ *
+ * This component provides a registration form for new users to sign up.
+ * It includes the following features:
+ * - Full name, email, password, and role selection input fields with validation:
+ *   - Email must be in a valid format.
+ *   - Password must have at least 8 characters.
+ *   - Role selection is a dropdown populated with available roles passed as a prop.
+ * - Password visibility toggle to show or hide the password.
+ * - Form submission that triggers an API request to register the user.
+ * - Success or error messages are displayed using a Snackbar component.
+ * - On successful registration, the form resets and a success message is displayed.
+ * - If the email is already registered, an error is shown.
+ * - Users can navigate to the login page if they already have an account.
+ * 
+ */
 const SignUpForm: React.FC<PropsType> = ({ roles, initialData }) => {
     const { t } = useTranslation(); // Use translations from 'common' namespace
     const [formData, setFormData] = useState(

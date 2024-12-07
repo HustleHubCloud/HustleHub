@@ -23,6 +23,18 @@ type PropsType = {
     };
 };
 
+/**
+ * PostFreelancerProfileForm Component
+ *
+ * This component provides a form for users (freelancers) to create or update their freelancer profiles.
+ * The form includes fields for a description, skills, category, pricing, days to complete, previous companies,
+ * and portfolio. The user can select a category from a list and input comma-separated values for skills and companies.
+ * The form data is stored in the component's state and submitted to the server when the form is submitted.
+ *
+ * The form handles both the creation and editing of freelancer profiles and provides feedback through
+ * a snackbar message to inform the user of the result.
+ */
+
 const PostFreelancerProfileForm: React.FC<PropsType> = ({ categories, initialData }) => {
     const { userId } = useParams<{ userId: string }>(); // Extract userId from the URL
     const [formData, setFormData] = useState(

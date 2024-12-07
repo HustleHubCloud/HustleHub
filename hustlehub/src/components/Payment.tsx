@@ -6,6 +6,13 @@ import { useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+/**
+ *  Payment Page for making payment to freelancer on project completion it utilizes stripe API for processing the payment
+ *  A form is displyed to enter the card details after successful completion of payment you get a success snackbar 
+ * else a payment failed snackbar
+ *  Then redirects to project listing page
+ * @returns {TSX.Element} The rendered PaymentPage component
+ */
 const PaymentPage: React.FC = () => {
     const { projectId } = useParams<{ projectId: string }>();
     const location = useLocation();
@@ -41,6 +48,14 @@ const PaymentPage: React.FC = () => {
         }
     }, [projectId, passedProject]);
 
+     /**
+     * handlePayment function
+     * 
+     * This function is responsible for processing the payment through Stripe
+     * When the user submits the form  a request is sent to backend for creating a payment intent based on the project budget
+     * the payment is confirmed based on details provided and shows a success or error message for the payment
+     *  
+     */
     const handlePayment = async () => {
         if (!stripe || !elements || !project) return;
 
@@ -72,6 +87,9 @@ const PaymentPage: React.FC = () => {
         }
     };
 
+     /** 
+     * Handles closing the snackbar notification
+     */
     const handleCloseSnackbar = () => {
         navigate('/HomeClient');
         setOpenSnackbar(false);
