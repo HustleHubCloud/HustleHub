@@ -72,20 +72,26 @@ const FreelancerProfileDetail: React.FC = () => {
                     <Typography variant="h4" sx={{ mb: 3 }}>
                         {freelancerprofile.description}
                     </Typography>
-                    <Typography variant="body2" >
+                    {/* <Typography variant="body2" >
                         <strong> {t('skillss')}</strong>{freelancerprofile.skills}
-                    </Typography>
+                    </Typography> */}
                     <Typography variant="body2">
-                        <strong> {t('category')}:</strong> {freelancerprofile.category}
+                        <strong>{t('skillss')}:</strong> {freelancerprofile.skills.join(', ')}
                     </Typography>
+                    {/* <Typography variant="body2">
+                        <strong> {t('category')}:</strong> {freelancerprofile.category}
+                    </Typography> */}
                     <Typography variant="body2" sx={{ mb: 1 }}>
                         <strong>{t('pricing')}:</strong> ${freelancerprofile.pricing}
                     </Typography>
                     <Typography variant="body2">
-                        <strong>{t('previousCompanies')}:</strong> {freelancerprofile.noOfDaysToComplete}
+                        <strong>{t('daysToComplete')}:</strong> {freelancerprofile.noOfDaysToComplete}
                     </Typography>
-                    <Typography variant="body2">
+                    {/* <Typography variant="body2">
                         <strong> {t('previousCompanies')}:</strong> {freelancerprofile.previousCompanies}
+                    </Typography> */}
+                    <Typography variant="body2">
+                        <strong>{t('previousCompanies')}:</strong> {freelancerprofile.previousCompanies.join(', ')}
                     </Typography>
                     <Typography variant="body2">
                         <strong> {t('portfolio')}:</strong> {freelancerprofile.portfolio}
