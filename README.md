@@ -1,6 +1,10 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/DIHvCS29)
 
 # HustleHub
+
+# Video Link
+
+"https://northeastern-my.sharepoint.com/:v:/g/personal/pratapwar_s_northeastern_edu/Eb06YQxIPWpLr-ld1CZRmZoBpYlrLGoFy9SZx5jcpQpa7Q?e=6PhYcY"
 ## Overview:
 
 <img src="https://github.com/info-6150-fall-2024/final-project-devmates/blob/main/hustlehub/src/images/HustleHub_HomePage.jpeg" style="border: solid black;" alt="LandingPage">
