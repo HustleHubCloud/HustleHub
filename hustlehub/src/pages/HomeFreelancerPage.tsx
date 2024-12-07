@@ -102,7 +102,7 @@ export default function Home() {
                         }}
                         onClick={() => navigate('/retrieve-freelancer-bids')}
                     >
-                        Submitted Bids
+                        {t('submitted-bid')}
                     </Button>
                 </CardActions>
             </Card>

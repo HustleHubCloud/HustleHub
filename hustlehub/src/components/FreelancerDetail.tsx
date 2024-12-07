@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
-import { fetchFreelancerProfileById} from '../controllers/freelancerprofileController';
+import { fetchFreelancerProfileById } from '../controllers/freelancerprofileController';
 import { RootState } from '../store';
 import { AppDispatch } from '../store';
 import {
@@ -61,7 +61,7 @@ const FreelancerProfileDetail: React.FC = () => {
                 Profile not found
             </Typography>
         );
-    }else{
+    } else {
         console.log(freelancerprofile);
     }
 
@@ -73,22 +73,22 @@ const FreelancerProfileDetail: React.FC = () => {
                         {freelancerprofile.description}
                     </Typography>
                     <Typography variant="body2" >
-                    <strong> Skills:</strong>{freelancerprofile.skills}
+                        <strong> {t('skillss')}</strong>{freelancerprofile.skills}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> Category:</strong> {freelancerprofile.category}
+                        <strong> {t('category')}:</strong> {freelancerprofile.category}
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 1 }}>
-                        <strong>Pricing:</strong> ${freelancerprofile.pricing}
+                        <strong>{t('pricing')}:</strong> ${freelancerprofile.pricing}
                     </Typography>
                     <Typography variant="body2">
-                        <strong>Days To Complete:</strong> {freelancerprofile.noOfDaysToComplete}
+                        <strong>{t('previousCompanies')}:</strong> {freelancerprofile.noOfDaysToComplete}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> Previous Companies:</strong> {freelancerprofile.previousCompanies}
+                        <strong> {t('previousCompanies')}:</strong> {freelancerprofile.previousCompanies}
                     </Typography>
                     <Typography variant="body2">
-                        <strong> Portfolio:</strong> {freelancerprofile.portfolio}
+                        <strong> {t('portfolio')}:</strong> {freelancerprofile.portfolio}
                     </Typography>
                 </CardContent>
             </Card>
@@ -97,7 +97,7 @@ const FreelancerProfileDetail: React.FC = () => {
                     variant="contained"
                     color="primary"
                     onClick={() => window.history.back()}
-                    sx={{ width: '100px' }}  
+                    sx={{ width: '100px' }}
                 >
                     {t('backButton')}
                 </Button>
